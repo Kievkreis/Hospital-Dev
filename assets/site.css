@@ -135,6 +135,17 @@ a.card:hover { border-color: var(--blue-600); }
 .acc details[open] summary .h-icon { transform: rotate(180deg); }
 .acc .tokens { margin: 4px 24px 20px; width: calc(100% - 48px); }
 
+.checks { display: grid; gap: 14px; max-width: 84ch; }
+.checks h4 { margin: 20px 0 0; font: 500 14px/20px var(--font-sans); color: var(--color-text-muted); }
+.checks h4:first-child { margin-top: 0; }
+.checks .h-check { align-items: flex-start; gap: 12px; font-size: 15px; line-height: 22px; color: var(--color-text-secondary); }
+.checks .h-check input { margin-top: 1px; }
+.checks b { font-weight: 500; color: var(--color-text-primary); }
+.checks .h-check:has(input:checked) span { color: var(--color-text-subtle); text-decoration: line-through; }
+.checks .h-check:has(input:checked) b { color: inherit; }
+.checks__hint { margin: 24px 0 0; font-size: 13px; line-height: 18px; color: var(--color-text-muted); }
+.matrix--status tbody th { vertical-align: middle; }
+
 .jump { list-style: none; margin: 0; padding: 0; counter-reset: j; }
 .jump li { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--color-border-subtle); font-size: 15px; line-height: 22px; }
 .jump li:first-child { border-top: 0; padding-top: 0; }

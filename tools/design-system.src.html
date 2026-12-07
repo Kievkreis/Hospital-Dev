@@ -222,18 +222,18 @@
 
 <section class="ds-section" id="links">
   <h2>Links</h2>
-  <p>Text links for moving to another page. Navigation links sit in the header and its menu.</p>
+  <p>Text links for moving to another page. Navigation links sit in the header and its menu. A disabled link stays visible but cannot be followed.</p>
   <div class="demo">
     <table class="matrix">
-      <thead><tr><th></th><th>Default</th><th>Hover</th><th>Focused</th></tr></thead>
+      <thead><tr><th></th><th>Default</th><th>Hover</th><th>Focused</th><th>Disabled</th></tr></thead>
       <tbody>
-        <tr><th>Text link</th><td><a class="h-link" href="#links">View all specialties{{i:arrow-right}}</a></td><td><a class="h-link is-hover" href="#links">View all specialties{{i:arrow-right}}</a></td><td><a class="h-link is-focus" href="#links">View all specialties{{i:arrow-right}}</a></td></tr>
-        <tr><th>Navigation link</th><td><a class="h-navlink" href="#links">Find care</a></td><td><a class="h-navlink is-hover" href="#links">Find care</a></td><td><a class="h-navlink is-focus" href="#links">Find care</a></td></tr>
-        <tr class="on-brand"><th>Inverse</th><td><a class="h-link h-link--inverse" href="#links">Explore care abroad{{i:arrow-right}}</a></td><td><a class="h-link h-link--inverse is-hover" href="#links">Explore care abroad{{i:arrow-right}}</a></td><td><a class="h-link h-link--inverse is-focus" href="#links">Explore care abroad{{i:arrow-right}}</a></td></tr>
+        <tr><th>Text link</th><td><a class="h-link" href="#links">View all specialties{{i:arrow-right}}</a></td><td><a class="h-link is-hover" href="#links">View all specialties{{i:arrow-right}}</a></td><td><a class="h-link is-focus" href="#links">View all specialties{{i:arrow-right}}</a></td><td><a class="h-link" aria-disabled="true">View all specialties{{i:arrow-right}}</a></td></tr>
+        <tr><th>Navigation link</th><td><a class="h-navlink" href="#links">Find care</a></td><td><a class="h-navlink is-hover" href="#links">Find care</a></td><td><a class="h-navlink is-focus" href="#links">Find care</a></td><td><a class="h-navlink" aria-disabled="true">Find care</a></td></tr>
+        <tr class="on-brand"><th>Inverse</th><td><a class="h-link h-link--inverse" href="#links">Explore care abroad{{i:arrow-right}}</a></td><td><a class="h-link h-link--inverse is-hover" href="#links">Explore care abroad{{i:arrow-right}}</a></td><td><a class="h-link h-link--inverse is-focus" href="#links">Explore care abroad{{i:arrow-right}}</a></td><td><a class="h-link h-link--inverse" aria-disabled="true">Explore care abroad{{i:arrow-right}}</a></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Link states are a proposal.</strong> Figma has the default look of the text link only. The hover (underline, arrow moves 3px) and focus states here are a proposal, and the link is not yet a Figma component.</span></p>
+  <p class="note note--fix">{{i:circle-alert}}<span><span class="note__tag">Fix in Figma</span><strong>Link needs a component.</strong> Agreed: add Link to Figma as a component with these four states (default, hover, focused, disabled) in the three variants shown here.</span></p>
 </section>
 
 <section class="ds-section" id="fields">
@@ -366,27 +366,56 @@
 
 <section class="ds-section" id="status">
   <h2>Status and badges</h2>
-  <p>Status pills describe the state of an appointment, request or profile. Use the colour together with the word, never colour alone.</p>
+  <p>Status pills describe the state of a profile, an appointment or a request. Use the colour together with the word, never colour alone.</p>
+  <div class="demo">
+    <table class="matrix matrix--status">
+      <tbody>
+        <tr><th>Profile</th><td><div class="row" style="gap:8px">
+          <span class="h-verified">{{i:badge-check}}Verified</span>
+          <span class="h-status h-status--success">Claimed</span>
+          <span class="h-status h-status--neutral">Not claimed</span>
+          <span class="h-status h-status--warning">Verification pending</span>
+          <span class="h-status h-status--error">Verification rejected</span>
+        </div></td></tr>
+        <tr><th>Appointment</th><td><div class="row" style="gap:8px">
+          <span class="h-status h-status--info">Requested</span>
+          <span class="h-status h-status--success">Confirmed</span>
+          <span class="h-status h-status--warning">Reschedule proposed</span>
+          <span class="h-status h-status--neutral">Completed</span>
+          <span class="h-status h-status--error">Cancelled</span>
+        </div></td></tr>
+        <tr><th>Billing</th><td><div class="row" style="gap:8px">
+          <span class="h-status h-status--success">Active</span>
+          <span class="h-status h-status--warning">Renews soon</span>
+          <span class="h-status h-status--error">Payment failed</span>
+          <span class="h-status h-status--neutral">Free plan</span>
+        </div></td></tr>
+        <tr><th>Generic</th><td><div class="row" style="gap:8px">
+          <span class="h-status h-status--success">Success</span>
+          <span class="h-status h-status--warning">Warning</span>
+          <span class="h-status h-status--error">Error</span>
+          <span class="h-status h-status--info">Info</span>
+          <span class="h-status h-status--neutral">Neutral</span>
+        </div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Dot, count, verified</h3>
   <div class="demo">
     <div class="row row--top" style="gap:56px">
-      <div><span class="cap">Status</span><div class="row" style="gap:8px">
-        <span class="h-status h-status--success">Confirmed</span>
-        <span class="h-status h-status--warning">Pending review</span>
-        <span class="h-status h-status--error">Rejected</span>
-        <span class="h-status h-status--info">New request</span>
-        <span class="h-status h-status--neutral">Draft</span>
-      </div></div>
-      <div><span class="cap">Dot</span><div class="row" style="gap:12px"><span class="h-dot h-dot--success" role="img" aria-label="Online"></span><span class="h-dot h-dot--warning" role="img" aria-label="Away"></span><span class="h-dot h-dot--error" role="img" aria-label="Busy"></span><span class="h-dot" role="img" aria-label="Offline"></span></div></div>
-      <div><span class="cap">Count</span><div class="row" style="gap:8px"><span class="h-count">3</span><span class="h-count h-count--alert">12</span><span class="h-count h-count--neutral">99+</span></div></div>
-      <div><span class="cap">Verified</span><span class="h-verified">{{i:badge-check}}Verified</span></div>
+      <div><span class="cap">Dot: online, away, busy, offline</span><div class="row" style="gap:12px;height:24px"><span class="h-dot h-dot--success" role="img" aria-label="Online"></span><span class="h-dot h-dot--warning" role="img" aria-label="Away"></span><span class="h-dot h-dot--error" role="img" aria-label="Busy"></span><span class="h-dot" role="img" aria-label="Offline"></span></div></div>
+      <div><span class="cap">Count: default, alert, neutral</span><div class="row" style="gap:8px;height:24px"><span class="h-count">3</span><span class="h-count h-count--alert">12</span><span class="h-count h-count--neutral">99+</span></div></div>
+      <div><span class="cap">Verified: with label, icon only</span><div class="row" style="gap:16px;height:24px"><span class="h-verified">{{i:badge-check}}Verified</span><span class="h-verified" role="img" aria-label="Verified">{{i:badge-check}}</span></div></div>
     </div>
   </div>
   <dl class="spec">
     <div><dt>Status</dt><dd>24px high, radius full, 12 / 16, tokens <code>--color-status-*</code></dd></div>
     <div><dt>Dot</dt><dd>8px</dd></div>
     <div><dt>Count</dt><dd>20px high</dd></div>
+    <div><dt>Verified</dt><dd>16px icon, <code>--color-text-brand</code></dd></div>
   </dl>
-  <p class="note note--fix">{{i:circle-alert}}<span><span class="note__tag">Fix in Figma</span><strong>Status and badges need real components.</strong> The file has status colour tokens but only one status variant (a green dot), and the badges come from a third-party kit in several sizes. The set here is built on our status tokens. The "info" and "neutral" variants have no tokens yet and use Brand Blue and Navy directly.</span></p>
+  <p class="note note--fix">{{i:circle-alert}}<span><span class="note__tag">Fix in Figma</span><strong>Status and badges need real components.</strong> The file has status colour tokens but only one status variant (a green dot), and the badges come from a third-party kit in several sizes. Build one Status component with the five colours above. "Info" and "neutral" have no tokens yet and use Brand Blue and Navy directly.</span></p>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Status names.</strong> The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.</span></p>
 </section>
 
 <section class="ds-section" id="dots">
@@ -493,7 +522,35 @@
 <div class="ds-groupwrap"><h2 class="ds-group">Status</h2>
 <section class="ds-section" id="open">
   <h2>Open items</h2>
-  <p>What is not on this page yet, or is on it as a proposal that still needs a decision.</p>
+  <p>What we are waiting for, what still has to be fixed in Figma, and what is on this page only as a proposal.</p>
+  <h3>Checklist</h3>
+  <div class="demo">
+    <div class="checks" id="checks">
+      <h4>Needed from the client</h4>
+      <label class="h-check"><input type="checkbox" data-k="insurers"><span><b>Insurers.</b> The list of insurers to show and permission to use their logos. Logos in the design are examples.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="reviews"><span><b>Reviews.</b> Real provider reviews for the For providers page. The current ones are placeholders.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="faq"><span><b>FAQ.</b> We draft the answers, the client corrects and approves them.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="socials"><span><b>Social links.</b> Facebook, YouTube, Instagram and TikTok addresses for the footer.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="footer"><span><b>Footer links.</b> Confirm the final list of pages in the four columns.</span></label>
+      <h4>Product decisions</h4>
+      <label class="h-check"><input type="checkbox" data-k="hero"><span><b>Homepage search.</b> Does the hero field open the AI chat, and what exactly does "Search with AI" in the header do?</span></label>
+      <label class="h-check"><input type="checkbox" data-k="login"><span><b>Sign-in methods.</b> Which ways to sign in, register and reset a password are supported. Decides the "Try another method" link.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="unclaimed"><span><b>Unclaimed profiles.</b> Who receives a "Request appointment" sent to a profile nobody has claimed. It also conflicts with the pricing page, where the request form is a paid feature.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="portal"><span><b>Provider portal.</b> Scope of the claim flow and the provider workspace.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="appointments"><span><b>My appointments.</b> Where the entry sits in the navigation.</span></label>
+      <h4>From design</h4>
+      <label class="h-check"><input type="checkbox" data-k="figma-page"><span><b>Components page in Figma.</b> Rebuild everything from this page as clean components on one page, replacing the third-party leftovers and duplicates.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="boards"><span><b>Colour and typography boards.</b> Bring them in line with the variables and styles.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="responsive"><span><b>Tablet and mobile type sizes.</b> One agreed set.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="specialty"><span><b>Specialty icons.</b> The full named set.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="states"><span><b>States.</b> Disabled states, card states and the interactive states audit promised to the developers.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="phone-label"><span><b>"See phone number".</b> A shorter label where it does not fit.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="slide"><span><b>Login.</b> The third slide.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="photos"><span><b>Photos.</b> Licensed photos inside the existing illustrations.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="illustrations"><span><b>Illustrations page.</b> Illustrations for review with the client.</span></label>
+    </div>
+    <p class="checks__hint">Ticks are saved in this browser only.</p>
+  </div>
   <h3>Fix in Figma</h3>
   <div class="demo"><ol class="jump" id="fix-list"></ol></div>
   <h3>To decide</h3>

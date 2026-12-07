@@ -144,6 +144,18 @@
     sgrid.append(el('button', { 'data-copy': `specialty-${n}` }, `${icon('specialty-' + n)}<span>${n}</span>`));
   }
 
+  // checklist: remembered per browser, harmless if storage is unavailable
+  const KEY = 'hospital-ds-checks';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saved = {}; }
+  document.querySelectorAll('#checks input').forEach((box) => {
+    box.checked = !!saved[box.dataset.k];
+    box.addEventListener('change', () => {
+      saved[box.dataset.k] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* keep the tick for this visit only */ }
+    });
+  });
+
   // lists of flagged items, built from the notes on the page
   const jump = (target, selector) => {
     const list = $(target);

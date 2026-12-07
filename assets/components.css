@@ -65,9 +65,11 @@
 .h-link, .h-navlink { border-radius: var(--radius-8); }
 .h-link { padding: 6px 10px; margin: -6px -10px; }
 .h-navlink { padding: 0 16px; margin: 0 -16px; }
-.h-link:focus-visible, .h-link.is-focus { outline: 1.5px solid var(--color-border-focus); outline-offset: 0; }
-.h-navlink:focus-visible, .h-navlink.is-focus { outline: 1.5px solid var(--color-border-focus); outline-offset: -6px; }
+.h-link:focus-visible, .h-link.is-focus { outline: 1px solid var(--color-border-focus); outline-offset: 0; }
+.h-navlink:focus-visible, .h-navlink.is-focus { outline: 1px solid var(--color-border-focus); outline-offset: -6px; }
 .h-link--inverse { color: var(--color-text-inverse); }
+.h-link[aria-disabled="true"], .h-navlink[aria-disabled="true"] { color: var(--color-action-disabled-content); pointer-events: none; cursor: not-allowed; text-decoration: none; }
+.h-link--inverse[aria-disabled="true"] { color: var(--color-action-disabled-inverse-content); }
 
 .h-navlink { display: inline-flex; align-items: center; gap: 8px; height: 44px; font: 400 14px/20px var(--font-sans);
   color: var(--color-text-secondary); text-decoration: none; background: none; border: 0; cursor: pointer; }
