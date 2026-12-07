@@ -3,12 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Design system · Hospital.com dev handoff</title>
+<title>Design system · Hospital.com</title>
+<meta name="description" content="Tokens, logo, icons and components of the Hospital.com design, coded with every state.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2B5AF9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hospital.com">
+<meta property="og:title" content="Hospital.com · Dev handoff">
+<meta property="og:description" content="Design system, gradients and illustrations of the Hospital.com design, coded.">
+<meta property="og:image" content="https://hospital-dev-orpin.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/components.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="./">hospital<span>.com</span> · dev handoff</a>
+  <a class="brand" href="./"><img src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="122" height="26"><span>Dev handoff</span></a>
   <nav aria-label="Sections">
     <a href="./">Overview</a>
     <a href="gradient.html">Gradient</a>
@@ -16,9 +30,476 @@
     <a href="illustrations.html">Illustrations</a>
   </nav>
 </header>
-<main class="wrap">
+<div class="ds">
+<nav class="ds-nav" aria-label="On this page">
+  <h2>Foundations</h2>
+  <ul>
+    <li><a href="#colour">Colour</a></li>
+    <li><a href="#typography">Typography</a></li>
+    <li><a href="#spacing">Spacing, radius, elevation</a></li>
+    <li><a href="#logo">Logo</a></li>
+    <li><a href="#icons">Icons</a></li>
+  </ul>
+  <h2>Components</h2>
+  <ul>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#icon-buttons">Icon buttons</a></li>
+    <li><a href="#links">Links</a></li>
+    <li><a href="#fields">Text fields</a></li>
+    <li><a href="#search">Search</a></li>
+    <li><a href="#dropdown">Dropdown</a></li>
+    <li><a href="#selection">Checkbox, radio, switch</a></li>
+    <li><a href="#tags">Tags and labels</a></li>
+    <li><a href="#status">Status and badges</a></li>
+    <li><a href="#dots">Pagination dots</a></li>
+  </ul>
+  <h2>Navigation</h2>
+  <ul>
+    <li><a href="#header">Header</a></li>
+    <li><a href="#footer">Footer</a></li>
+  </ul>
+  <h2>Status</h2>
+  <ul>
+    <li><a href="#open">Open items</a></li>
+  </ul>
+</nav>
+
+<main>
+<header class="ds-intro">
   <h1>Design system</h1>
-  <p class="lead">In progress. Tokens, buttons, cards and form controls with their states. Being added next.</p>
+  <p class="lead">Every token and component of the Hospital.com design in one place, coded with its states. If this page and a Figma screen disagree, this page is the reference.</p>
+  <p class="meta">Values come from the Figma variables and components. Desktop only for now; tablet and mobile follow.
+    <a href="assets/tokens.css" download>tokens.css</a> · <a href="assets/components.css" download>components.css</a></p>
+</header>
+
+<h2 class="ds-group">Foundations</h2>
+
+<section class="ds-section" id="colour">
+  <h2>Colour</h2>
+  <p>Six primitive ramps feed a set of semantic tokens. Components use the semantic tokens only, so a ramp can change without touching a component. Select any swatch or token to copy its CSS variable.</p>
+  <h3>Primitive ramps</h3>
+  <div class="demo" id="ramps"></div>
+  <h3>Semantic tokens</h3>
+  <div class="demo"><table class="tokens" id="tokens"><thead><tr><th></th><th>Token</th><th>Points to</th><th>Use</th></tr></thead><tbody></tbody></table></div>
+  <h3>Gradients</h3>
+  <div class="demo"><div class="grads">
+    <figure><div style="background:var(--gradient-brand-flow)"></div><figcaption><b>Brand Flow</b>#2B5AF9 to #79ACFB</figcaption></figure>
+    <figure><div style="background:var(--gradient-digital-depth)"></div><figcaption><b>Digital Depth</b>#020A11, #16294A, #2B5AF9</figcaption></figure>
+    <figure><div style="background:var(--gradient-human-signal)"></div><figcaption><b>Human Signal</b>#2B5AF9 to #FF6F42</figcaption></figure>
+    <figure><div style="background:var(--gradient-calm-light)"></div><figcaption><b>Calm Light</b>#FFFFFF, #E3EEFA, #79ACFB</figcaption></figure>
+  </div></div>
+  <p class="note note--info"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#info"/></svg><span>The animated login gradient has its own page with controls and a download: <a href="gradient.html">Gradient</a>.</span></p>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Mismatch in Figma.</strong> The "Colour Foundations" board shows Surface #F7F9FB and Text primary #020A11. The variables used on the screens are #F7F7F7 and #16294A, and those are the values on this page. The board also lists a "Sky" ramp and dark-mode values that do not exist as variables.</span></p>
+</section>
+
+<section class="ds-section" id="typography">
+  <h2>Typography</h2>
+  <p>Aspekta carries all reading text and headings. Space Mono is only for short uppercase labels and metadata, never for sentences.</p>
+  <div class="demo">
+    <table class="type">
+      <thead><tr><th>Style</th><th>Sample</th><th>Weight</th><th>Size / line</th><th>Tracking</th></tr></thead>
+      <tbody>
+        <tr><td>H1</td><td class="sample text-h1">Care without friction</td><td class="vals">250</td><td class="vals">48 / 52</td><td class="vals">-0.5px</td></tr>
+        <tr><td>H2</td><td class="sample text-h2">Find the right provider</td><td class="vals">250</td><td class="vals">32 / 36</td><td class="vals">-0.5px</td></tr>
+        <tr><td>H3</td><td class="sample text-h3">Clear next steps</td><td class="vals">350</td><td class="vals">24 / 32</td><td class="vals">0</td></tr>
+        <tr><td>H4</td><td class="sample text-h4">Card title and compact hierarchy</td><td class="vals">500</td><td class="vals">16 / 24</td><td class="vals">0</td></tr>
+        <tr><td>body-1</td><td class="sample text-body-1">Default body text for readable interface content.</td><td class="vals">400</td><td class="vals">16 / 24</td><td class="vals">0</td></tr>
+        <tr><td>body-2</td><td class="sample text-body-2">Buttons, navigation, field labels and secondary details.</td><td class="vals">400</td><td class="vals">14 / 18</td><td class="vals">0</td></tr>
+        <tr><td>caption</td><td class="sample text-caption">Helper text, legal notes and tags.</td><td class="vals">400</td><td class="vals">12 / 16</td><td class="vals">0</td></tr>
+        <tr><td>Number</td><td class="sample text-number">4.9</td><td class="vals">400</td><td class="vals">56 / 56</td><td class="vals">0</td></tr>
+        <tr><td>mono</td><td class="sample text-mono">How it works</td><td class="vals">Space Mono 400</td><td class="vals">12 / 16</td><td class="vals">1px, uppercase</td></tr>
+        <tr><td>mono-large</td><td class="sample text-mono-large">Step 02</td><td class="vals">Space Mono 400</td><td class="vals">16 / 20</td><td class="vals">1px, uppercase</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <dl class="spec">
+    <div><dt>Button and link label</dt><dd>Aspekta 400, 14 / 20</dd></div>
+    <div><dt>Fonts</dt><dd><a href="assets/hospital-fonts.zip" download>Download woff2 (Aspekta 250, 350, 400, 500 and Space Mono)</a></dd></div>
+  </dl>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Mismatch in Figma.</strong> The "Typography System" board shows a different scale (H1 56 at weight 450, H2 44, H3 32, labels at 550). The text styles applied on the screens are the ones in this table. Tablet styles currently repeat the desktop sizes, while the typography variables say H1 36, H2 28, H3 20 for tablet and 32, 24, 18 for mobile. To be settled with the tablet and mobile pass.</span></p>
+</section>
+
+<section class="ds-section" id="spacing">
+  <h2>Spacing, radius, elevation</h2>
+  <p>Spacing runs on a 4px base. Controls are fully rounded, menus and cards use 16 to 24.</p>
+  <h3>Spacing</h3>
+  <div class="demo"><div class="scale" id="spacing-scale"></div></div>
+  <h3>Radius</h3>
+  <div class="demo"><div class="scale" id="radius-scale"></div></div>
+  <h3>Elevation</h3>
+  <div class="demo demo--subtle"><div class="scale">
+    <figure><div class="elev" style="box-shadow:var(--shadow-light)"></div>Light Shadow<br>0 1px 2px, #10151F at 4%</figure>
+    <figure><div class="elev" style="box-shadow:var(--shadow-default)"></div>Shadow<br>0 1px 32px, #808080 at 30%</figure>
+  </div></div>
+</section>
+
+<section class="ds-section" id="logo">
+  <h2>Logo</h2>
+  <p>The blue horizontal lockup is the default. Use the mark alone where space is tight, and the reversed versions on Brand Blue.</p>
+  <div class="demo"><div class="logos">
+    <figure><div class="plate"><img src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com horizontal logo" width="1974" height="420"></div>
+      <figcaption><span>Horizontal</span><span><a href="assets/logo/hospital-logo-horizontal.svg" download>SVG</a><a href="assets/logo/hospital-logo-horizontal.png" download>PNG</a></span></figcaption></figure>
+    <figure><div class="plate"><img src="assets/logo/hospital-logo-horizontal-black.svg" alt="Hospital.com horizontal logo, black" width="1974" height="420"></div>
+      <figcaption><span>Horizontal, black</span><span><a href="assets/logo/hospital-logo-horizontal-black.svg" download>SVG</a></span></figcaption></figure>
+    <figure><div class="plate plate--blue"><img src="assets/logo/hospital-logo-horizontal-white.svg" alt="Hospital.com horizontal logo, white" width="1974" height="420"></div>
+      <figcaption><span>Horizontal, reversed</span><span><a href="assets/logo/hospital-logo-horizontal-white.svg" download>SVG</a></span></figcaption></figure>
+    <figure><div class="plate"><img src="assets/logo/hospital-mark.svg" alt="Hospital.com mark" width="417" height="420" style="height:88px;width:auto"></div>
+      <figcaption><span>Mark</span><span><a href="assets/logo/hospital-mark.svg" download>SVG</a><a href="assets/logo/hospital-mark-black.svg" download>Black</a><a href="assets/logo/hospital-mark-white.svg" download>White</a></span></figcaption></figure>
+    <figure><div class="plate plate--flush"><img src="assets/logo/hospital-icon-reversed.svg" alt="Hospital.com mark on Brand Blue" width="1920" height="1920" style="height:168px;width:auto"></div>
+      <figcaption><span>App icon and favicon</span><span><a href="assets/logo/hospital-icon-reversed.svg" download>SVG</a><a href="assets/logo/hospital-icon-reversed.png" download>PNG</a></span></figcaption></figure>
+    <figure><div class="plate plate--flush"><img src="assets/logo/hospital-logo-avatar-reversed.svg" alt="Hospital.com vertical logo on Brand Blue" width="1920" height="1920" style="height:168px;width:auto"></div>
+      <figcaption><span>Social avatar</span><span><a href="assets/logo/hospital-logo-avatar-reversed.svg" download>SVG</a><a href="assets/logo/hospital-logo-avatar-reversed.png" download>PNG</a></span></figcaption></figure>
+  </div></div>
+  <dl class="spec">
+    <div><dt>Blue</dt><dd>#2B5AF9</dd></div>
+    <div><dt>".com"</dt><dd>#637A93</dd></div>
+    <div><dt>In the header</dt><dd>28px high</dd></div>
+    <div><dt>All files</dt><dd><a href="assets/hospital-logos.zip" download>Download zip</a></dd></div>
+  </dl>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>To confirm with the client.</strong> The Figma file holds several logo versions. This page uses the set on the Logo page of the file; the client should confirm it is the final one before production.</span></p>
+</section>
+
+<section class="ds-section" id="icons">
+  <h2>Icons</h2>
+  <p>The interface uses <a href="https://lucide.dev/icons/">Lucide</a> icons, drawn at 24px with a 1.5px round stroke and shown at 16, 18 or 20px. These are the ones used on the screens so far. Select an icon to copy its name.</p>
+  <div class="demo"><div class="icons" id="icon-grid"></div></div>
+  <dl class="spec">
+    <div><dt>Default colour</dt><dd><code>--color-icon-default</code></dd></div>
+    <div><dt>In buttons</dt><dd>18px</dd></div>
+    <div><dt>In icon buttons</dt><dd>20px</dd></div>
+    <div><dt>Pack</dt><dd><a href="assets/hospital-icons.zip" download>Download SVGs</a></dd></div>
+  </dl>
+  <h3>Specialty icons</h3>
+  <div class="demo"><div class="icons icons--lg" id="specialty-grid"></div></div>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Not finished.</strong> Only six specialty icons exist, they have no names in Figma (the names here are placeholders), and two of them use a different blue. The full set still has to be drawn.</span></p>
+</section>
+
+<div class="ds-groupwrap"><h2 class="ds-group">Components</h2>
+
+<section class="ds-section" id="buttons">
+  <h2>Buttons</h2>
+  <p>One size. Primary for the main action of a view, Secondary next to it, Ghost for low-emphasis actions, Inverse on Brand Blue. Leading and trailing icons are optional.</p>
+  <div class="demo"><table class="matrix" id="btn-matrix"></table></div>
+  <div class="demo">
+    <span class="cap">With icons and a long label</span>
+    <div class="row">
+      <button class="h-btn h-btn--primary"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#search"/></svg>Search with AI</button>
+      <button class="h-btn h-btn--secondary">View all specialties<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></button>
+      <button class="h-btn h-btn--ghost">Learn more</button>
+      <button class="h-btn h-btn--primary">Find the right provider and explore all available care options<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></button>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Height</dt><dd>44px</dd></div>
+    <div><dt>Padding</dt><dd>12 / 20</dd></div>
+    <div><dt>Icon</dt><dd>18px, 8px gap</dd></div>
+    <div><dt>Radius</dt><dd>full</dd></div>
+    <div><dt>Label</dt><dd>Aspekta 400, 14 / 20</dd></div>
+    <div><dt>Focus</dt><dd>2px ring, <code>--color-border-focus</code>, 2px offset</dd></div>
+  </dl>
+</section>
+
+<section class="ds-section" id="icon-buttons">
+  <h2>Icon buttons</h2>
+  <p>For search submit, voice input and compact actions. Every icon button needs an accessible name.</p>
+  <div class="demo"><table class="matrix" id="iconbtn-matrix"></table></div>
+  <dl class="spec">
+    <div><dt>Size</dt><dd>44 × 44px</dd></div>
+    <div><dt>Icon</dt><dd>20px</dd></div>
+    <div><dt>Radius</dt><dd>full</dd></div>
+  </dl>
+</section>
+
+<section class="ds-section" id="links">
+  <h2>Links</h2>
+  <p>Text links for moving to another page. Navigation links sit in the header and its menu.</p>
+  <div class="demo">
+    <table class="matrix">
+      <thead><tr><th></th><th>Default</th><th>Hover</th><th>Focused</th></tr></thead>
+      <tbody>
+        <tr><th>Text link</th><td><a class="h-link" href="#links">View all specialties<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td><td><a class="h-link is-hover" href="#links">View all specialties<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td><td><a class="h-link is-focus" href="#links">View all specialties<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td></tr>
+        <tr><th>Navigation link</th><td><a class="h-navlink" href="#links">Find care</a></td><td><a class="h-navlink is-hover" href="#links">Find care</a></td><td><a class="h-navlink is-focus" href="#links">Find care</a></td></tr>
+        <tr class="on-brand"><th>Inverse</th><td><a class="h-link h-link--inverse" href="#links">Explore care abroad<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td><td><a class="h-link h-link--inverse is-hover" href="#links">Explore care abroad<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td><td><a class="h-link h-link--inverse is-focus" href="#links" style="outline-color:#fff">Explore care abroad<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Proposed states.</strong> Figma has the default look of the text link only. The hover (underline, arrow moves 3px) and focus states here are a proposal, and the link is not yet a Figma component.</span></p>
+</section>
+
+<section class="ds-section" id="fields">
+  <h2>Text fields</h2>
+  <p>Label above, fully rounded field. Helper or error text sits under the field.</p>
+  <div class="demo">
+    <div class="row row--top">
+      <div><span class="cap">Default</span><label class="h-field"><span class="h-field__label">Email</span><input class="h-input" type="email" placeholder="name@example.com"></label></div>
+      <div><span class="cap">Focused</span><label class="h-field"><span class="h-field__label">Email</span><input class="h-input is-focus" type="email" placeholder="name@example.com"></label></div>
+      <div><span class="cap">Filled, optional</span><label class="h-field"><span class="h-field__label">Phone<small>(optional)</small></span><input class="h-input" type="tel" value="+1 718 555 0142"></label></div>
+      <div><span class="cap">Error</span><label class="h-field h-field--error"><span class="h-field__label">Email</span><input class="h-input" type="email" value="maria@clinic" aria-invalid="true"><span class="h-field__hint">Enter a full email address, like name@example.com.</span></label></div>
+      <div><span class="cap">Disabled</span><label class="h-field"><span class="h-field__label">Email</span><input class="h-input" type="email" value="maria@brooklyndental.com" disabled></label></div>
+    </div>
+  </div>
+  <div class="demo">
+    <span class="cap">One-time code</span>
+    <div class="h-otp" role="group" aria-label="Verification code">
+      <input inputmode="numeric" maxlength="1" value="4" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" value="8" aria-label="Digit 2"><input class="is-focus" inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Field</dt><dd>40px high, radius full, 16px side padding</dd></div>
+    <div><dt>Label</dt><dd>14 / 18, <code>--color-text-heading</code></dd></div>
+    <div><dt>Border</dt><dd><code>--color-border-subtle</code>, focus <code>--color-border-focus</code></dd></div>
+    <div><dt>Code cell</dt><dd>52 × 60px, radius 16</dd></div>
+  </dl>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Proposed states.</strong> Figma has default, active and filled. Hover, error and disabled are proposals built from the existing tokens. The one-time code cell in Figma still uses a third-party kit style; it is redrawn here with our tokens.</span></p>
+</section>
+
+<section class="ds-section" id="search">
+  <h2>Search</h2>
+  <p>The main AI search field on the homepage and in the header.</p>
+  <div class="demo demo--subtle">
+    <div class="stack">
+      <div><span class="cap">Default</span><div class="h-search"><input type="search" aria-label="Search" placeholder="Try “persistent knee pain” or “dentist near me”"><button class="h-iconbtn h-iconbtn--neutral" aria-label="Voice input"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#mic"/></svg></button><button class="h-iconbtn h-iconbtn--primary" aria-label="Search"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up"/></svg></button></div></div>
+      <div><span class="cap">Typing</span><div class="h-search is-focus"><input type="search" aria-label="Search" value="Dentist near me"><button class="h-iconbtn h-iconbtn--neutral" aria-label="Voice input"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#mic"/></svg></button><button class="h-iconbtn h-iconbtn--primary" aria-label="Search"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up"/></svg></button></div></div>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Height</dt><dd>64px</dd></div>
+    <div><dt>Padding</dt><dd>8, 24 on the left</dd></div>
+    <div><dt>Text</dt><dd>16 / 24</dd></div>
+    <div><dt>Shadow</dt><dd><code>--shadow-default</code></dd></div>
+  </dl>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Open.</strong> Search suggestions while typing are drafted on the Provider portal page of the Figma file and are not part of this component yet. The placeholder in Figma is Navy 400, which is below the contrast minimum on white, so this page uses Navy 500.</span></p>
+</section>
+
+<section class="ds-section" id="dropdown">
+  <h2>Dropdown</h2>
+  <p>Filter triggers above search results: specialty, location, insurance.</p>
+  <div class="demo">
+    <div class="row row--top" style="gap:48px">
+      <div><span class="cap">Closed</span>
+        <div class="row" style="gap:12px">
+          <button class="h-dropdown__trigger" aria-expanded="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg>All specialties<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button>
+          <button class="h-dropdown__trigger" aria-expanded="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Brooklyn, NY<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button>
+          <button class="h-dropdown__trigger" aria-expanded="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#shield"/></svg>All insurance<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button>
+        </div>
+      </div>
+      <div><span class="cap">Open, with hover and selected items</span>
+        <button class="h-dropdown__trigger" aria-expanded="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Brooklyn, NY<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-up"/></svg></button>
+        <ul class="h-menu" role="listbox" aria-label="Location">
+          <li class="h-menu__item" role="option"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#locate-fixed"/></svg>Use current location</li>
+          <li class="h-menu__item" role="option" aria-selected="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Brooklyn, NY<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></li>
+          <li class="h-menu__item is-hover" role="option"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Queens, NY</li>
+          <li class="h-menu__item" role="option"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Manhattan, NY</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Trigger</dt><dd>36px high, padding 8 / 16, radius full</dd></div>
+    <div><dt>Menu</dt><dd>300px wide, padding 8, radius 16</dd></div>
+    <div><dt>Item</dt><dd>44px high, padding 12, radius 8</dd></div>
+  </dl>
+</section>
+
+<section class="ds-section" id="selection">
+  <h2>Checkbox, radio, switch</h2>
+  <p>Checkbox for several choices, radio for one of a set, switch for a setting that applies immediately.</p>
+  <div class="demo">
+    <table class="matrix">
+      <thead><tr><th></th><th>Off</th><th>On</th><th>Focused</th><th>Disabled off</th><th>Disabled on</th></tr></thead>
+      <tbody>
+        <tr><th>Checkbox</th>
+          <td><label class="h-check"><input type="checkbox">In-network only</label></td>
+          <td><label class="h-check"><input type="checkbox" checked>In-network only</label></td>
+          <td><label class="h-check"><input type="checkbox" class="is-focus">In-network only</label></td>
+          <td><label class="h-check"><input type="checkbox" disabled>In-network only</label></td>
+          <td><label class="h-check"><input type="checkbox" checked disabled>In-network only</label></td></tr>
+        <tr><th>Radio</th>
+          <td><label class="h-radio"><input type="radio" name="r1">In person</label></td>
+          <td><label class="h-radio"><input type="radio" name="r2" checked>In person</label></td>
+          <td><label class="h-radio"><input type="radio" name="r3" class="is-focus">In person</label></td>
+          <td><label class="h-radio"><input type="radio" name="r4" disabled>In person</label></td>
+          <td><label class="h-radio"><input type="radio" name="r5" checked disabled>In person</label></td></tr>
+        <tr><th>Switch</th>
+          <td><label class="h-switch"><input type="checkbox" role="switch">Email reminders</label></td>
+          <td><label class="h-switch"><input type="checkbox" role="switch" checked>Email reminders</label></td>
+          <td><label class="h-switch"><input type="checkbox" role="switch" class="is-focus">Email reminders</label></td>
+          <td><label class="h-switch"><input type="checkbox" role="switch" disabled>Email reminders</label></td>
+          <td><label class="h-switch"><input type="checkbox" role="switch" checked disabled>Email reminders</label></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <dl class="spec">
+    <div><dt>Checkbox, radio</dt><dd>20 × 20px, checkbox radius 6</dd></div>
+    <div><dt>Switch</dt><dd>36 × 20px, 12px knob</dd></div>
+    <div><dt>Label</dt><dd>14 / 20, 8px gap</dd></div>
+  </dl>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Needs a Figma component.</strong> The file only has the "on" variant of each control, taken from a third-party kit with its own colours, and two different switches. This page defines the full set with our tokens; the Figma components should be rebuilt to match.</span></p>
+</section>
+
+<section class="ds-section" id="tags">
+  <h2>Tags and labels</h2>
+  <p>Tags are selectable filter chips. The section label is a small uppercase marker above a section heading.</p>
+  <div class="demo">
+    <div class="row row--top" style="gap:56px">
+      <div><span class="cap">Tag: default, hover, selected</span><div class="row" style="gap:8px"><button class="h-tag">Dental implants</button><button class="h-tag is-hover">Dental implants</button><button class="h-tag" aria-pressed="true">Dental implants</button></div></div>
+      <div><span class="cap">Section label</span><span class="h-label">How it works</span></div>
+    </div>
+  </div>
+  <div class="demo demo--brand"><span class="cap">Section label, inverse</span><span class="h-label h-label--inverse">Ask Hospital.com</span></div>
+  <dl class="spec">
+    <div><dt>Tag</dt><dd>32px high, padding 8 / 12, radius full, 12 / 16</dd></div>
+    <div><dt>Section label</dt><dd>padding 4 / 12, radius 4, Space Mono 12 / 16</dd></div>
+  </dl>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Open.</strong> Figma has default and hover for the tag. A selected state is used on the screens but is not a variant yet; here it reuses the hover look.</span></p>
+</section>
+
+<section class="ds-section" id="status">
+  <h2>Status and badges</h2>
+  <p>Status pills describe the state of an appointment, request or profile. Use the colour together with the word, never colour alone.</p>
+  <div class="demo">
+    <div class="row row--top" style="gap:56px">
+      <div><span class="cap">Status</span><div class="row" style="gap:8px">
+        <span class="h-status h-status--success">Confirmed</span>
+        <span class="h-status h-status--warning">Pending review</span>
+        <span class="h-status h-status--error">Rejected</span>
+        <span class="h-status h-status--info">New request</span>
+        <span class="h-status h-status--neutral">Draft</span>
+      </div></div>
+      <div><span class="cap">Dot</span><div class="row" style="gap:12px"><span class="h-dot h-dot--success" role="img" aria-label="Online"></span><span class="h-dot h-dot--warning" role="img" aria-label="Away"></span><span class="h-dot h-dot--error" role="img" aria-label="Busy"></span><span class="h-dot" role="img" aria-label="Offline"></span></div></div>
+      <div><span class="cap">Count</span><div class="row" style="gap:8px"><span class="h-count">3</span><span class="h-count h-count--alert">12</span><span class="h-count h-count--neutral">99+</span></div></div>
+      <div><span class="cap">Verified</span><span class="h-verified"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#badge-check"/></svg>Verified</span></div>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Status</dt><dd>24px high, radius full, 12 / 16, tokens <code>--color-status-*</code></dd></div>
+    <div><dt>Dot</dt><dd>8px</dd></div>
+    <div><dt>Count</dt><dd>20px high</dd></div>
+  </dl>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Needs a Figma component.</strong> The file has status colour tokens but only one status variant (a green dot), and the badges come from a third-party kit in several sizes. The set here is built on our status tokens. The "info" and "neutral" variants have no tokens yet and use Brand Blue and Navy directly.</span></p>
+</section>
+
+<section class="ds-section" id="dots">
+  <h2>Pagination dots</h2>
+  <p>Position in a carousel. The current dot is wider.</p>
+  <div class="demo"><div class="h-dots" role="group" aria-label="Slides"><button aria-current="true" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button><button aria-label="Slide 4"></button><button aria-label="Slide 5"></button></div></div>
+  <div class="demo demo--brand"><div class="h-dots h-dots--inverse" role="group" aria-label="Slides"><button aria-current="true" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button><button aria-label="Slide 4"></button><button aria-label="Slide 5"></button></div></div>
+  <dl class="spec">
+    <div><dt>Dot</dt><dd>8 × 8px, current 20 × 8px, 12px gap</dd></div>
+  </dl>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Open.</strong> The Figma component uses colours from a third-party kit. Here it is mapped to Navy; the Figma component should be re-linked to our variables.</span></p>
+</section>
+</div>
+
+<div class="ds-groupwrap"><h2 class="ds-group">Navigation</h2>
+
+<section class="ds-section" id="header">
+  <h2>Header</h2>
+  <p>A floating pill at the top of every page. It has three states: signed out, signed in, and search.</p>
+  <div class="demo demo--flush">
+    <div class="frame frame--white"><div class="canvas-1200">
+      <span class="cap">Signed out</span>
+      <div class="h-header">
+        <a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a>
+        <nav class="h-header__nav" aria-label="Example: main"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a><button class="h-navlink" aria-expanded="false">More<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button></nav>
+        <div class="h-header__actions"><a class="h-navlink" href="#header">Sign in</a><button class="h-btn h-btn--primary">Search with AI</button></div>
+      </div>
+    </div></div>
+    <div class="frame frame--white"><div class="canvas-1200">
+      <span class="cap">Signed in</span>
+      <div class="h-header">
+        <a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a>
+        <nav class="h-header__nav" aria-label="Example: main, signed in"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a><button class="h-navlink" aria-expanded="false">More<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button></nav>
+        <div class="h-header__actions h-header__actions--signed-in"><button class="h-btn h-btn--primary">Search with AI</button><button class="h-avatar" aria-label="Account"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div>
+      </div>
+    </div></div>
+    <div class="frame frame--white"><div class="canvas-1200">
+      <span class="cap">Search</span>
+      <div class="h-header" style="gap:12px">
+        <input aria-label="Search" placeholder="Search here" style="flex:1;border:0;outline:0;background:transparent;font:400 16px/24px var(--font-sans);color:var(--color-text-secondary)">
+        <button class="h-iconbtn h-iconbtn--ghost" style="background:var(--white)" aria-label="Voice input"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#mic"/></svg></button><button class="h-iconbtn h-iconbtn--primary" aria-label="Close search"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#x"/></svg></button>
+      </div>
+    </div></div>
+  </div>
+  <h3>Account controls</h3>
+  <div class="demo demo--subtle">
+    <div class="row row--top" style="gap:48px">
+      <div><span class="cap">Saved, notifications, account</span><div class="h-island"><button class="h-island__btn" aria-label="Saved providers"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bookmark"/></svg></button><button class="h-island__btn" aria-label="Notifications"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg></button><button class="h-avatar" aria-label="Account"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
+      <div><span class="cap">Notifications, account</span><div class="h-island"><button class="h-island__btn" aria-label="Notifications"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg></button><button class="h-avatar" aria-label="Account"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
+      <div><span class="cap">Account only</span><div class="h-island"><button class="h-avatar" aria-label="Account"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
+      <div><span class="cap">Proposed: with My appointments</span><div class="h-island"><button class="h-island__btn" aria-label="My appointments"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#calendar"/></svg></button><button class="h-island__btn" aria-label="Saved providers"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bookmark"/></svg></button><button class="h-island__btn" aria-label="Notifications, 2 new"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg><span class="h-count h-count--alert">2</span></button><button class="h-avatar" aria-label="Account"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
+    </div>
+  </div>
+  <h3>"More" menu</h3>
+  <div class="demo">
+    <div class="row row--top" style="gap:48px">
+      <div><span class="cap">Open</span>
+        <ul class="h-navmenu"><li><a href="#header">About</a></li><li><a class="is-hover" href="#header">Blog</a></li><li><a href="#header">Careers</a></li><li><a href="#header">Contact</a></li></ul>
+      </div>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Bar</dt><dd>76px high, padding 16 / 24, radius full, <code>--color-surface-subtle</code></dd></div>
+    <div><dt>Logo</dt><dd>28px high</dd></div>
+    <div><dt>Links</dt><dd>14 / 20, 32px gap, hover <code>--color-text-brand</code></dd></div>
+    <div><dt>Island</dt><dd>padding 8, 8px gap, 40px buttons, 44px avatar</dd></div>
+    <div><dt>Menu</dt><dd>194px wide, padding 12, radius 20, <code>--shadow-default</code></dd></div>
+  </dl>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Open.</strong> Three things are not settled in Figma: the "My appointments" entry (shown above as a proposal with a calendar icon), a hover state for the island buttons and the avatar, and which header is final, since the file has two Header components (one with "More", one without, and one that shows the wordmark without the mark when signed in).</span></p>
+</section>
+
+<section class="ds-section" id="footer">
+  <h2>Footer</h2>
+  <p>Brand Blue, full width, four link columns. Shown here at 1440px; scroll sideways on a narrow window.</p>
+  <div class="demo demo--flush" style="overflow-x:auto">
+    <footer class="h-footer" style="min-width:1440px">
+      <div class="h-footer__top">
+        <div class="h-footer__brand">
+          <img src="assets/logo/hospital-logo-horizontal-white.svg" alt="Hospital.com" width="197" height="42">
+          <p>Smarter search for better care. A single place to understand your options, find providers, and take the next step, locally or globally.</p>
+          <div class="h-footer__socials"><a href="#footer" aria-label="Facebook"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#facebook"/></svg></a><a href="#footer" aria-label="YouTube"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#youtube"/></svg></a><a href="#footer" aria-label="Instagram"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#instagram"/></svg></a><a href="#footer" aria-label="TikTok"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#tiktok"/></svg></a></div>
+        </div>
+        <div><h3>For patients</h3><ul><li><a href="#footer">AI Health Assistant</a></li><li><a href="#footer">Find local care</a></li><li><a href="#footer">Find global care</a></li><li><a href="#footer">Patient login</a></li><li><a href="#footer">Patient sign up</a></li></ul></div>
+        <div><h3>For providers</h3><ul><li><a href="#footer">Claim your profile</a></li><li><a href="#footer">Pricing</a></li><li><a href="#footer">Register as a provider</a></li><li><a href="#footer">Login as a provider</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="#footer">About</a></li><li><a href="#footer">Careers</a></li><li><a href="#footer">Contact</a></li></ul></div>
+        <div><h3>Legal</h3><ul><li><a href="#footer">Terms</a></li><li><a href="#footer">Privacy</a></li><li><a href="#footer">AI &amp; medical disclaimer</a></li><li><a href="#footer">Safety information</a></li></ul></div>
+      </div>
+      <div class="h-footer__bottom">
+        <p>Hospital.com provides health information and navigation. It is not a substitute for professional medical advice, diagnosis, or treatment. If this is an emergency, contact your local emergency services.</p>
+        <span>© 2026 Hospital.com</span>
+      </div>
+    </footer>
+  </div>
+  <dl class="spec">
+    <div><dt>Padding</dt><dd>72 / 120</dd></div>
+    <div><dt>Text</dt><dd>14 / 20, white at 70%, headings white</dd></div>
+    <div><dt>Social button</dt><dd>40px, white at 20%, 18px icon</dd></div>
+    <div><dt>Divider</dt><dd>white at 20%</dd></div>
+  </dl>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Open.</strong> Link and social hover states are a proposal; Figma has none. The social links and the final list of footer links are waiting for the client.</span></p>
+</section>
+</div>
+
+<div class="ds-groupwrap"><h2 class="ds-group">Status</h2>
+<section class="ds-section" id="open">
+  <h2>Open items</h2>
+  <p>What is not on this page yet, or is on it as a proposal that still needs a decision.</p>
+  <div class="demo">
+    <ul class="todo">
+      <li><b>Not added yet</b><span>Provider cards, list rows, accordion, country tab with flags, modals, date and time pickers, empty and error states. They exist on the screens but need a clean-up in Figma before they can be documented.</span></li>
+      <li><b>Third-party leftovers</b><span>Several "Used on screens" groups in the Figma file still hold components from an external UI kit (Outline Button, Dark Button, badges, switches) with their own colours and Inter as the font. They should be replaced with the components on this page.</span></li>
+      <li><b>Duplicates</b><span>The Button page of the file has five copies of the Button set and the Tag and Badge page has two copies of Tag, Status, Badge and Flags. One of each should stay.</span></li>
+      <li><b>Proposed states</b><span>Link hover and focus, field hover, error and disabled, the full checkbox, radio and switch sets, status variants, footer hovers. Each is marked in its section.</span></li>
+      <li><b>Specialty icons</b><span>Six of them exist; the full named set is still to be drawn.</span></li>
+      <li><b>Tablet and mobile</b><span>Not covered. Type sizes for smaller screens are inconsistent between styles and variables.</span></li>
+      <li><b>Illustrations</b><span>Will get their own page.</span></li>
+    </ul>
+  </div>
+</section>
+</div>
 </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/ds.js"></script>
 </body>
 </html>

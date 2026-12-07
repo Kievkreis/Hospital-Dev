@@ -1,0 +1,131 @@
+/* Hospital.com design tokens
+   Source: Figma variables ("Primitives" and "Color (mapped)" collections) and local text/effect styles.
+   Use the semantic tokens (--color-*) in components. Primitives are listed for reference. */
+
+@font-face { font-family: "Aspekta"; src: url("fonts/Aspekta-250.woff2") format("woff2"); font-weight: 250; font-display: swap; }
+@font-face { font-family: "Aspekta"; src: url("fonts/Aspekta-350.woff2") format("woff2"); font-weight: 350; font-display: swap; }
+@font-face { font-family: "Aspekta"; src: url("fonts/Aspekta-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Aspekta"; src: url("fonts/Aspekta-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("fonts/SpaceMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  /* Primitives: Brand Blue */
+  --blue-50: #eef4ff; --blue-100: #dde8ff; --blue-200: #bed2ff; --blue-300: #9dbefd; --blue-400: #5f87ff;
+  --blue-500: #3c74f7; --blue-550: #2b6bec; --blue-600: #2b5af9; --blue-700: #254bc1; --blue-800: #1f358d;
+  --blue-900: #1e316f; --blue-950: #121d42;
+  /* Primitives: Navy */
+  --navy-50: #f2f5f8; --navy-100: #e2e8ef; --navy-200: #c7d2df; --navy-300: #9dafc2; --navy-400: #7089a3;
+  --navy-500: #516b86; --navy-600: #3e546c; --navy-700: #334458; --navy-800: #2c3a4a; --navy-900: #16294a;
+  --navy-950: #020a11;
+  /* Primitives: Coral */
+  --coral-50: #fff3ef; --coral-100: #ffe4d9; --coral-200: #ffcab7; --coral-300: #ffa789; --coral-400: #ff805b;
+  --coral-500: #ff6f42; --coral-600: #ed4820; --coral-700: #c73818; --coral-800: #9e301a; --coral-900: #7f2c1c;
+  --coral-950: #451309;
+  /* Primitives: Green */
+  --green-50: #eef8f3; --green-100: #ddefe5; --green-200: #bfe6d3; --green-300: #8ed1b4; --green-400: #58b791;
+  --green-500: #249875; --green-600: #197e62; --green-700: #11664e; --green-800: #0d5142; --green-900: #093c35;
+  /* Primitives: Orange */
+  --orange-50: #fff5e9; --orange-100: #ffe9ca; --orange-200: #ffd7a3; --orange-300: #ffbb72; --orange-400: #ffa447;
+  --orange-500: #f58a24; --orange-600: #cb6816; --orange-700: #9b4a0b; --orange-800: #783a10; --orange-900: #552b14;
+  /* Primitives: Red */
+  --red-50: #fff1f3; --red-100: #fce0e5; --red-200: #f7c2cb; --red-300: #ee98a8; --red-400: #e87086;
+  --red-500: #de4c64; --red-600: #c03550; --red-700: #a32640; --red-800: #7d2037; --red-900: #551a2b;
+  /* Primitives: Neutral and alpha */
+  --white: #ffffff; --neutral-50: #f7f7f7;
+  --white-10: rgb(255 255 255 / 0.10); --white-20: rgb(255 255 255 / 0.20);
+  --white-50: rgb(255 255 255 / 0.50); --white-55: rgb(255 255 255 / 0.55);
+
+  /* Semantic: surface */
+  --color-surface-page: var(--white);
+  --color-surface-subtle: var(--neutral-50);
+  --color-surface-tinted: var(--blue-50);
+  --color-surface-brand: var(--blue-600);
+  --color-surface-brand-strong: var(--blue-700);
+  --color-surface-translucent: var(--white-10);
+  /* Semantic: text and icon */
+  --color-text-primary: var(--navy-900);
+  --color-text-heading: var(--navy-700);
+  --color-text-secondary: var(--navy-600);
+  --color-text-muted: var(--navy-500);
+  --color-text-subtle: var(--navy-400);
+  --color-text-placeholder: var(--navy-300);
+  --color-text-brand: var(--blue-600);
+  --color-text-accent: var(--blue-550);
+  --color-text-inverse: var(--white);
+  --color-icon-default: var(--navy-600);
+  /* Semantic: border */
+  --color-border-default: var(--navy-200);
+  --color-border-subtle: var(--navy-100);
+  --color-border-focus: var(--blue-550);
+  --color-border-inverse: var(--white-20);
+  /* Semantic: action */
+  --color-action-primary-bg-default: var(--blue-600);
+  --color-action-primary-bg-hover: var(--blue-700);
+  --color-action-primary-bg-pressed: var(--blue-800);
+  --color-action-primary-content: var(--white);
+  --color-action-secondary-bg-hover: var(--blue-50);
+  --color-action-secondary-bg-pressed: var(--blue-100);
+  --color-action-secondary-content: var(--blue-600);
+  --color-action-secondary-border: var(--blue-600);
+  --color-action-ghost-bg-hover: var(--navy-50);
+  --color-action-ghost-bg-pressed: var(--navy-100);
+  --color-action-ghost-content: var(--navy-900);
+  --color-action-neutral-bg-default: var(--neutral-50);
+  --color-action-neutral-bg-hover: var(--navy-100);
+  --color-action-neutral-bg-pressed: var(--navy-200);
+  --color-action-neutral-content: var(--navy-600);
+  --color-action-inverse-bg-hover: var(--white-10);
+  --color-action-inverse-bg-pressed: var(--white-20);
+  --color-action-inverse-content: var(--white);
+  --color-action-inverse-border: var(--white-55);
+  --color-action-disabled-bg: var(--navy-100);
+  --color-action-disabled-content: var(--navy-400);
+  --color-action-disabled-border: var(--navy-200);
+  --color-action-disabled-inverse-content: var(--white-50);
+  --color-action-disabled-inverse-border: var(--white-20);
+  /* Semantic: status */
+  --color-status-success-bg: var(--green-50);
+  --color-status-success-border: var(--green-200);
+  --color-status-success-content: var(--green-700);
+  --color-status-success-accent: var(--green-500);
+  --color-status-warning-bg: var(--orange-50);
+  --color-status-warning-border: var(--orange-200);
+  --color-status-warning-content: var(--orange-700);
+  --color-status-warning-accent: var(--orange-500);
+  --color-status-error-bg: var(--red-50);
+  --color-status-error-border: var(--red-200);
+  --color-status-error-content: var(--red-700);
+  --color-status-error-accent: var(--red-500);
+
+  /* Spacing (4px base) */
+  --space-0: 0; --space-px: 1px; --space-2: 2px; --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px;
+  --space-20: 20px; --space-24: 24px; --space-32: 32px; --space-40: 40px; --space-48: 48px; --space-56: 56px;
+  --space-64: 64px; --space-72: 72px; --space-80: 80px; --space-120: 120px;
+  /* Radius */
+  --radius-2: 2px; --radius-4: 4px; --radius-8: 8px; --radius-12: 12px; --radius-16: 16px; --radius-20: 20px;
+  --radius-24: 24px; --radius-full: 9999px;
+  /* Elevation */
+  --shadow-default: 0 1px 32px rgb(128 128 128 / 0.30);
+  --shadow-light: 0 1px 2px rgb(16 21 31 / 0.04);
+  /* Gradients */
+  --gradient-brand-flow: linear-gradient(90deg, #2b5af9, #79acfb);
+  --gradient-digital-depth: linear-gradient(90deg, #020a11, #16294a 55%, #2b5af9);
+  --gradient-human-signal: linear-gradient(90deg, #2b5af9, #ff6f42);
+  --gradient-calm-light: linear-gradient(90deg, #ffffff, #e3eefa 55%, #79acfb);
+
+  /* Type */
+  --font-sans: "Aspekta", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* Text styles (desktop). Tablet uses the same values; mobile sizes are listed on the Typography section. */
+.text-h1 { font: 250 48px/52px var(--font-sans); letter-spacing: -0.5px; }
+.text-h2 { font: 250 32px/36px var(--font-sans); letter-spacing: -0.5px; }
+.text-h3 { font: 350 24px/32px var(--font-sans); }
+.text-h4 { font: 500 16px/24px var(--font-sans); }
+.text-body-1 { font: 400 16px/24px var(--font-sans); }
+.text-body-2 { font: 400 14px/18px var(--font-sans); }
+.text-caption { font: 400 12px/16px var(--font-sans); }
+.text-mono { font: 400 12px/16px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; }
+.text-mono-large { font: 400 16px/20px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; }
+.text-number { font: 400 56px/56px var(--font-sans); }
