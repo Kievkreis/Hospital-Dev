@@ -21,3 +21,5 @@ document.querySelectorAll("[data-dropdown]").forEach(dd => {
   dd.addEventListener("keydown", e => { if (e.key === "Escape") { set(false); btn.focus(); } });
   document.addEventListener("click", e => { if (!dd.contains(e.target)) set(false); });
 });
+/* Pagination dots: click a dot to go to that slide. */
+document.querySelectorAll(".h-dots").forEach(g => g.addEventListener("click", e => { const b = e.target.closest("button"); if (b) g.querySelectorAll("button").forEach(x => x === b ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current")); }));
