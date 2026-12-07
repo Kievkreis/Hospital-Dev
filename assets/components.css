@@ -722,7 +722,7 @@ textarea.h-input--area { display: block; height: auto; min-height: 96px; padding
 .h-seg button:disabled { color: var(--navy-300); cursor: not-allowed; }
 
 /* Review: one provider quote at a time, with a counter and arrows (For providers page) */
-.h-review { max-width: 800px; }
+.h-review { width: 800px; max-width: 100%; }
 .h-review__card { display: grid; padding: 40px; background: color-mix(in srgb, var(--blue-50) 50%, #fff); }
 .h-review__slide { grid-area: 1 / 1; display: grid; gap: 32px; align-content: start; margin: 0; animation: h-review-in .45s var(--ease-out, ease-out) both; }
 .h-review__slide[hidden] { display: none; }
