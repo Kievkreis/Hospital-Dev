@@ -358,6 +358,22 @@ A person or a clinic, as a photo or as initials when there is no photo.
 - **Shape:** circle for accounts and chat; rounded (radius 16 at 72, 12 at 56) on cards
 - **Initials:** --blue-50 fill, --blue-600 text
 
+### Date slot
+
+One day in a booking row. Used in the provider card and the date picker.
+
+- **Size:** 84 x 44, radius 12, padding 4 / 8
+- **Text:** Day 12 / 16 --navy-500, date 14 / 18 --navy-900
+- **Hover:** --blue-50 fill, --blue-600 border
+
+### Rating
+
+A score with a star. Outline star at small sizes; filled on a clinic photo and for the stars someone has chosen.
+
+- **Star:** 12 px, outline, --orange-500
+- **Text:** caption 12 / 16
+- **Rating input:** 24 px stars. Chosen stars fill one after another, the clicked one bursts
+
 ### Pagination dots
 
 Position in a carousel. The current dot is wider.
@@ -441,29 +457,18 @@ A month to pick a day from, then the times for that day. Days with no free time 
 
 - **Panel:** 328 wide, padding 16, radius 20, 1px --color-border-subtle
 - **Day:** 40px circle, 14 / 20. Today has a --blue-600 ring, the chosen day is filled --blue-600, unavailable days are --navy-300
-- **Times:** the time slot from Cards, three in a row
+- **Times:** the time slot from the provider card, three in a row
 
 > **To decide: New.** Figma has no calendar; the "Any day" filter and "More" on the provider card need one. This is my proposal, built from the date slot colours.
 
-### Accordion
+### Cards
 
-Questions that open to show an answer. One item is open at a time. Click a question to try it.
+Cards, from the smallest up to the full provider card. The parts they share, the date slot and the rating, are higher on the page. They are assembled from parts already on this page: tags, links, the verified mark, the save button with its burst, buttons and the rating.
 
 - **Question:** 24 / 32, weight 350, padding 24 above and below, 24px plus icon
 - **Answer:** 16 / 24, --navy-500
 - **Line:** 1px --navy-100; the open item has a --blue-600 line
 - **Open:** the plus turns into a cross and the answer slides open
-
-### Cards
-
-Cards, from the small parts they share up to the full provider card. They are assembled from parts already on this page: tags, links, the verified mark, the save button with its burst, buttons and the rating.
-
-- **Size:** 84 x 44, radius 12, padding 4 / 8
-- **Text:** Day 12 / 16 --navy-500, date 14 / 18 --navy-900
-- **Hover:** --blue-50 fill, --blue-600 border
-- **Star:** 12 px, outline, --orange-500
-- **Text:** caption 12 / 16
-- **Rating input:** 24 px stars. Chosen stars fill one after another, the clicked one bursts
 - **Card:** 288 wide, padding 8, photo 16 : 10, radius 16
 - **Rating chip:** filled star, --orange-500
 - **No photo:** the last card: --blue-50 panel with the building icon. Rating and save stay in place

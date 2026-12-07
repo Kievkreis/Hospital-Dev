@@ -297,3 +297,4 @@ a.card:hover { border-color: var(--blue-600); }
 .motiontable td { padding: 12px 24px 12px 0; border-top: 1px solid var(--color-border-subtle); vertical-align: top; color: var(--color-text-secondary); }
 .motiontable td:first-child { white-space: nowrap; color: var(--color-text-primary); }
 .motiontable td:last-child { white-space: nowrap; padding-right: 0; }
+.demo--open { overflow: visible; position: relative; z-index: 2; }
