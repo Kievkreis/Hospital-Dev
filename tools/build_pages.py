@@ -35,7 +35,7 @@ src = re.sub(r"\{\{i:([\w-]+)\}\}", icon, src)
 raw = (root / "tools/design-system.src.html").read_text()
 found = {"fix": [], "decide": []}
 for sec in re.finditer(r'<section class="ds-section" id="([\w-]+)">\s*<h2>(.*?)</h2>(.*?)</section>', raw, re.S):
-    for note in re.finditer(r'<(?:p|div) class="(note[^"]*)">((?:(?!class="note).)*?)<strong>(.*?)</strong>', sec.group(3), re.S):
+    for note in re.finditer(r'<(?:p|div) class="(note[^"]*)">((?:(?!class="note[ "]).)*?)<strong>(.*?)</strong>', sec.group(3), re.S):
         if "note--info" in note.group(1): continue
         kind = "fix" if "note--fix" in note.group(1) else "decide"
         found[kind].append(f'<li><a href="design-system.html#{sec.group(1)}">{sec.group(2)}</a><span>{note.group(3).rstrip(".")}</span></li>')
