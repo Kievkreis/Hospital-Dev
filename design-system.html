@@ -99,15 +99,6 @@
     <figure><div style="background:var(--gradient-calm-light)"></div><figcaption><b>Calm Light</b>#FFFFFF, #E3EEFA, #79ACFB</figcaption></figure>
   </div></div>
   <p class="note note--info"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#info"/></svg><span>The animated login gradient has its own page with controls and a download: <a href="gradient.html">Gradient</a>.</span></p>
-  <div class="note note--fix"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg><div><span class="note__tag">Fix in Figma</span><strong>The colour board is out of date.</strong>
-    <p>Where: page "Colours", frame "DS / Colour Foundations". The board was drawn by hand and no longer matches the variables that the screens use. This page follows the variables.</p>
-    <table><thead><tr><th>Item</th><th>On the board</th><th>Variable used on screens</th></tr></thead><tbody>
-      <tr><td>Surface</td><td>#F7F9FB</td><td>#F7F7F7 (color/surface/subtle)</td></tr>
-      <tr><td>Text primary</td><td>#020A11</td><td>#16294A (color/text/primary)</td></tr>
-      <tr><td>"Sky" ramp</td><td>11 steps</td><td>does not exist</td></tr>
-      <tr><td>Dark mode values</td><td>listed for every role</td><td>do not exist</td></tr>
-    </tbody></table>
-    <p>To do: update the board to the variable values and remove "Sky" and the dark values, or say the board is right and the variables change.</p></div></div>
 </section>
 
 <section class="ds-section" id="typography">
@@ -144,14 +135,14 @@
       <tr><td>Labels</td><td>14, weight 550</td><td>14 / 20, weight 400</td></tr>
     </tbody></table>
     <p>To do: redraw the board with the applied styles, or change the styles to the board.</p></div></div>
-  <div class="note note--fix"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg><div><span class="note__tag">Fix in Figma</span><strong>Tablet and mobile sizes are defined twice, with different numbers.</strong>
-    <p>Where: local text styles "Tablet/H1" to "Tablet/H4" and the "Typography" variable collection. There are no mobile text styles at all.</p>
-    <table><thead><tr><th>Style</th><th>Tablet text style</th><th>Tablet variable</th><th>Mobile variable</th></tr></thead><tbody>
-      <tr><td>H1</td><td>48</td><td>36</td><td>32</td></tr>
-      <tr><td>H2</td><td>32</td><td>28</td><td>24</td></tr>
-      <tr><td>H3</td><td>24</td><td>20</td><td>18</td></tr>
-    </tbody></table>
-    <p>To do: pick one set of tablet and mobile sizes, then make the styles and the variables agree.</p></div></div>
+  <h3>Headings by screen size</h3>
+  <div class="demo"><table class="type"><thead><tr><th>Style</th><th>Desktop</th><th>Tablet</th><th>Mobile</th></tr></thead><tbody>
+    <tr><td>H1</td><td class="vals">48 / 52</td><td class="vals">48 / 52</td><td class="vals">32 / 40</td></tr>
+    <tr><td>H2</td><td class="vals">32 / 36</td><td class="vals">32 / 44</td><td class="vals">24 / 32</td></tr>
+    <tr><td>H3</td><td class="vals">24 / 32</td><td class="vals">24 / 32</td><td class="vals">20 / 28</td></tr>
+    <tr><td>H4</td><td class="vals">16 / 24</td><td class="vals">16 / 24</td><td class="vals">16 / 24</td></tr>
+  </tbody></table></div>
+  <p class="note note--info"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#info"/></svg><span>Body, caption and mono styles stay the same on every screen size. In Figma these are the text styles Desktop/, Tablet/ and Mobile/, and the "Typography" variables with a mode for each size.</span></p>
 </section>
 
 <section class="ds-section" id="spacing">
@@ -262,7 +253,8 @@
     <div><dt>Radius</dt><dd>full</dd></div>
   </dl>
   <h3>Save a provider</h3>
-  <div class="demo"><div class="row" style="gap:24px"><div><span class="cap">Icon button. Click to save</span><button class="h-iconbtn h-iconbtn--neutral m-save" data-m-save aria-pressed="false" aria-label="Save provider"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div><div><span class="cap">With a label</span><button class="h-btn h-btn--secondary m-save" data-m-save aria-pressed="false"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="m-save__label">Save provider</span></button></div></div></div>
+  <div class="demo"><div class="row" style="gap:24px"><div><span class="cap">Icon button</span><button class="h-iconbtn h-iconbtn--neutral m-save" data-m-save aria-pressed="false" aria-label="Save provider"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div><div><span class="cap">With a label</span><button class="h-btn h-btn--secondary h-btn--sm m-save" data-m-save aria-pressed="false"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="m-save__label">Save provider</span></button></div></div></div>
+  <p class="demo-hint">Click either button to save. Click again to remove.</p>
 </section>
 
 <section class="ds-section" id="links">
@@ -317,7 +309,7 @@
     <div class="stack">
       <div><span class="cap">Default. Click the microphone</span><div class="h-search" data-voice><input type="search" aria-label="Search" placeholder="Try “persistent knee pain” or “dentist near me”"><div class="h-search__wave" aria-hidden="true"></div><span class="h-search__time" aria-live="off">0:00</span><button class="h-iconbtn h-iconbtn--neutral h-search__mic" aria-label="Voice input"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#mic"/></svg></button><button class="h-iconbtn h-iconbtn--primary h-search__send" aria-label="Search"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up"/></svg></button><button class="h-iconbtn h-iconbtn--neutral h-search__cancel" aria-label="Cancel voice input"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#x"/></svg></button><button class="h-iconbtn h-iconbtn--primary h-search__done" aria-label="Use what I said"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></button></div></div>
       <div><span class="cap">Typing</span><div class="h-search is-focus" data-voice><input type="search" aria-label="Search" value="Dentist near me"><div class="h-search__wave" aria-hidden="true"></div><span class="h-search__time" aria-live="off">0:00</span><button class="h-iconbtn h-iconbtn--neutral h-search__mic" aria-label="Voice input"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#mic"/></svg></button><button class="h-iconbtn h-iconbtn--primary h-search__send" aria-label="Search"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up"/></svg></button><button class="h-iconbtn h-iconbtn--neutral h-search__cancel" aria-label="Cancel voice input"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#x"/></svg></button><button class="h-iconbtn h-iconbtn--primary h-search__done" aria-label="Use what I said"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></button></div></div>
-      <div><span class="cap">Listening. The field becomes a live waveform with cancel and confirm</span><div class="h-search is-listening" data-voice><input type="search" aria-label="Search" placeholder="Try “persistent knee pain” or “dentist near me”"><div class="h-search__wave" aria-hidden="true"></div><span class="h-search__time" aria-live="off">0:00</span><button class="h-iconbtn h-iconbtn--neutral h-search__mic" aria-label="Voice input"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#mic"/></svg></button><button class="h-iconbtn h-iconbtn--primary h-search__send" aria-label="Search"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up"/></svg></button><button class="h-iconbtn h-iconbtn--neutral h-search__cancel" aria-label="Cancel voice input"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#x"/></svg></button><button class="h-iconbtn h-iconbtn--primary h-search__done" aria-label="Use what I said"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></button></div></div>
+      <div><span class="cap">Listening. Cancel stops it, the tick sends what was heard</span><div class="h-search is-listening" data-voice><input type="search" aria-label="Search" placeholder="Try “persistent knee pain” or “dentist near me”"><div class="h-search__wave" aria-hidden="true"></div><span class="h-search__time" aria-live="off">0:00</span><button class="h-iconbtn h-iconbtn--neutral h-search__mic" aria-label="Voice input"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#mic"/></svg></button><button class="h-iconbtn h-iconbtn--primary h-search__send" aria-label="Search"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up"/></svg></button><button class="h-iconbtn h-iconbtn--neutral h-search__cancel" aria-label="Cancel voice input"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#x"/></svg></button><button class="h-iconbtn h-iconbtn--primary h-search__done" aria-label="Use what I said"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></button></div></div>
     </div>
   </div>
   <dl class="spec">

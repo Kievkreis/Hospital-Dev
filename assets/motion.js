@@ -147,10 +147,10 @@
      Pass real microphone levels by setting el.voiceLevel to a number from 0 to 1. */
   document.querySelectorAll("[data-voice]").forEach(el => {
     const wave = el.querySelector(".h-search__wave"), time = el.querySelector(".h-search__time"), input = el.querySelector("input");
-    const fixed = el.classList.contains("is-listening"), N = 64, PITCH = 6, SAMPLE = .07, REST = .1;
+    const fixed = false, N = 96, PITCH = 5, SAMPLE = .07, REST = .1;
     const row = document.createElement("div"); row.className = "h-search__bars"; wave.appendChild(row);
     const bars = [...Array(N + 1)].map(() => row.appendChild(document.createElement("i")));
-    let samples = bars.map(() => REST), phase = 0, on = fixed, secs = 0, speaking = false, sw = 0, gate = 0, t = 0;
+    let samples = bars.map(() => REST), phase = 0, on = el.classList.contains("is-listening"), secs = 0, speaking = false, sw = 0, gate = 0, t = 0;
     const level = () => {
       if (typeof el.voiceLevel === "number") return clamp(el.voiceLevel, REST, 1);
       if (t >= sw) { speaking = !speaking; sw = t + (speaking ? .7 + Math.random() * 1.6 : .18 + Math.random() * .5); }
@@ -164,10 +164,10 @@
       render() { if (!on) return; if (!reduce) { row.style.transform = `translateX(${(-phase * PITCH).toFixed(2)}px)`; paint(); } const s = Math.floor(secs); time.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); },
     });
     const stop = () => { if (!fixed) { on = false; el.classList.remove("is-listening"); } };
-    const start = () => { secs = 0; t = 0; samples = bars.map(() => REST); on = true; el.classList.add("is-listening"); el.querySelector(".h-search__done").focus({ preventScroll: true }); };
+    const start = () => { secs = 0; t = 0; samples = bars.map(() => REST); on = true; el.classList.add("is-listening"); };
     el.querySelector(".h-search__mic").addEventListener("click", start);
-    el.querySelector(".h-search__cancel").addEventListener("click", () => { stop(); if (!fixed) el.querySelector(".h-search__mic").focus({ preventScroll: true }); });
-    el.querySelector(".h-search__done").addEventListener("click", () => { stop(); if (!fixed) { input.value = "Dentist near me"; input.focus({ preventScroll: true }); } });
+    el.querySelector(".h-search__cancel").addEventListener("click", () => { stop(); });
+    el.querySelector(".h-search__done").addEventListener("click", () => { const d = el.querySelector(".h-search__done"); d.classList.remove("is-sent"); void d.offsetWidth; d.classList.add("is-sent"); setTimeout(() => { stop(); input.value = "Dentist near me"; el.classList.add("is-focus"); }, reduce ? 0 : 420); });
   });
 
   /* Save (bookmark): the icon squashes and bounces, fills blue and throws out a ring of small dots. */

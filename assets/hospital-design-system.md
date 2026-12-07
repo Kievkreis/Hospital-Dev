@@ -269,8 +269,6 @@ Draft, generated 07 Dec 2026 from the dev handoff site. The site is the referenc
 
 Six primitive ramps feed a set of semantic tokens. Components use the semantic tokens only, so a ramp can change without touching a component. Select any swatch or token to copy its CSS variable. Brand Blue has one extra step, 550, used only for focus rings and accents.
 
-> **Fix in Figma: The colour board is out of date.** Where: page "Colours", frame "DS / Colour Foundations". The board was drawn by hand and no longer matches the variables that the screens use. This page follows the variables.
-
 ### Typography
 
 Aspekta carries all reading text and headings. Space Mono is only for short uppercase labels and metadata, never for sentences.
@@ -278,8 +276,6 @@ Aspekta carries all reading text and headings. Space Mono is only for short uppe
 - **Button and link label:** Aspekta 400, 14 / 20
 
 > **Fix in Figma: The typography board shows a different scale than the screens.** Where: page "Typography", frame "DS / Typography System". A developer who reads the board gets other sizes than the ones applied on the screens. This page follows the text styles applied on the screens.
-
-> **Fix in Figma: Tablet and mobile sizes are defined twice, with different numbers.** Where: local text styles "Tablet/H1" to "Tablet/H4" and the "Typography" variable collection. There are no mobile text styles at all.
 
 ### Spacing, radius, elevation
 

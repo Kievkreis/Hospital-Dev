@@ -361,3 +361,15 @@
 .h-meta .h-rating + a { font-size: 12px; line-height: 16px; }
 .h-clinic__rating { font-size: 12px; }
 .h-review__stars .h-icon { width: 12px; height: 12px; }
+.h-btn--sm { height: 36px; padding: 8px 16px; font-size: 13px; line-height: 18px; }
+.h-btn--sm .m-save__burst { left: 22px; }
+.h-search__bars { gap: 3px; height: 24px; }
+.h-search__bars i { width: 2px; border-radius: 1px; background: var(--navy-300, #98adc2); }
+.h-search__done.is-sent { animation: h-sent .42s cubic-bezier(.34, 1.56, .64, 1); }
+.h-search__done.is-sent::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2px var(--color-action-primary-bg-default); animation: h-ring .42s ease-out forwards; }
+.h-search__done { position: relative; }
+@keyframes h-sent { 0% { transform: scale(1); } 40% { transform: scale(.82); } 100% { transform: scale(1); } }
+@keyframes h-ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
+.h-search .h-iconbtn:focus:not(:focus-visible), .m-save:focus:not(:focus-visible) { outline: none; }
+.h-rating .h-icon { fill: none; }
+.h-review__stars .h-icon { fill: none; }
