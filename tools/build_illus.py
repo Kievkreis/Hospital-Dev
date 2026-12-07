@@ -116,3 +116,32 @@ for x,y,src,k in P: b+=f'<g class="tile {k}"><rect class="glowr" x="{x-4}" y="{y
 b+=f'<rect class="sh2" x="320" y="311" width="94" height="94" rx="24" fill="#fff"/><svg x="345.300" y="334" width="48" height="48" viewBox="0 0 417 420">{MARK}</svg>'
 b+=f'<g class="tag tp"><path d="M228 238l-8 5 12 3 2 9z" fill="{B6}"/>{pill("Patient",178,278,N0,N1,N9)}</g><g class="tag td"><path d="M466 514l5 14 3-8 8-2z" fill="{N7}"/>{pill("Doctor",540,544,N0,N1,N9)}</g>'
 out['patient-and-provider']=wrap('pp',b,vb='-65 36 861 646')
+
+# ---- helpers for the profile, conversation and schedule set
+def photo(x,y,s,src,rx=None,idn='c'):
+    rx=rx or s*.26; return f'<clipPath id="{idn}"><rect x="{x}" y="{y}" width="{s}" height="{s}" rx="{rx:.0f}"/></clipPath><image href="assets/photos/thumbs/{src}.jpg" x="{x}" y="{y}" width="{s}" height="{s}" preserveAspectRatio="xMidYMid slice" clip-path="url(#{idn})"/><rect x="{x}" y="{y}" width="{s}" height="{s}" rx="{rx:.0f}" fill="none" stroke="{N1}"/>'
+def badge(cx,cy,r=13): return f'<circle cx="{cx}" cy="{cy}" r="{r+2.5}" fill="#fff"/><circle cx="{cx}" cy="{cy}" r="{r}" fill="{B6}"/>{ic("check",cx,cy,r*1.25,"#fff")}'
+def tx(t,x,y,s=14,c=N9,w=400,a='middle'): return f'<text x="{x}" y="{y}" text-anchor="{a}" font-size="{s}" font-weight="{w}" fill="{c}">{t}</text>'
+# ---- get discovered
+b=glow(400,300,270)+f'<rect x="282" y="150" width="252" height="316" rx="28" fill="#fff" stroke="{N1}" transform="rotate(5 408 308)"/>'
+b+=f'<g class="card"><rect class="ring" x="264" y="126" width="272" height="348" rx="34" fill="none" stroke="{B2}" stroke-width="3"/><rect class="sh1" x="270" y="132" width="260" height="336" rx="28" fill="#fff"/>{photo(352,164,96,"doctors/doctor-05-young-female-general-doctor",idn="dc")}{badge(444,256)}{tx("Dr. Emily Carter",400,300,20,N9,500)}{tx("Family medicine",400,324,14,N5)}<path d="M302 348H498" stroke="{N1}"/>{ic("map-pin",316,372,16,N5)}{tx("Valencia",332,377,13,N7,400,"start")}{ic("globe",316,400,16,N5)}{tx("English, Spanish",332,405,13,N7,400,"start")}<g class="st">{pill("Accepting new patients",400,438,G0,G2,G7,w=196)}</g></g>'
+b+=f'<g class="srch"><rect class="sh2" x="150" y="96" width="300" height="48" rx="24" fill="#fff" stroke="{N1}"/>{ic("search",178,120,18,B6)}{tx("Find the best care available globally",196,125,14,N7,400,"start")}</g><g class="ver">{pill("Verified",590,236,"#fff",N1,N9,icon="badge-check")}</g><g class="ver2">{pill("Verified",590,236,G0,G2,G7,icon="badge-check")}</g>'
+out['get-discovered']=wrap('disc',b)
+# ---- start a conversation
+b=glow(400,300,270)+f'<path d="M236 292C300 180 420 150 520 196" fill="none" stroke="{B3}" stroke-width="1.5" stroke-dasharray="2 6"/><path class="go" d="M236 292C300 180 420 150 520 196" fill="none" stroke="{B6}" stroke-width="2" pathLength="1"/>'
+b+=f'<g class="pa"><rect class="sh1" x="150" y="210" width="172" height="196" rx="28" fill="#fff"/>{photo(188,236,96,"patients/patient-07-woman-denim-jacket-smiling",idn="pc")}{tx("Patient",236,372,14,N7)}</g>'
+b+=f'<g class="pr"><rect class="ring" x="444" y="104" width="184" height="208" rx="34" fill="none" stroke="{B2}" stroke-width="3"/><rect class="sh1" x="450" y="110" width="172" height="196" rx="28" fill="#fff"/>{photo(488,136,96,"doctors/doctor-07-mature-male-doctor-at-desk",idn="rc")}{badge(580,228)}{tx("Your practice",536,272,14,N7)}</g>'
+b+=f'<g class="bub"><path d="M356 452l-22 26 46-26z" fill="{B6}"/><rect x="330" y="352" width="318" height="104" rx="24" fill="{B6}"/>{tx("Let’s find the right care.",358,396,19,"#fff",500,"start")}{tx("A conversation starts here.",358,424,14,"#dbe6ff",400,"start")}</g>'
+b+=f'<g class="dots"><rect class="sh2" x="150" y="430" width="92" height="48" rx="24" fill="#fff" stroke="{N1}"/>'+''.join(f'<circle class="d{i}" cx="{178+i*18}" cy="454" r="4" fill="{B4}"/>' for i in range(3))+f'</g>{pill("New connection",226,170,"#fff",N1,N9)}'
+out['start-a-conversation']=wrap('chat',b)
+# ---- a clearer schedule
+b=glow(400,300,270)+f'<rect class="sh1" x="170" y="96" width="336" height="372" rx="28" fill="#fff"/>'+''.join(f'<rect x="{x}" y="82" width="10" height="30" rx="5" fill="{B2}"/>' for x in (238,428))
+b+=tx("September",202,158,22,N9,400,"start")+tx("2026",474,158,14,N5,400,"end")
+for i,d in enumerate("MTWTFSS"): b+=tx(d,214+i*41.5,200,12,N5,500)
+for n in range(1,31):
+    k=n; col=k%7; row=k//7; x=214+col*41.5; y=240+row*44
+    if n==16: b+=f'<g class="day"><rect class="ring" x="{x-21:.1f}" y="{y-26}" width="42" height="42" rx="13" fill="none" stroke="{B2}" stroke-width="3"/><rect x="{x-16:.1f}" y="{y-21}" width="32" height="32" rx="9" fill="{B6}"/>{tx(16,x,y,14,"#fff",500)}</g>'
+    else: b+=tx(n,x,y,14,N7)
+b+=f'<g class="appt"><rect class="sh1" x="372" y="352" width="300" height="124" rx="24" fill="#fff" stroke="{N1}"/>{photo(394,374,52,"patients/patient-03-man-laughing-studio-grey",idn="ac")}{tx("Appointment requested",460,394,15,N9,500,"start")}{tx("Sep 16 · 10:30 AM",460,416,13,N5,400,"start")}<g class="s1">{pill("Ready for your team",470,448,B0,B2,B7,w=152)}</g><g class="s2">{pill("Confirmed",438,448,G0,G2,G7,w=110,icon="check")}</g></g>'
+b+=f'<g class="next">{pill("One clear next step",214,424,"#fff",N1,N9,w=168)}</g>'
+out['a-clearer-schedule']=wrap('sched',b)

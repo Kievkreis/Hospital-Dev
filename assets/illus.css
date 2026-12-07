@@ -78,3 +78,25 @@ figure:hover .ill--pp .td { transform: translate(-8px, -6px); }
 .gallery--win .win__frame { aspect-ratio: auto; object-fit: fill; height: 100%; background: none; border: 0; border-radius: 0; }
 .gallery--win { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .gallery--win figcaption { flex-direction: column; align-items: flex-start; gap: 8px; }
+/* profile, conversation, schedule */
+.ill--disc .ring, .ill--chat .ring, .ill--sched .ring, .ill--disc .ver2, .ill--sched .s2 { opacity: 0; transition: opacity .35s ease-out; }
+.ill--disc .card, .ill--disc .srch, .ill--disc .ver, .ill--disc .ver2, .ill--chat .pa, .ill--chat .pr, .ill--chat .bub, .ill--sched .appt, .ill--sched .next, .ill--sched .s1 { transition: transform .6s cubic-bezier(.34,1.4,.64,1), opacity .35s ease-out; transform-box: fill-box; transform-origin: center; }
+figure:hover .ill--disc .card { transform: translateY(-8px); }
+figure:hover .ill--disc .ring, figure:hover .ill--chat .ring, figure:hover .ill--sched .ring { opacity: 1; }
+figure:hover .ill--disc .srch { transform: translate(14px, 6px); }
+figure:hover .ill--disc .ver { opacity: 0; transform: translateX(10px); }
+figure:hover .ill--disc .ver2 { opacity: 1; transform: translateX(10px); }
+.ill--chat .go { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .7s ease-out; }
+figure:hover .ill--chat .go { stroke-dashoffset: 0; }
+figure:hover .ill--chat .pa { transform: translate(6px, -4px); }
+figure:hover .ill--chat .pr { transform: translate(-6px, 4px); }
+figure:hover .ill--chat .bub { transform: translateY(-8px) scale(1.03); }
+figure:hover .ill--chat .dots circle { animation: ill-dot 1s ease-in-out infinite; }
+figure:hover .ill--chat .dots .d1 { animation-delay: .15s; }
+figure:hover .ill--chat .dots .d2 { animation-delay: .3s; }
+@keyframes ill-dot { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
+figure:hover .ill--sched .appt { transform: translate(-10px, -10px); }
+figure:hover .ill--sched .next { transform: translateX(-8px); }
+figure:hover .ill--sched .s1 { opacity: 0; }
+figure:hover .ill--sched .s2 { opacity: 1; transition-delay: .15s; }
+@media (prefers-reduced-motion: reduce) { .ill--chat .dots circle { animation: none !important; } }

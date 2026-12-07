@@ -8,6 +8,7 @@
 {{head}}
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/motion.css">
 </head>
 <body>
 {{topbar:design-system}}
@@ -552,9 +553,37 @@
 </section>
 </div>
 
+<div class="ds-groupwrap"><h2 class="ds-group">Motion</h2>
+
+<section class="ds-section" id="motion">
+  <h2>Motion</h2>
+  <p>Components that move on springs instead of fixed timings, so they follow the pointer and settle naturally. Each one plays by itself until someone uses it, and falls back to a plain change for people who ask their device for reduced motion.</p>
+  <div class="demo demo--subtle">
+    <div class="row row--top" style="gap:40px 64px">
+      <div><span class="cap">Account controls. Point at each icon, then click one</span>
+        <div class="m-island" data-m-island style="background:#fff"><span class="m-island__pill" style="background:var(--blue-50);box-shadow:none"></span><button aria-label="My appointments" aria-pressed="true">{{i:calendar}}</button><button aria-label="Notifications, 2 new" aria-pressed="false">{{i:bell}}<span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="false">{{i:user}}</button></div></div>
+      <div><span class="cap">Sign-in code. Click in and type six digits</span>
+        <div class="m-otp" data-m-otp><input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6 digit code"></div></div>
+      <div><span class="cap">Verification steps</span>
+        <div class="m-steps" data-m-steps="Profile|Documents|Review|Verified"><div class="m-steps__track"><span class="m-steps__bar"></span></div><div class="m-steps__names"></div><div class="m-steps__act"><button class="h-btn h-btn--secondary" type="button"><span>Back</span></button><button class="h-btn h-btn--primary" type="button"><span>Next</span></button></div></div></div>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Follow the pointer</dt><dd>stiffness 900, damping 50. No overshoot</dd></div>
+    <div><dt>Settle on a value</dt><dd>stiffness 280, damping 22. One small overshoot</dd></div>
+    <div><dt>Stretchy highlight</dt><dd>leading edge 640 / 38, trailing edge 170 / 17</dd></div>
+    <div><dt>Pop on select</dt><dd>stiffness 520, damping 16</dd></div>
+    <div><dt>CSS easing</dt><dd><code>--ease-out</code> for fades and slides, <code>--ease-spring</code> for a small bounce</dd></div>
+  </dl>
+  <p style="margin-top:16px" class="row"><a class="h-btn h-btn--secondary" href="assets/motion.js" download>{{i:download}}motion.js</a><a class="h-btn h-btn--secondary" href="assets/motion.css" download>{{i:download}}motion.css</a></p>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Motion references.</strong> The ideas come from the DesignBookmark motion examples and the Kokonut UI bell button; the code here is written for Hospital.com. Check the DesignBookmark licence before anyone copies their files as they are. Hold button, jelly slider, roll links and the bell are not built yet.</span></p>
+</section>
+</div>
+
 </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/ds.js"></script>
+<script src="assets/motion.js"></script>
 </body>
 </html>

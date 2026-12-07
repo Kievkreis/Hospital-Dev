@@ -417,6 +417,18 @@ Brand Blue, full width, four link columns. The preview is a 1440px footer scaled
 
 > **To decide: Social links.** The four social media addresses are waiting for the client.
 
+### Motion
+
+Components that move on springs instead of fixed timings, so they follow the pointer and settle naturally. Each one plays by itself until someone uses it, and falls back to a plain change for people who ask their device for reduced motion.
+
+- **Follow the pointer:** stiffness 900, damping 50. No overshoot
+- **Settle on a value:** stiffness 280, damping 22. One small overshoot
+- **Stretchy highlight:** leading edge 640 / 38, trailing edge 170 / 17
+- **Pop on select:** stiffness 520, damping 16
+- **CSS easing:** --ease-out for fades and slides, --ease-spring for a small bounce
+
+> **To decide: Motion references.** The ideas come from the DesignBookmark motion examples and the Kokonut UI bell button; the code here is written for Hospital.com. Check the DesignBookmark licence before anyone copies their files as they are. Hold button, jelly slider, roll links and the bell are not built yet.
+
 ## Files
 
 - `assets/tokens.css`: all tokens as CSS custom properties
