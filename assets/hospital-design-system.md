@@ -364,6 +364,15 @@ Label above, fully rounded field. Helper or error text sits under the field.
 - **Border:** --color-border-subtle, focus --color-border-focus
 - **Code cell:** 52 × 60px, radius 16
 
+### Steps
+
+Shows where someone is in a short process, such as verifying a provider profile. Use Back and Next to try it.
+
+- **Step:** 32px circle. Done and current: --blue-600 with white text. To do: white with a --navy-200 border
+- **Track:** 4px, --navy-100, filled part --blue-600
+- **Finished:** all steps turn green with a tick
+- **Labels:** 14 / 20, current --navy-900, others --navy-500
+
 ### Search
 
 The main AI search field on the homepage and in the header.
@@ -414,21 +423,23 @@ The small parts the header is built from. They come first; the full header and f
 
 ### Header
 
-A floating pill at the top of every page. It has three states: signed out, signed in, and search.
+A floating pill at the top of every page. Signed out it holds Sign in and Search with AI. Signed in, the bar keeps only Search with AI, and the account controls stand outside the bar, on the right.
 
-- **Bar:** 76px high, padding 16 / 24, radius full, --color-surface-subtle
+- **Desktop bar:** 76px high, padding 16 / 24, radius full, --color-surface-subtle (white on a grey page)
+- **Tablet bar:** 944 x 64, padding 0 / 24, no "More"
+- **Mobile bar:** 350 x 64, padding 0 / 16 / 0 / 24, 32px mark, 44px menu button
 - **Logo:** 28px high
 - **Links:** 14 / 20, 32px gap, hover --color-text-brand
-- **Island:** padding 8, 8px gap, 40px buttons. Always three items: my appointments, notifications, account
-- **Menu:** 194px wide, padding 12, radius 20, --shadow-default
+- **Account controls:** outside the bar, 24px to its right. Padding 8, 8px gap, 40px buttons, always three items
 
-> **To decide: Header details.** The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).
+> **To decide: Header details.** The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: how the account controls show on tablet and mobile when signed in (the Figma tablet and mobile headers only exist signed out), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).
 
 ### Footer
 
-Brand Blue, full width, four link columns. The preview is a 1440px footer scaled down to fit.
+Brand Blue, full width. Four link columns on desktop and tablet, two by two on mobile. The desktop and tablet previews are scaled down to fit.
 
-- **Padding:** 72 / 120
+- **Padding:** desktop 72 / 120, tablet 48 / 40, mobile 32 / 20
+- **Columns:** desktop: brand plus four. Tablet: brand and socials on top, four below. Mobile: two by two
 - **Text:** 14 / 20, white at 70%, headings white
 - **Social button:** 40px, white at 20%, 18px icon
 - **Divider:** white at 20%
@@ -437,8 +448,13 @@ Brand Blue, full width, four link columns. The preview is a 1440px footer scaled
 
 ### Motion
 
-Components that move on springs instead of fixed timings, so they follow the pointer and settle naturally. They play by themselves until someone uses them, and fall back to a plain change for people who ask their device for reduced motion. The stretchy highlight lives in Header, account controls, the one-time code in Text fields, and the verification steps here.
+How things move across the product. The rules first, then every place they are used.
 
+- **Motion answers an action:** A control moves because someone clicked, pointed or typed, or because something arrived (a new message). Controls do not move to decorate.
+- **Springs for position, easing for fades:** Anything that slides, stretches or pops uses a spring, so it settles naturally. Colour and opacity changes use --ease-out.
+- **Short:** Three lengths: --dur-fast 0.2s for colour and small changes, --dur-base 0.35s for most moves, --dur-slow 0.5s for a pop that needs to be seen.
+- **One after another:** When several parts change, they go in order, 45ms apart, not all at once.
+- **Reduced motion:** If the device asks for less motion, every item below becomes a plain change with no movement.
 - **Follow the pointer:** stiffness 900, damping 50. No overshoot
 - **Settle on a value:** stiffness 280, damping 22. One small overshoot
 - **Stretchy highlight:** leading edge 640 / 38, trailing edge 170 / 17

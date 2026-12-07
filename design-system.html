@@ -54,6 +54,7 @@
     <li><a href="#dots">Pagination dots</a></li>
     <li><a href="#selection">Checkbox, radio, switch</a></li>
     <li><a href="#fields">Text fields</a></li>
+    <li><a href="#steps">Steps</a></li>
     <li><a href="#search">Search</a></li>
     <li><a href="#dropdown">Dropdown</a></li>
     <li><a href="#cards">Cards</a></li>
@@ -410,6 +411,13 @@
   </dl>
 </section>
 
+<section class="ds-section" id="steps">
+  <h2>Steps</h2>
+  <p>Shows where someone is in a short process, such as verifying a provider profile. Use Back and Next to try it.</p>
+  <div class="demo demo--subtle"><div class="m-steps" data-m-steps="Profile|Documents|Review|Verified"><div class="m-steps__track"><span class="m-steps__bar"></span></div><div class="m-steps__names"></div><div class="m-steps__act"><button class="h-btn h-btn--secondary" type="button"><span>Back</span></button><button class="h-btn h-btn--primary" type="button"><span>Next</span></button></div></div></div>
+  <dl class="spec"><div><dt>Step</dt><dd>32px circle. Done and current: <code>--blue-600</code> with white text. To do: white with a <code>--navy-200</code> border</dd></div><div><dt>Track</dt><dd>4px, <code>--navy-100</code>, filled part <code>--blue-600</code></dd></div><div><dt>Finished</dt><dd>all steps turn green with a tick</dd></div><div><dt>Labels</dt><dd>14 / 20, current <code>--navy-900</code>, others <code>--navy-500</code></dd></div></dl>
+</section>
+
 <section class="ds-section" id="search">
   <h2>Search</h2>
   <p>The main AI search field on the homepage and in the header.</p>
@@ -604,23 +612,17 @@
 
 <section class="ds-section" id="header">
   <h2>Header</h2>
-  <p>A floating pill at the top of every page. It has three states: signed out, signed in, and search.</p>
-  <div class="demo demo--flush">
+  <p>A floating pill at the top of every page. Signed out it holds Sign in and Search with AI. Signed in, the bar keeps only Search with AI, and the account controls stand outside the bar, on the right.</p>
+  <div data-tabs>
+  <div class="h-seg h-seg--light ds-tabs" data-m-seg role="group" aria-label="Screen size"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Tablet</button><button type="button" aria-pressed="false">Mobile</button></div>
+  <div class="demo demo--flush" data-tab-panel>
     <div class="frame frame--white"><div class="canvas-1200">
       <span class="cap">Signed out</span>
-      <div class="h-header">
-        <a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a>
-        <nav class="h-header__nav" aria-label="Example: main"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a><button class="h-navlink" aria-expanded="false">More<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button></nav>
-        <div class="h-header__actions"><a class="h-navlink" href="#header">Sign in</a><button class="h-btn h-btn--primary">Search with AI</button></div>
-      </div>
+      <div class="h-header"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a><button class="h-navlink" aria-expanded="false">More<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button></nav><div class="h-header__actions"><a class="h-navlink" href="#header">Sign in</a><button class="h-btn h-btn--primary">Search with AI</button></div></div>
     </div></div>
-    <div class="frame frame--white"><div class="canvas-1200">
-      <span class="cap">Signed in</span>
-      <div class="h-header">
-        <a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a>
-        <nav class="h-header__nav" aria-label="Example: main, signed in"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a><button class="h-navlink" aria-expanded="false">More<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button></nav>
-        <div class="h-header__actions h-header__actions--signed-in"><button class="h-btn h-btn--primary">Search with AI</button><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#calendar"/></svg></button><button aria-label="Notifications, 2 new" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
-      </div>
+    <div class="frame"><div class="canvas-1200">
+      <span class="cap">Signed in. The account controls are a separate piece, outside the bar</span>
+      <div class="h-headerrow"><div class="h-header h-header--on-white"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, signed in"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a><button class="h-navlink" aria-expanded="false">More<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button></nav><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button></div></div><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#calendar"/></svg></button><button aria-label="Notifications, 2 new" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
     </div></div>
     <div class="frame frame--white"><div class="canvas-1200">
       <span class="cap">Search</span>
@@ -630,20 +632,34 @@
       </div>
     </div></div>
   </div>
+  <div class="demo demo--flush" data-tab-panel hidden>
+    <div class="frame frame--white"><span class="cap">Tablet, 944 wide. Signed out</span>
+      <div class="h-header h-header--tablet"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, tablet"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a></nav><div class="h-header__actions"><a class="h-navlink" href="#header">Sign in</a><button class="h-btn h-btn--primary">Search with AI</button></div></div>
+    </div>
+  </div>
+  <div class="demo demo--flush" data-tab-panel hidden>
+    <div class="frame frame--white"><span class="cap">Mobile, 350 wide. Signed out</span>
+      <div class="h-header h-header--mobile"><a href="#header"><img class="h-header__mark" src="assets/logo/hospital-mark.svg" alt="Hospital.com" width="32" height="32"></a><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button><button class="h-header__menu" type="button" aria-label="Open menu"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div>
+    </div>
+  </div>
+  </div>
   <dl class="spec">
-    <div><dt>Bar</dt><dd>76px high, padding 16 / 24, radius full, <code>--color-surface-subtle</code></dd></div>
+    <div><dt>Desktop bar</dt><dd>76px high, padding 16 / 24, radius full, <code>--color-surface-subtle</code> (white on a grey page)</dd></div>
+    <div><dt>Tablet bar</dt><dd>944 x 64, padding 0 / 24, no "More"</dd></div>
+    <div><dt>Mobile bar</dt><dd>350 x 64, padding 0 / 16 / 0 / 24, 32px mark, 44px menu button</dd></div>
     <div><dt>Logo</dt><dd>28px high</dd></div>
     <div><dt>Links</dt><dd>14 / 20, 32px gap, hover <code>--color-text-brand</code></dd></div>
-    <div><dt>Island</dt><dd>padding 8, 8px gap, 40px buttons. Always three items: my appointments, notifications, account</dd></div>
-    <div><dt>Menu</dt><dd>194px wide, padding 12, radius 20, <code>--shadow-default</code></dd></div>
+    <div><dt>Account controls</dt><dd>outside the bar, 24px to its right. Padding 8, 8px gap, 40px buttons, always three items</dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Header details.</strong> The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).</span></p>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Header details.</strong> The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: how the account controls show on tablet and mobile when signed in (the Figma tablet and mobile headers only exist signed out), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).</span></p>
 </section>
 
 <section class="ds-section" id="footer">
   <h2>Footer</h2>
-  <p>Brand Blue, full width, four link columns. The preview is a 1440px footer scaled down to fit.</p>
-  <div class="demo demo--flush scaled" data-width="1440">
+  <p>Brand Blue, full width. Four link columns on desktop and tablet, two by two on mobile. The desktop and tablet previews are scaled down to fit.</p>
+  <div data-tabs>
+  <div class="h-seg h-seg--light ds-tabs" data-m-seg role="group" aria-label="Screen size"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Tablet</button><button type="button" aria-pressed="false">Mobile</button></div>
+  <div class="demo demo--flush" data-tab-panel><div class="scaled" data-width="1440">
     <footer class="h-footer" style="width:1440px">
       <div class="h-footer__top">
         <div class="h-footer__brand">
@@ -661,9 +677,49 @@
         <span>© 2026 Hospital.com</span>
       </div>
     </footer>
+  </div></div>
+  <div class="demo demo--flush" data-tab-panel hidden><div class="scaled" data-width="1024">
+    <footer class="h-footer h-footer--tablet" style="width:1024px">
+      <div class="h-footer__top">
+        <div class="h-footer__brand">
+          <img src="assets/logo/hospital-logo-horizontal-white.svg" alt="Hospital.com" width="197" height="42">
+          <p>Smarter search for better care. A single place to understand your options, find providers, and take the next step, locally or globally.</p>
+          <div class="h-footer__socials"><a href="#footer" aria-label="Facebook"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#facebook"/></svg></a><a href="#footer" aria-label="YouTube"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#youtube"/></svg></a><a href="#footer" aria-label="Instagram"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#instagram"/></svg></a><a href="#footer" aria-label="TikTok"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#tiktok"/></svg></a></div>
+        </div>
+        <div><h3>For patients</h3><ul><li><a href="#footer">AI Health Assistant</a></li><li><a href="#footer">Find local care</a></li><li><a href="#footer">Find global care</a></li><li><a href="#footer">Patient login</a></li><li><a href="#footer">Patient sign up</a></li></ul></div>
+        <div><h3>For providers</h3><ul><li><a href="#footer">Claim your profile</a></li><li><a href="#footer">Pricing</a></li><li><a href="#footer">Register as a provider</a></li><li><a href="#footer">Login as a provider</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="#footer">About</a></li><li><a href="#footer">Careers</a></li><li><a href="#footer">Contact</a></li></ul></div>
+        <div><h3>Legal</h3><ul><li><a href="#footer">Terms</a></li><li><a href="#footer">Privacy</a></li><li><a href="#footer">AI &amp; medical disclaimer</a></li><li><a href="#footer">Safety information</a></li></ul></div>
+      </div>
+      <div class="h-footer__bottom">
+        <p>Hospital.com provides health information and navigation. It is not a substitute for professional medical advice, diagnosis, or treatment. If this is an emergency, contact your local emergency services.</p>
+        <span>© 2026 Hospital.com</span>
+      </div>
+    </footer>
+  </div></div>
+  <div class="demo demo--subtle" data-tab-panel hidden>
+    <footer class="h-footer h-footer--mobile" style="width:390px">
+      <div class="h-footer__top">
+        <div class="h-footer__brand">
+          <img src="assets/logo/hospital-logo-horizontal-white.svg" alt="Hospital.com" width="197" height="42">
+          <p>Smarter search for better care. A single place to understand your options, find providers, and take the next step, locally or globally.</p>
+          <div class="h-footer__socials"><a href="#footer" aria-label="Facebook"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#facebook"/></svg></a><a href="#footer" aria-label="YouTube"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#youtube"/></svg></a><a href="#footer" aria-label="Instagram"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#instagram"/></svg></a><a href="#footer" aria-label="TikTok"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#tiktok"/></svg></a></div>
+        </div>
+        <div><h3>For patients</h3><ul><li><a href="#footer">AI Health Assistant</a></li><li><a href="#footer">Find local care</a></li><li><a href="#footer">Find global care</a></li><li><a href="#footer">Patient login</a></li><li><a href="#footer">Patient sign up</a></li></ul></div>
+        <div><h3>For providers</h3><ul><li><a href="#footer">Claim your profile</a></li><li><a href="#footer">Pricing</a></li><li><a href="#footer">Register as a provider</a></li><li><a href="#footer">Login as a provider</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="#footer">About</a></li><li><a href="#footer">Careers</a></li><li><a href="#footer">Contact</a></li></ul></div>
+        <div><h3>Legal</h3><ul><li><a href="#footer">Terms</a></li><li><a href="#footer">Privacy</a></li><li><a href="#footer">AI &amp; medical disclaimer</a></li><li><a href="#footer">Safety information</a></li></ul></div>
+      </div>
+      <div class="h-footer__bottom">
+        <p>Hospital.com provides health information and navigation. It is not a substitute for professional medical advice, diagnosis, or treatment. If this is an emergency, contact your local emergency services.</p>
+        <span>© 2026 Hospital.com</span>
+      </div>
+    </footer>
+  </div>
   </div>
   <dl class="spec">
-    <div><dt>Padding</dt><dd>72 / 120</dd></div>
+    <div><dt>Padding</dt><dd>desktop 72 / 120, tablet 48 / 40, mobile 32 / 20</dd></div>
+    <div><dt>Columns</dt><dd>desktop: brand plus four. Tablet: brand and socials on top, four below. Mobile: two by two</dd></div>
     <div><dt>Text</dt><dd>14 / 20, white at 70%, headings white</dd></div>
     <div><dt>Social button</dt><dd>40px, white at 20%, 18px icon</dd></div>
     <div><dt>Divider</dt><dd>white at 20%</dd></div>
@@ -676,13 +732,33 @@
 
 <section class="ds-section" id="motion">
   <h2>Motion</h2>
-  <p>Components that move on springs instead of fixed timings, so they follow the pointer and settle naturally. They play by themselves until someone uses them, and fall back to a plain change for people who ask their device for reduced motion. The stretchy highlight lives in <a class="h-link" href="#header">Header, account controls</a>, the one-time code in <a class="h-link" href="#fields">Text fields</a>, and the verification steps here.</p>
-  <div class="demo demo--subtle">
-    <div class="row row--top" style="gap:40px 64px">
-      <div><span class="cap">Verification steps</span>
-        <div class="m-steps" data-m-steps="Profile|Documents|Review|Verified"><div class="m-steps__track"><span class="m-steps__bar"></span></div><div class="m-steps__names"></div><div class="m-steps__act"><button class="h-btn h-btn--secondary" type="button"><span>Back</span></button><button class="h-btn h-btn--primary" type="button"><span>Next</span></button></div></div></div>
-    </div>
-  </div>
+  <p>How things move across the product. The rules first, then every place they are used.</p>
+  <h3>Rules</h3>
+  <dl class="spec spec--stack">
+    <div><dt>Motion answers an action</dt><dd>A control moves because someone clicked, pointed or typed, or because something arrived (a new message). Controls do not move to decorate.</dd></div>
+    <div><dt>Springs for position, easing for fades</dt><dd>Anything that slides, stretches or pops uses a spring, so it settles naturally. Colour and opacity changes use <code>--ease-out</code>.</dd></div>
+    <div><dt>Short</dt><dd>Three lengths: <code>--dur-fast</code> 0.2s for colour and small changes, <code>--dur-base</code> 0.35s for most moves, <code>--dur-slow</code> 0.5s for a pop that needs to be seen.</dd></div>
+    <div><dt>One after another</dt><dd>When several parts change, they go in order, 45ms apart, not all at once.</dd></div>
+    <div><dt>Reduced motion</dt><dd>If the device asks for less motion, every item below becomes a plain change with no movement.</dd></div>
+  </dl>
+  <h3>Where it is used</h3>
+  <div class="demo"><table class="motiontable">
+    <thead><tr><th>Part</th><th>What moves</th><th>See it</th></tr></thead>
+    <tbody>
+      <tr><td>Account controls</td><td>The highlight stretches from one icon to the next. The bell rings and its count pops when a message arrives. Calendar and account icons make a small move when chosen</td><td><a class="h-link" href="#account">Account controls</a></td></tr>
+      <tr><td>Segmented control and size tabs</td><td>The white pill slides to the chosen option</td><td><a class="h-link" href="#selection">Checkbox, radio, switch</a></td></tr>
+      <tr><td>Switch</td><td>The thumb slides across and stretches a little on the way</td><td><a class="h-link" href="#selection">Checkbox, radio, switch</a></td></tr>
+      <tr><td>Save a provider</td><td>The bookmark fills and pops, with a small burst</td><td><a class="h-link" href="#icon-buttons">Icon buttons</a></td></tr>
+      <tr><td>Rating input</td><td>Stars fill one after another; the clicked one bursts</td><td><a class="h-link" href="#cards">Cards, rating</a></td></tr>
+      <tr><td>One-time code</td><td>Each box pops as it is filled; the row turns into "Verified"</td><td><a class="h-link" href="#fields">Text fields</a></td></tr>
+      <tr><td>Steps</td><td>The track fills to the next step and the step pops</td><td><a class="h-link" href="#steps">Steps</a></td></tr>
+      <tr><td>Voice search</td><td>A live waveform scrolls while listening. The send arrow reshapes into a tick, 0.45s</td><td><a class="h-link" href="#search">Search</a></td></tr>
+      <tr><td>Cards</td><td>Provider tile lifts 2px on hover</td><td><a class="h-link" href="#cards">Cards</a></td></tr>
+      <tr><td>Skeleton</td><td>A lighter band moves left to right, 1.4s, while content loads</td><td><a class="h-link" href="#skeleton">Skeleton</a></td></tr>
+      <tr><td>Illustrations</td><td>Staged loops; the route in "Your next step" draws itself; the aircraft windows play looped video</td><td><a class="h-link" href="illustrations.html">Illustrations</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Spring values</h3>
   <dl class="spec">
     <div><dt>Follow the pointer</dt><dd>stiffness 900, damping 50. No overshoot</dd></div>
     <div><dt>Settle on a value</dt><dd>stiffness 280, damping 22. One small overshoot</dd></div>

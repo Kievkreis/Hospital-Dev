@@ -289,3 +289,11 @@ a.card:hover { border-color: var(--blue-600); }
 .h-seg.ds-tabs { display: flex; width: max-content; margin: 0 0 16px; }
 .h-seg.ds-tabs button { flex: none; padding: 0 20px; }
 [data-tab-panel][hidden] { display: none; }
+
+.spec--stack { display: grid; gap: 12px; }
+.spec--stack > div { display: grid; grid-template-columns: 240px 1fr; gap: 16px; }
+.motiontable { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.motiontable th { padding: 0 24px 12px 0; text-align: left; font-weight: 400; font-size: 13px; color: var(--color-text-subtle); }
+.motiontable td { padding: 12px 24px 12px 0; border-top: 1px solid var(--color-border-subtle); vertical-align: top; color: var(--color-text-secondary); }
+.motiontable td:first-child { white-space: nowrap; color: var(--color-text-primary); }
+.motiontable td:last-child { white-space: nowrap; padding-right: 0; }
