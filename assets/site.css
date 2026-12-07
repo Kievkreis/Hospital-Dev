@@ -68,7 +68,7 @@ a.card:hover { border-color: var(--blue-600); }
 .ds-section { padding: 40px 0 56px; border-top: 1px solid var(--navy-200); }
 .ds-section > h2 { font: 350 24px/32px var(--font-sans); margin: 0 0 8px; }
 .ds-section > p { max-width: 68ch; margin: 0 0 24px; color: var(--color-text-muted); }
-.ds-section h3 { font: 500 16px/24px var(--font-sans); color: var(--color-text-primary); margin: 40px 0 12px; }
+.ds-section h3 { font: 500 18px/24px var(--font-sans); color: var(--color-text-primary); margin: 40px 0 12px; }
 .ds-section h3:first-of-type { margin-top: 28px; }
 .ds-group + .ds-section { border-top: 0; padding-top: 16px; }
 .ds-groupwrap { margin-top: 104px; }
