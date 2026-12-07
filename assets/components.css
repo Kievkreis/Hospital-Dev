@@ -812,3 +812,27 @@ textarea.h-input--area { display: block; height: auto; min-height: 96px; padding
 .h-fab .h-icon { width: 16px; height: 16px; }
 .h-fab .h-count { position: absolute; top: -4px; right: -4px; }
 @media (prefers-reduced-motion: reduce) { .h-fab { transition: none; } }
+/* ---- My appointments page ---- */
+.h-apptpage { display: grid; gap: 32px; min-width: 900px; }
+.h-apptpage__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.ds-section h3.h-apptpage__title, .h-apptpage__title { margin: 0 0 8px; font: 350 32px/36px var(--font-sans); color: var(--navy-900); }
+.h-apptpage__head p { margin: 0; font: 400 16px/24px var(--font-sans); color: var(--color-text-muted); }
+.h-apptpage .h-seg.ds-tabs { margin-bottom: 24px; background: #fff; }
+.h-apptpage .h-seg.ds-tabs .h-seg__pill { background: var(--navy-50); box-shadow: none; }
+.h-apptlist { display: grid; gap: 12px; }
+.h-apptlist[hidden] { display: none; }
+.h-appt { display: flex; align-items: flex-start; gap: 16px; padding: 12px; border: 1px solid var(--color-border-subtle); border-radius: 20px; background: #fff; }
+.h-appt__date { flex: none; display: grid; place-content: center; justify-items: center; width: 84px; height: 56px; border-radius: 12px; background: var(--blue-50); }
+.h-appt__date span { font: 400 12px/16px var(--font-sans); color: var(--navy-500); }
+.h-appt__date strong { font: 400 14px/18px var(--font-sans); color: var(--navy-900); }
+.h-appt__photo { flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; object-position: 50% 0; }
+.h-appt__main { flex: 1; display: grid; gap: 4px; min-width: 0; }
+.h-appt__main .h-provider__name { margin: 0; max-width: none; color: var(--color-text-heading); }
+.h-appt .h-meta { align-items: center; gap: 6px; font-size: 12px; line-height: 16px; }
+.h-appt .h-meta > .h-icon { width: 12px; height: 12px; }
+.h-appt__dot { width: 3px; height: 3px; margin: 0 4px; border-radius: 50%; background: var(--navy-300); }
+.h-appt__note { margin: 4px 0 0; font: 400 12px/16px var(--font-sans); color: var(--color-text-muted); }
+.h-appt__side { flex: none; display: grid; gap: 12px; justify-items: end; }
+.h-appt__actions { display: flex; align-items: center; gap: 8px; }
+.h-appt__actions .h-link { margin-left: 8px; font-size: 14px; }
+@media (max-width: 700px) { .h-appt { flex-wrap: wrap; } .h-appt__side { width: 100%; justify-items: stretch; } .h-appt__actions { flex-wrap: wrap; } }

@@ -321,6 +321,14 @@ For search submit, voice input and compact actions. Every icon button needs an a
 
 Text links for moving to another page. Navigation links sit in the header and its menu. A disabled link stays visible but cannot be followed.
 
+### Breadcrumb
+
+Shows where a page sits and gives a way back. The last item is the current page and is not a link.
+
+- **Text:** 12 / 16. Links --navy-900, current page at 40%
+- **Separator:** 12px chevron, 4px gap
+- **Hover:** --color-text-brand, underlined
+
 ### Tags and labels
 
 Tags are selectable filter chips. The section label is a small uppercase marker above a section heading.
@@ -515,19 +523,11 @@ The map beside search results and saved lists, and the smaller one on a profile.
 Shown where a list has nothing in it yet. It says what belongs here and gives one way to start.
 
 - **Layout:** centred, 16px gap, padding 64 / 40, text up to 440 wide
-- **Icon:** 24px in a 64px --blue-50 circle, --blue-600
+- **Icon:** shows what is missing (a doctor, a clinic, a search, a chat). 24px in a 64px --blue-50 circle, --blue-600
 - **Text:** title H3 24 / 32, body 16 / 24 --color-text-muted
 - **Action:** one primary button; a second, secondary one only when there is a real alternative
 - **Where:** saved doctors and clinics, search with no results (the map stays), recent chats
 - **In Figma:** UI Screens, 07 · Bookmarks: "Saved doctors · empty" and "Saved clinics · empty"
-
-### Breadcrumb
-
-Shows where a page sits and gives a way back. The last item is the current page and is not a link.
-
-- **Text:** 12 / 16. Links --navy-900, current page at 40%
-- **Separator:** 12px chevron, 4px gap
-- **Hover:** --color-text-brand, underlined
 
 ### Account controls and menus
 
@@ -563,6 +563,19 @@ Brand Blue, full width. Four link columns on desktop and tablet, two by two on m
 
 > **Fix in Figma: Footer links.** Insurance plans (For patients) and Blog (Company) were added here for the new pages. The Figma footer still has the old lists.
 
+### My appointments
+
+The patient's own page for visits, outside the AI chat. It opens from the calendar icon in the account controls and from "My appointments" in the mobile menu. Built only from parts above. Switch the tabs to see each list.
+
+- **Tabs:** Upcoming, Requests, Past, each with a count. Segmented control
+- **Row:** card with padding 12, radius 20: date block, 56px photo, name, specialty, time and place, status, actions
+- **Statuses:** Confirmed, Requested, New time, Completed, Cancelled
+- **Actions:** Confirmed: directions or join video, reschedule, cancel. New time: accept, choose another, decline. Requested: cancel request. Past: book again, leave a review
+- **Empty:** the empty state with "Find a doctor"
+- **Mobile:** the row stacks: date and status on top, actions full width below
+
+> **To decide: New page.** Modelled on how Zocdoc shows appointments, with our two flows (request and booked slot). Not in the approved Figma screens yet; the Figma draft sits inside the chat layout. Open points: whether Requests is its own tab or mixed into Upcoming, and whether cancelling needs a reason.
+
 ### Dialog and file upload
 
 A dialog sits over the page for one focused task. This one changes the profile photo and holds the upload area.
@@ -597,7 +610,7 @@ Optional. A small round button in the bottom right corner that reopens the AI as
 
 ### Motion
 
-How things move across the product. The rules first, then every place they are used.
+How things move across the product. The rules are here; the list of places and the exact values are folded away below.
 
 - **Motion answers an action:** A control moves because someone clicked, pointed or typed, or because something arrived (a new message). Controls do not move to decorate.
 - **Springs for position, easing for fades:** Anything that slides, stretches or pops uses a spring, so it settles naturally. Colour and opacity changes use --ease-out.

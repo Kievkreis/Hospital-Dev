@@ -49,6 +49,7 @@
     <li><a href="#buttons">Buttons</a></li>
     <li><a href="#icon-buttons">Icon buttons</a></li>
     <li><a href="#links">Links</a></li>
+    <li><a href="#breadcrumb">Breadcrumb</a></li>
     <li><a href="#tags">Tags and labels</a></li>
     <li><a href="#status">Status and badges</a></li>
     <li><a href="#feedback">Tooltip and toast</a></li>
@@ -70,10 +71,13 @@
   </ul>
   <h2>Navigation</h2>
   <ul>
-    <li><a href="#breadcrumb">Breadcrumb</a></li>
     <li><a href="#account">Account controls and menus</a></li>
     <li><a href="#header">Header</a></li>
     <li><a href="#footer">Footer</a></li>
+  </ul>
+  <h2>Pages</h2>
+  <ul>
+    <li><a href="#appointments">My appointments</a></li>
   </ul>
   <h2>Additional</h2>
   <ul>
@@ -284,6 +288,13 @@
       </tbody>
     </table>
   </div>
+</section>
+
+<section class="ds-section" id="breadcrumb">
+  <h2>Breadcrumb</h2>
+  <p>Shows where a page sits and gives a way back. The last item is the current page and is not a link.</p>
+  <div class="demo"><nav aria-label="Example: breadcrumb"><ol class="h-crumbs"><li><a href="#breadcrumb">Home</a></li><li><a href="#breadcrumb">Find care</a></li><li><span aria-current="page">Search results</span></li></ol></nav></div>
+  <dl class="spec"><div><dt>Text</dt><dd>12 / 16. Links <code>--navy-900</code>, current page at 40%</dd></div><div><dt>Separator</dt><dd>12px chevron, 4px gap</dd></div><div><dt>Hover</dt><dd><code>--color-text-brand</code>, underlined</dd></div></dl>
 </section>
 
 <section class="ds-section" id="tags">
@@ -715,23 +726,16 @@
 <section class="ds-section" id="empty">
   <h2>Empty state</h2>
   <p>Shown where a list has nothing in it yet. It says what belongs here and gives one way to start.</p>
-  <div class="demo"><div class="row row--top" style="gap:24px"><div class="h-empty"><i><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bookmark"/></svg></i><strong>No saved doctors yet</strong><p>Tap the bookmark on a doctor’s card and they will be kept here, ready when you want to book.</p><a class="h-btn h-btn--primary" href="#empty">Find a doctor</a></div><div class="h-empty"><i><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bookmark"/></svg></i><strong>No saved clinics yet</strong><p>Tap the bookmark on a clinic’s card and it will be kept here, so you can compare and come back later.</p><a class="h-btn h-btn--primary" href="#empty">Find a clinic</a></div></div></div>
-  <details class="ds-more"><summary>More empty states</summary>
+  <details class="ds-more"><summary>Show the empty states</summary>
+  <div class="demo"><div class="row row--top" style="gap:24px"><div class="h-empty"><i><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></i><strong>No saved doctors yet</strong><p>Tap the bookmark on a doctor’s card and they will be kept here, ready when you want to book.</p><a class="h-btn h-btn--primary" href="#empty">Find a doctor</a></div><div class="h-empty"><i><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#building"/></svg></i><strong>No saved clinics yet</strong><p>Tap the bookmark on a clinic’s card and it will be kept here, so you can compare and come back later.</p><a class="h-btn h-btn--primary" href="#empty">Find a clinic</a></div></div></div>
   <div class="demo"><div class="row row--top" style="gap:24px"><div class="h-empty"><i><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#search"/></svg></i><strong>No providers match your search</strong><p>Try a wider area, another day, or remove a filter.</p><span class="row" style="gap:8px;justify-content:center"><a class="h-btn h-btn--primary" href="#empty">Clear filters</a><a class="h-btn h-btn--secondary" href="#empty">Ask AI instead</a></span></div><div class="h-empty"><i><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#message-square"/></svg></i><strong>No chats yet</strong><p>Ask about a symptom, a treatment or a provider to start.</p><a class="h-btn h-btn--primary" href="#empty">Start a chat</a></div></div></div>
   </details>
-  <dl class="spec"><div><dt>Layout</dt><dd>centred, 16px gap, padding 64 / 40, text up to 440 wide</dd></div><div><dt>Icon</dt><dd>24px in a 64px <code>--blue-50</code> circle, <code>--blue-600</code></dd></div><div><dt>Text</dt><dd>title H3 24 / 32, body 16 / 24 <code>--color-text-muted</code></dd></div><div><dt>Action</dt><dd>one primary button; a second, secondary one only when there is a real alternative</dd></div><div><dt>Where</dt><dd>saved doctors and clinics, search with no results (the map stays), recent chats</dd></div><div><dt>In Figma</dt><dd>UI Screens, 07 · Bookmarks: "Saved doctors · empty" and "Saved clinics · empty"</dd></div></dl>
+  <dl class="spec"><div><dt>Layout</dt><dd>centred, 16px gap, padding 64 / 40, text up to 440 wide</dd></div><div><dt>Icon</dt><dd>shows what is missing (a doctor, a clinic, a search, a chat). 24px in a 64px <code>--blue-50</code> circle, <code>--blue-600</code></dd></div><div><dt>Text</dt><dd>title H3 24 / 32, body 16 / 24 <code>--color-text-muted</code></dd></div><div><dt>Action</dt><dd>one primary button; a second, secondary one only when there is a real alternative</dd></div><div><dt>Where</dt><dd>saved doctors and clinics, search with no results (the map stays), recent chats</dd></div><div><dt>In Figma</dt><dd>UI Screens, 07 · Bookmarks: "Saved doctors · empty" and "Saved clinics · empty"</dd></div></dl>
 </section>
 
 </div>
 
 <div class="ds-groupwrap"><h2 class="ds-group">Navigation</h2>
-
-<section class="ds-section" id="breadcrumb">
-  <h2>Breadcrumb</h2>
-  <p>Shows where a page sits and gives a way back. The last item is the current page and is not a link.</p>
-  <div class="demo"><nav aria-label="Example: breadcrumb"><ol class="h-crumbs"><li><a href="#breadcrumb">Home</a></li><li><a href="#breadcrumb">Find care</a></li><li><span aria-current="page">Search results</span></li></ol></nav></div>
-  <dl class="spec"><div><dt>Text</dt><dd>12 / 16. Links <code>--navy-900</code>, current page at 40%</dd></div><div><dt>Separator</dt><dd>12px chevron, 4px gap</dd></div><div><dt>Hover</dt><dd><code>--color-text-brand</code>, underlined</dd></div></dl>
-</section>
 
 <section class="ds-section" id="account">
   <h2>Account controls and menus</h2>
@@ -908,6 +912,33 @@
 </section>
 </div>
 
+<div class="ds-groupwrap"><h2 class="ds-group">Pages</h2>
+
+<section class="ds-section" id="appointments">
+  <h2>My appointments</h2>
+  <p>The patient's own page for visits, outside the AI chat. It opens from the calendar icon in the account controls and from "My appointments" in the mobile menu. Built only from parts above. Switch the tabs to see each list.</p>
+  <div class="demo demo--flush"><div class="frame"><div class="h-apptpage">
+    <div class="h-headerrow"><div class="h-header h-header--on-white"><a href="#appointments"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, appointments"><a class="h-navlink" href="#appointments">Find care</a><a class="h-navlink" href="#appointments">Global care</a><a class="h-navlink" href="#appointments">For providers</a></nav><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button></div></div><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#calendar"/></svg></button><button aria-label="Notifications, 2 new" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
+    <div class="h-apptpage__head"><div><h3 class="h-apptpage__title">My appointments</h3><p>Your visits and requests in one place.</p></div><a class="h-btn h-btn--primary" href="#appointments">Book a new visit</a></div>
+    <div data-tabs>
+      <div class="h-seg ds-tabs" data-m-seg role="group" aria-label="Appointments"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Upcoming · 2</button><button type="button" aria-pressed="false">Requests · 2</button><button type="button" aria-pressed="false">Past · 2</button></div>
+      <div class="h-apptlist" data-tab-panel><article class="h-appt"><div class="h-appt__date"><span>Fri</span><strong>Sep 11</strong></div><img class="h-appt__photo" src="assets/photos/thumbs/doctors/doctor-10-smiling-female-doctor-hospital.jpg" alt="" width="56" height="56"><div class="h-appt__main"><p class="h-provider__name">Doris McQuenn<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></p><p class="h-meta"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg>Orthopedist</p><p class="h-meta"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"/></svg>09:00 AM<span class="h-appt__dot"></span><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Clinica IMED Toronto, 123 Maple Street</p></div><div class="h-appt__side"><span class="h-status h-status--success">Confirmed</span><div class="h-appt__actions"><button class="h-btn h-btn--secondary h-btn--sm" type="button">Get directions</button><button class="h-btn h-btn--secondary h-btn--sm" type="button">Reschedule</button><a class="h-link" href="#appointments">Cancel</a></div></div></article><article class="h-appt"><div class="h-appt__date"><span>Wed</span><strong>Sep 16</strong></div><img class="h-appt__photo" src="assets/photos/thumbs/doctors/doctor-12-female-doctor-arms-crossed-clinic.jpg" alt="" width="56" height="56"><div class="h-appt__main"><p class="h-provider__name">Solomia Freid<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></p><p class="h-meta"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg>Physiotherapist</p><p class="h-meta"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"/></svg>02:30 PM<span class="h-appt__dot"></span><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Video visit</p><p class="h-appt__note">The link opens 10 minutes before the visit.</p></div><div class="h-appt__side"><span class="h-status h-status--success">Confirmed</span><div class="h-appt__actions"><button class="h-btn h-btn--primary h-btn--sm" type="button">Join video visit</button><button class="h-btn h-btn--secondary h-btn--sm" type="button">Reschedule</button><a class="h-link" href="#appointments">Cancel</a></div></div></article></div>
+      <div class="h-apptlist" data-tab-panel hidden><article class="h-appt"><div class="h-appt__date"><span>Mon</span><strong>Sep 21</strong></div><img class="h-appt__photo" src="assets/photos/thumbs/doctors/doctor-06-young-female-doctor-office.jpg" alt="" width="56" height="56"><div class="h-appt__main"><p class="h-provider__name">Emily Carter<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></p><p class="h-meta"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg>Dermatologist</p><p class="h-meta"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"/></svg>10:00 AM<span class="h-appt__dot"></span><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Lakeshore Medical Centre</p><p class="h-appt__note">The clinic could not do Fri, Sep 18 and suggests this time instead.</p></div><div class="h-appt__side"><span class="h-status h-status--warning">New time</span><div class="h-appt__actions"><button class="h-btn h-btn--primary h-btn--sm" type="button">Accept new time</button><button class="h-btn h-btn--secondary h-btn--sm" type="button">Choose another</button><a class="h-link" href="#appointments">Decline</a></div></div></article><article class="h-appt"><div class="h-appt__date"><span>Any</span><strong>Morning</strong></div><img class="h-appt__photo" src="assets/photos/thumbs/doctors/doctor-10-smiling-female-doctor-hospital.jpg" alt="" width="56" height="56"><div class="h-appt__main"><p class="h-provider__name">Doris McQuenn<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></p><p class="h-meta"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg>Orthopedist</p><p class="h-meta"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"/></svg>Mon, Wed or Fri<span class="h-appt__dot"></span><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Clinica IMED Toronto</p><p class="h-appt__note">Sent today. The clinic usually answers within one working day.</p></div><div class="h-appt__side"><span class="h-status h-status--info">Requested</span><div class="h-appt__actions"><a class="h-link" href="#appointments">Cancel request</a></div></div></article></div>
+      <div class="h-apptlist" data-tab-panel hidden><article class="h-appt"><div class="h-appt__date"><span>Tue</span><strong>Aug 4</strong></div><img class="h-appt__photo" src="assets/photos/thumbs/doctors/doctor-12-female-doctor-arms-crossed-clinic.jpg" alt="" width="56" height="56"><div class="h-appt__main"><p class="h-provider__name">Solomia Freid<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></p><p class="h-meta"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg>Physiotherapist</p><p class="h-meta"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"/></svg>11:00 AM<span class="h-appt__dot"></span><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Riverside Family Health</p></div><div class="h-appt__side"><span class="h-status h-status--neutral">Completed</span><div class="h-appt__actions"><button class="h-btn h-btn--secondary h-btn--sm" type="button">Book again</button><a class="h-link" href="#appointments">Leave a review</a></div></div></article><article class="h-appt"><div class="h-appt__date"><span>Thu</span><strong>Jul 9</strong></div><img class="h-appt__photo" src="assets/photos/thumbs/doctors/doctor-06-young-female-doctor-office.jpg" alt="" width="56" height="56"><div class="h-appt__main"><p class="h-provider__name">Emily Carter<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></p><p class="h-meta"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg>Dermatologist</p><p class="h-meta"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"/></svg>04:00 PM<span class="h-appt__dot"></span><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Video visit</p></div><div class="h-appt__side"><span class="h-status h-status--error">Cancelled</span><div class="h-appt__actions"><button class="h-btn h-btn--secondary h-btn--sm" type="button">Book again</button></div></div></article></div>
+    </div>
+  </div></div></div>
+  <dl class="spec">
+    <div><dt>Tabs</dt><dd>Upcoming, Requests, Past, each with a count. Segmented control</dd></div>
+    <div><dt>Row</dt><dd>card with padding 12, radius 20: date block, 56px photo, name, specialty, time and place, status, actions</dd></div>
+    <div><dt>Statuses</dt><dd>Confirmed, Requested, New time, Completed, Cancelled</dd></div>
+    <div><dt>Actions</dt><dd>Confirmed: directions or join video, reschedule, cancel. New time: accept, choose another, decline. Requested: cancel request. Past: book again, leave a review</dd></div>
+    <div><dt>Empty</dt><dd>the empty state with "Find a doctor"</dd></div>
+    <div><dt>Mobile</dt><dd>the row stacks: date and status on top, actions full width below</dd></div>
+  </dl>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>New page.</strong> Modelled on how Zocdoc shows appointments, with our two flows (request and booked slot). Not in the approved Figma screens yet; the Figma draft sits inside the chat layout. Open points: whether Requests is its own tab or mixed into Upcoming, and whether cancelling needs a reason.</span></p>
+</section>
+</div>
+
 <div class="ds-groupwrap"><h2 class="ds-group">Additional</h2>
 
 <section class="ds-section" id="dialog">
@@ -958,7 +989,7 @@
 
 <section class="ds-section" id="motion">
   <h2>Motion</h2>
-  <p>How things move across the product. The rules first, then every place they are used.</p>
+  <p>How things move across the product. The rules are here; the list of places and the exact values are folded away below.</p>
   <h3>Rules</h3>
   <dl class="spec spec--stack">
     <div><dt>Motion answers an action</dt><dd>A control moves because someone clicked, pointed or typed, or because something arrived (a new message). Controls do not move to decorate.</dd></div>
@@ -967,6 +998,7 @@
     <div><dt>One after another</dt><dd>When several parts change, they go in order, 45ms apart, not all at once.</dd></div>
     <div><dt>Reduced motion</dt><dd>If the device asks for less motion, every item below becomes a plain change with no movement.</dd></div>
   </dl>
+  <details class="ds-more"><summary>Where it is used, and the spring values</summary>
   <h3>Where it is used</h3>
   <div class="demo"><table class="motiontable">
     <thead><tr><th>Part</th><th>What moves</th><th>See it</th></tr></thead>
@@ -992,6 +1024,7 @@
     <div><dt>Pop on select</dt><dd>stiffness 520, damping 16</dd></div>
     <div><dt>CSS easing</dt><dd><code>--ease-out</code> for fades and slides, <code>--ease-spring</code> for a small bounce</dd></div>
   </dl>
+  </details>
   <p style="margin-top:16px" class="row"><a class="h-btn h-btn--secondary" href="assets/motion.js" download><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#download"/></svg>motion.js</a><a class="h-btn h-btn--secondary" href="assets/motion.css" download><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#download"/></svg>motion.css</a></p>
 </section>
 
