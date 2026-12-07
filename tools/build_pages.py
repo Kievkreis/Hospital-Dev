@@ -14,7 +14,7 @@ HEAD = f'''<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">'''
-NAV = [("./", "Overview", "index"), ("gradient.html", "Gradient", "gradient"), ("design-system.html", "Design system", "design-system"), ("illustrations.html", "Illustrations", "illustrations")]
+NAV = [("./", "Overview", "index"), ("gradient.html", "Gradient", "gradient"), ("design-system.html", "Design system", "design-system"), ("illustrations.html", "Illustrations", "illustrations"), ("open-items.html", "Open items", "open-items")]
 def topbar(current):
     links = "\n".join(f'    <a href="{h}"{" aria-current=\"page\"" if k == current else ""}>{t}</a>' for h, t, k in NAV)
     return f'''<header class="topbar">
@@ -30,6 +30,19 @@ src = src.replace("{{head}}", HEAD)
 src = re.sub(r"\{\{topbar:([\w-]+)\}\}", lambda m: topbar(m.group(1)), src)
 src = re.sub(r"\{\{i:([\w-]+)\}\}", icon, src)
 (root / "design-system.html").write_text(src)
+
+# open items page: the two lists are collected from the notes in the design system source
+raw = (root / "tools/design-system.src.html").read_text()
+found = {"fix": [], "decide": []}
+for sec in re.finditer(r'<section class="ds-section" id="([\w-]+)">\s*<h2>(.*?)</h2>(.*?)</section>', raw, re.S):
+    for note in re.finditer(r'<(?:p|div) class="(note[^"]*)">((?:(?!class="note).)*?)<strong>(.*?)</strong>', sec.group(3), re.S):
+        if "note--info" in note.group(1): continue
+        kind = "fix" if "note--fix" in note.group(1) else "decide"
+        found[kind].append(f'<li><a href="design-system.html#{sec.group(1)}">{sec.group(2)}</a><span>{note.group(3).rstrip(".")}</span></li>')
+op = (root / "tools/open-items.src.html").read_text().replace("{{head}}", HEAD)
+op = re.sub(r"\{\{topbar:([\w-]+)\}\}", lambda m: topbar(m.group(1)), op)
+op = op.replace("{{jump:fix}}", "\n".join(found["fix"])).replace("{{jump:decide}}", "\n".join(found["decide"]))
+(root / "open-items.html").write_text(re.sub(r"\{\{i:([\w-]+)\}\}", icon, op))
 for name in ("index", "gradient", "illustrations"):
     p = root / f"{name}.html"; s = p.read_text()
     s = re.sub(r'<header class="topbar">.*?</header>', lambda m: topbar(name), s, flags=re.S)

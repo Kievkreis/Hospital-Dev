@@ -64,6 +64,11 @@ a.card:hover { border-color: var(--blue-600); }
 .ds-nav a:hover { color: var(--color-text-primary); background: var(--navy-100); }
 .ds-nav a.is-current { color: var(--blue-700); background: var(--blue-100); }
 
+.ds--single { grid-template-columns: minmax(0, 1fr); max-width: 1040px; }
+.ds--single .ds-intro { margin-bottom: 40px; }
+.ds--single .ds-section--first { border-top: 0; padding-top: 0; }
+.ds--single .ds-section--first h3:first-of-type { margin-top: 0; }
+.legend a { color: var(--color-text-brand); }
 .ds-intro { margin-bottom: 72px; }
 .ds-intro .meta { margin-top: 20px; font-size: 14px; line-height: 20px; color: var(--color-text-muted); }
 .ds-group { margin: 0 0 20px; padding-top: 8px; font: 250 40px/44px var(--font-sans); letter-spacing: -0.5px; color: var(--color-text-primary); }

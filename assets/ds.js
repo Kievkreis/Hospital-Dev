@@ -144,30 +144,6 @@
     sgrid.append(el('button', { 'data-copy': `specialty-${n}` }, `${icon('specialty-' + n)}<span>${n}</span>`));
   }
 
-  // checklist: remembered per browser, harmless if storage is unavailable
-  const KEY = 'hospital-ds-checks';
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saved = {}; }
-  document.querySelectorAll('#checks input').forEach((box) => {
-    box.checked = !!saved[box.dataset.k];
-    box.addEventListener('change', () => {
-      saved[box.dataset.k] = box.checked;
-      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* keep the tick for this visit only */ }
-    });
-  });
-
-  // lists of flagged items, built from the notes on the page
-  const jump = (target, selector) => {
-    const list = $(target);
-    document.querySelectorAll(selector).forEach((n) => {
-      const sec = n.closest('.ds-section');
-      const title = n.querySelector('strong')?.textContent.replace(/\.$/, '') || '';
-      list.append(el('li', {}, `<a href="#${sec.id}">${sec.querySelector('h2').textContent}</a><span>${title}</span>`));
-    });
-  };
-  jump('#fix-list', '.note--fix');
-  jump('#decide-list', '.note:not(.note--fix):not(.note--info)');
-
   // current section in the side nav
   const links = [...document.querySelectorAll('.ds-nav a')];
   const byId = Object.fromEntries(links.map((a) => [a.hash.slice(1), a]));

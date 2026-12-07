@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open items · Hospital.com</title>
+{{head}}
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/components.css">
+</head>
+<body>
+{{topbar:open-items}}
+<main class="ds ds--single">
+<header class="ds-intro">
+  <h1>Open items</h1>
+  <p class="lead">What we are waiting for, what still has to be fixed in Figma, and what is on the design system page only as a proposal.</p>
+</header>
+<section class="ds-section ds-section--first">
+  <h3>Checklist</h3>
+  <div class="demo">
+    <div class="checks" id="checks">
+      <h4>Needed from the client</h4>
+      <label class="h-check"><input type="checkbox" data-k="insurers"><span><b>Insurers.</b> The list of insurers to show and permission to use their logos. Logos in the design are examples.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="reviews"><span><b>Reviews.</b> Real provider reviews for the For providers page. The current ones are placeholders.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="faq"><span><b>FAQ.</b> We draft the answers, the client corrects and approves them.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="socials"><span><b>Social links.</b> Facebook, YouTube, Instagram and TikTok addresses for the footer.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="footer"><span><b>Footer links.</b> Confirm the final list of pages in the four columns.</span></label>
+      <h4>Product decisions</h4>
+      <label class="h-check"><input type="checkbox" data-k="hero"><span><b>Homepage search.</b> Does the hero field open the AI chat, and what exactly does "Search with AI" in the header do?</span></label>
+      <label class="h-check"><input type="checkbox" data-k="login"><span><b>Sign-in methods.</b> Which ways to sign in, register and reset a password are supported. Decides the "Try another method" link.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="unclaimed"><span><b>Unclaimed profiles.</b> Who receives a "Request appointment" sent to a profile nobody has claimed. It also conflicts with the pricing page, where the request form is a paid feature.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="portal"><span><b>Provider portal.</b> Scope of the claim flow and the provider workspace.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="appointments"><span><b>My appointments.</b> Confirm the entry in the header island, next to notifications.</span></label>
+      <h4>From design</h4>
+      <label class="h-check"><input type="checkbox" data-k="figma-page"><span><b>Components page in Figma.</b> Rebuild everything from the design system page as clean components on one page, replacing the third-party leftovers and duplicates.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="boards"><span><b>Colour and typography boards.</b> Bring them in line with the variables and styles.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="responsive"><span><b>Tablet and mobile type sizes.</b> One agreed set.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="specialty"><span><b>Specialty icons.</b> The full named set.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="states"><span><b>States.</b> Disabled states, card states and the interactive states audit promised to the developers.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="phone-label"><span><b>"See phone number".</b> A shorter label where it does not fit.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="slide"><span><b>Login.</b> The third slide.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="photos"><span><b>Photos.</b> Licensed photos inside the existing illustrations.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="illustrations"><span><b>Illustrations page.</b> Illustrations for review with the client.</span></label>
+    </div>
+    <p class="checks__hint">Ticks are saved in this browser only.</p>
+  </div>
+  <h3>Fix in Figma</h3>
+  <div class="demo"><ol class="jump">{{jump:fix}}</ol></div>
+  <h3>To decide</h3>
+  <div class="demo"><ol class="jump">{{jump:decide}}</ol></div>
+  <h3>Everything else</h3>
+  <div class="demo">
+    <ul class="todo">
+      <li><b>Not added yet</b><span>Provider cards, list rows, accordion, country tab with flags, modals, date and time pickers, empty and error states. They exist on the screens but need a clean-up in Figma before they can be documented.</span></li>
+      <li><b>Third-party leftovers</b><span>Several "Used on screens" groups in the Figma file still hold components from an external UI kit (Outline Button, Dark Button, badges, switches) with their own colours and Inter as the font. They should be replaced with the components on this page.</span></li>
+      <li><b>Duplicates</b><span>The Button page of the file has five copies of the Button set and the Tag and Badge page has two copies of Tag, Status, Badge and Flags. One of each should stay.</span></li>
+      <li><b>Proposed states</b><span>Link hover and focus, field hover, error and disabled, the full checkbox, radio and switch sets, status variants, footer hovers. Each is marked in its section.</span></li>
+      <li><b>Specialty icons</b><span>Six of them exist; the full named set is still to be drawn.</span></li>
+      <li><b>Tablet and mobile</b><span>Not covered. Type sizes for smaller screens are inconsistent between styles and variables.</span></li>
+      <li><b>Illustrations</b><span>Will get their own page.</span></li>
+    </ul>
+  </div>
+
+</section>
+</main>
+<script>
+(() => {
+  // remembered per browser, harmless if storage is unavailable
+  const KEY = 'hospital-ds-checks';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saved = {}; }
+  document.querySelectorAll('#checks input').forEach((box) => {
+    box.checked = !!saved[box.dataset.k];
+    box.addEventListener('change', () => {
+      saved[box.dataset.k] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* keep the tick for this visit only */ }
+    });
+  });
+})();
+</script>
+</body>
+</html>
