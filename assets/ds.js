@@ -144,6 +144,18 @@
     sgrid.append(el('button', { 'data-copy': `specialty-${n}` }, `${icon('specialty-' + n)}<span>${n}</span>`));
   }
 
+  // previews drawn at a fixed width and scaled down to fit their panel
+  document.querySelectorAll('.scaled').forEach((box) => {
+    const inner = box.firstElementChild;
+    const fit = () => {
+      const k = Math.min(1, box.clientWidth / Number(box.dataset.width));
+      inner.style.transform = `scale(${k})`;
+      box.style.height = `${inner.offsetHeight * k}px`;
+    };
+    new ResizeObserver(fit).observe(box);
+    fit();
+  });
+
   // current section in the side nav
   const links = [...document.querySelectorAll('.ds-nav a')];
   const byId = Object.fromEntries(links.map((a) => [a.hash.slice(1), a]));

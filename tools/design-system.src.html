@@ -465,6 +465,29 @@
       <div><span class="cap">Account only</span><div class="h-island"><button class="h-avatar" aria-label="Account">{{i:user}}</button></div></div>
     </div>
   </div>
+  <h3>Account menu</h3>
+  <div class="demo demo--subtle">
+    <div class="row row--top" style="gap:48px">
+      <div><span class="cap">Opens from the account button</span>
+        <div class="h-accountmenu">
+          <div class="h-accountmenu__id"><span class="h-avatar" style="width:40px;height:40px">{{i:user}}</span><div><b>Alex Morgan</b><span>Personal account</span></div></div>
+          <a class="h-accountmenu__item is-hover" href="#header">{{i:settings-2}}Account settings</a>
+          <a class="h-accountmenu__item" href="#header">{{i:calendar}}My appointments</a>
+          <a class="h-accountmenu__item" href="#header">{{i:bookmark}}Saved providers</a>
+          <a class="h-accountmenu__item" href="#header">{{i:history}}Recent chats</a>
+          <hr>
+          <a class="h-accountmenu__item" href="#header">{{i:log-out}}Sign out</a>
+          <button class="h-accountmenu__switch" aria-label="Switch account, alex.morgan@example.com">alex.morgan@example.com{{i:arrow-right-left}}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Menu</dt><dd>300px wide, padding 12, 4px gap, radius 20, <code>--shadow-default</code></dd></div>
+    <div><dt>Item</dt><dd>48px high, padding 12, radius 12, 16 / 24, 20px icon, hover <code>--color-surface-tinted</code></dd></div>
+    <div><dt>Switch</dt><dd>the arrows change between accounts (personal, clinic) without signing out</dd></div>
+  </dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Account menu items.</strong> "My appointments" is added here as a proposal; the Figma menu has Account settings, Saved providers, Recent chats and Sign out. The menu is a plain frame on one login screen and should become a component.</span></p>
   <h3>"More" menu</h3>
   <div class="demo">
     <div class="row row--top" style="gap:48px">
@@ -485,9 +508,9 @@
 
 <section class="ds-section" id="footer">
   <h2>Footer</h2>
-  <p>Brand Blue, full width, four link columns. Shown here at 1440px; scroll sideways on a narrow window.</p>
-  <div class="demo demo--flush" style="overflow-x:auto">
-    <footer class="h-footer" style="min-width:1440px">
+  <p>Brand Blue, full width, four link columns. The preview is a 1440px footer scaled down to fit.</p>
+  <div class="demo demo--flush scaled" data-width="1440">
+    <footer class="h-footer" style="width:1440px">
       <div class="h-footer__top">
         <div class="h-footer__brand">
           <img src="assets/logo/hospital-logo-horizontal-white.svg" alt="Hospital.com" width="197" height="42">
@@ -511,7 +534,7 @@
     <div><dt>Social button</dt><dd>40px, white at 20%, 18px icon</dd></div>
     <div><dt>Divider</dt><dd>white at 20%</dd></div>
   </dl>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Footer hovers and links.</strong> Link and social hover states are a proposal; Figma has none. The social links and the final list of footer links are waiting for the client.</span></p>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Social links.</strong> The four social media addresses are waiting for the client.</span></p>
 </section>
 </div>
 

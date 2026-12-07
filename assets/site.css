@@ -224,6 +224,8 @@ a.card:hover { border-color: var(--blue-600); }
 .icons .h-icon { width: 24px; height: 24px; }
 .icons--lg .h-icon { width: 40px; height: 40px; stroke-width: 2; color: var(--blue-550); }
 
+.scaled { overflow: hidden; }
+.scaled > * { transform-origin: 0 0; }
 .frame { background: var(--navy-50); padding: 32px; overflow-x: auto; }
 .frame--white { background: var(--white); }
 .frame + .frame { border-top: 1px solid var(--color-border-subtle); }
