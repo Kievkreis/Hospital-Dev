@@ -475,3 +475,18 @@
 @keyframes h-star-burst { 0% { opacity: 1; transform: rotate(var(--a)) translateY(-8px) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-26px) scale(.3); } }
 .h-stars__value { font: 400 14px/20px var(--font-sans); color: var(--color-text-secondary); }
 @media (prefers-reduced-motion: reduce) { .h-stars button.is-pop svg, .h-stars button.is-burst .h-stars__burst i { animation: none; } .h-stars path { transition: none; } .h-tile { transition: none; } }
+
+/* ---- 7 Dec, night */
+.h-menu__item + .h-menu__item { margin-top: 4px; }
+.h-clinic__media--empty { display: grid; place-items: center; background: var(--blue-50); }
+.h-clinic__media--empty > .h-icon { width: 40px; height: 40px; color: var(--blue-300); stroke-width: 1.25; }
+.h-provider--t { width: 468px; }
+.h-provider--t .h-provider__photo { width: 108px; height: 108px; }
+.h-provider--t .h-slots { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.h-provider--t .h-slots[aria-label="Choose a day"] .h-slot:nth-child(n+10) { display: none; }
+.h-provider--t .h-meta a { white-space: normal; }
+.h-provider--t .h-provider__foot { flex-wrap: wrap; }
+.h-provider--t .h-provider__foot .h-btn { flex: 1; }
+.h-skel { display: block; border-radius: var(--radius-8); background: linear-gradient(90deg, var(--navy-100) 0%, var(--navy-50) 45%, var(--navy-100) 90%) 0 0 / 200% 100%; animation: h-skel 1.4s linear infinite; }
+@keyframes h-skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .h-skel { animation: none; } }

@@ -321,6 +321,40 @@ For search submit, voice input and compact actions. Every icon button needs an a
 
 Text links for moving to another page. Navigation links sit in the header and its menu. A disabled link stays visible but cannot be followed.
 
+### Tags and labels
+
+Tags are selectable filter chips. The section label is a small uppercase marker above a section heading.
+
+- **Tag:** 32px high, padding 8 / 12, radius full, 12 / 16
+- **Section label:** padding 4 / 12, radius 4, Space Mono 12 / 16
+
+### Status and badges
+
+Status pills describe the state of a profile, an appointment or a request. Use the colour together with the word, never colour alone.
+
+- **Status:** 24px high, radius full, 12 / 16, tokens --color-status-*
+- **Dot:** 8px
+- **Count:** 20px high
+- **Verified:** 16px icon in both states. Verified is filled --blue-600, not verified is a --navy-300 outline
+
+> **To decide: Status names.** The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.
+
+### Pagination dots
+
+Position in a carousel. The current dot is wider.
+
+- **Dot:** 8 × 8px, current 20 × 8px, 12px gap
+
+### Checkbox, radio, switch
+
+Checkbox for several choices, radio for one of a set, switch for a setting that applies immediately.
+
+- **Checkbox, radio:** 20 × 20px, checkbox radius 6
+- **Switch:** 36 × 20px, 16px knob. The knob stretches toward where it is going and lands with a small bounce
+- **Label:** 14 / 20, 8px gap
+- **Track:** 44 high, 4px padding, radius full, --navy-50
+- **Option:** 36 high, 14 / 20; selected sits on a white pill with --shadow-light
+
 ### Text fields
 
 Label above, fully rounded field. Helper or error text sits under the field.
@@ -347,45 +381,11 @@ Filter triggers above search results: specialty, location, insurance.
 
 - **Trigger:** 36px high, padding 8 / 16, radius full
 - **Menu:** 300px wide, padding 8, radius 16
-- **Item:** 44px high, padding 12, radius 8
-
-### Checkbox, radio, switch
-
-Checkbox for several choices, radio for one of a set, switch for a setting that applies immediately.
-
-- **Checkbox, radio:** 20 × 20px, checkbox radius 6
-- **Switch:** 36 × 20px, 16px knob. The knob stretches toward where it is going and lands with a small bounce
-- **Label:** 14 / 20, 8px gap
-- **Track:** 44 high, 4px padding, radius full, --navy-50
-- **Option:** 36 high, 14 / 20; selected sits on a white pill with --shadow-light
-
-### Tags and labels
-
-Tags are selectable filter chips. The section label is a small uppercase marker above a section heading.
-
-- **Tag:** 32px high, padding 8 / 12, radius full, 12 / 16
-- **Section label:** padding 4 / 12, radius 4, Space Mono 12 / 16
-
-### Status and badges
-
-Status pills describe the state of a profile, an appointment or a request. Use the colour together with the word, never colour alone.
-
-- **Status:** 24px high, radius full, 12 / 16, tokens --color-status-*
-- **Dot:** 8px
-- **Count:** 20px high
-- **Verified:** 16px icon in both states. Verified is filled --blue-600, not verified is a --navy-300 outline
-
-> **To decide: Status names.** The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.
-
-### Pagination dots
-
-Position in a carousel. The current dot is wider.
-
-- **Dot:** 8 × 8px, current 20 × 8px, 12px gap
+- **Item:** 44px high, padding 12, radius 8, 4px gap between items
 
 ### Cards
 
-Provider, clinic and treatment cards, with the small parts they share. They are assembled from parts already on this page: tags, links, the verified mark, the save button with its burst, buttons and the rating.
+Cards, from the small parts they share up to the full provider card. They are assembled from parts already on this page: tags, links, the verified mark, the save button with its burst, buttons and the rating.
 
 - **Size:** 84 x 44, radius 12, padding 4 / 8
 - **Text:** Day 12 / 16 --navy-500, date 14 / 18 --navy-900
@@ -393,25 +393,42 @@ Provider, clinic and treatment cards, with the small parts they share. They are 
 - **Star:** 12 px, outline, --orange-500
 - **Text:** caption 12 / 16
 - **Rating input:** 24 px stars. Chosen stars fill one after another, the clicked one bursts
-- **Card:** 584 wide, radius 20, padding 12, 1px --color-border-subtle
+- **Card:** 288 wide, padding 8, photo 16 : 10, radius 16
+- **No photo:** the last card: --blue-50 panel with the building icon. Rating and save stay in place
+- **Card:** Desktop 584 wide, tablet 468, mobile 350. Radius 20 (16 on mobile), padding 12, 1px --color-border-subtle
 - **Photo:** 125 x 125, radius 16. Mobile 64, radius 12. Tile 72, radius 16, or initials on --blue-50
 - **Text:** Name 16 / 24. Every detail row is 12 / 16 with a 12px icon and a 6px gap, so the rating star sits in the same column as the other icons
-- **Slots:** Date slot 44 high, time slot 36 high, 12px gap, six in a row. On mobile the days are one row that scrolls sideways
+- **Slots:** Date slot 44 high, time slot 36 high, 12px gap, six in a row, five on tablet. On mobile the days are one row that scrolls sideways
 - **Reuses:** date slot, rating, tag, link, verified, save button, segmented control, primary button
 
-> **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. The review card is not here yet; its design is coming separately. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
+> **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the review card (its design is coming separately), the compact card in the AI chat, the practitioner card on the clinic profile, the wide card on the provider profile, the map card and the pricing cards. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
+
+### Skeleton
+
+Loading placeholders. They take the shape of the content that is coming, so the page does not jump when it arrives.
+
+- **Fill:** --navy-100 with a lighter band that moves left to right, 1.4s. With reduced motion it stays still
+- **Shape:** same size and radius as the part it stands for
+- **Use:** search results, saved lists, profile sections. Not for buttons the user is waiting on; those use the button loading state
+
+> **To decide: New section.** Skeletons are not in the Figma file yet. These follow the card sizes above; say if you want a different look before they go to Figma.
+
+### Account controls and menus
+
+The small parts the header is built from. They come first; the full header and footer follow.
+
+- **Menu:** 300px wide, padding 12, 4px gap, radius 20, --shadow-default
+- **Item:** 48px high, padding 12, radius 12, 16 / 24, 20px icon, hover --color-surface-tinted
+- **Switch:** the arrows change between accounts (personal, clinic) without signing out
 
 ### Header
 
 A floating pill at the top of every page. It has three states: signed out, signed in, and search.
 
-- **Menu:** 300px wide, padding 12, 4px gap, radius 20, --shadow-default
-- **Item:** 48px high, padding 12, radius 12, 16 / 24, 20px icon, hover --color-surface-tinted
-- **Switch:** the arrows change between accounts (personal, clinic) without signing out
 - **Bar:** 76px high, padding 16 / 24, radius full, --color-surface-subtle
 - **Logo:** 28px high
 - **Links:** 14 / 20, 32px gap, hover --color-text-brand
-- **Island:** padding 8, 8px gap, 40px buttons, 44px avatar, up to three items
+- **Island:** padding 8, 8px gap, 40px buttons. Always three items: my appointments, notifications, account
 - **Menu:** 194px wide, padding 12, radius 20, --shadow-default
 
 > **To decide: Header details.** The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).

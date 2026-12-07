@@ -50,3 +50,6 @@ document.querySelectorAll("[data-m-stars]").forEach(g => {
   });
   g.addEventListener("pointerleave", () => btns.forEach(x => x.classList.remove("is-hover")));
 });
+
+/* Size tabs on the design system page: show the panel that matches the pressed tab. */
+document.querySelectorAll("[data-tabs]").forEach(t => { const btns = [...t.querySelectorAll(".ds-tabs button")], panels = [...t.querySelectorAll("[data-tab-panel]")]; btns.forEach((b, i) => b.addEventListener("click", () => panels.forEach((p, k) => { p.hidden = k !== i; }))); });

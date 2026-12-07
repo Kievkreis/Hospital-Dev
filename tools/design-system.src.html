@@ -27,18 +27,25 @@
     <li><a href="#buttons">Buttons</a></li>
     <li><a href="#icon-buttons">Icon buttons</a></li>
     <li><a href="#links">Links</a></li>
-    <li><a href="#fields">Text fields</a></li>
-    <li><a href="#search">Search</a></li>
-    <li><a href="#dropdown">Dropdown</a></li>
-    <li><a href="#selection">Checkbox, radio, switch</a></li>
     <li><a href="#tags">Tags and labels</a></li>
     <li><a href="#status">Status and badges</a></li>
     <li><a href="#dots">Pagination dots</a></li>
+    <li><a href="#selection">Checkbox, radio, switch</a></li>
+    <li><a href="#fields">Text fields</a></li>
+    <li><a href="#search">Search</a></li>
+    <li><a href="#dropdown">Dropdown</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#skeleton">Skeleton</a></li>
   </ul>
   <h2>Navigation</h2>
   <ul>
+    <li><a href="#account">Account controls and menus</a></li>
     <li><a href="#header">Header</a></li>
     <li><a href="#footer">Footer</a></li>
+  </ul>
+  <h2>Motion</h2>
+  <ul>
+    <li><a href="#motion">Motion</a></li>
   </ul>
 </nav>
 
@@ -229,7 +236,7 @@
   <h2>Links</h2>
   <p>Text links for moving to another page. Navigation links sit in the header and its menu. A disabled link stays visible but cannot be followed.</p>
   <div class="demo">
-    <table class="matrix">
+    <table class="matrix matrix--links">
       <thead><tr><th></th><th>Default</th><th>Hover</th><th>Focused</th><th>Disabled</th></tr></thead>
       <tbody>
         <tr><th>Text link</th><td><a class="h-link" href="#links">View all specialties{{i:arrow-right}}</a></td><td><a class="h-link is-hover" href="#links">View all specialties{{i:arrow-right}}</a></td><td><a class="h-link is-focus" href="#links">View all specialties{{i:arrow-right}}</a></td><td><a class="h-link" aria-disabled="true">View all specialties{{i:arrow-right}}</a></td></tr>
@@ -238,119 +245,6 @@
       </tbody>
     </table>
   </div>
-</section>
-
-<section class="ds-section" id="fields">
-  <h2>Text fields</h2>
-  <p>Label above, fully rounded field. Helper or error text sits under the field.</p>
-  <div class="demo">
-    <div class="row row--top">
-      <div><span class="cap">Default</span><label class="h-field"><span class="h-field__label">Email</span><input class="h-input" type="email" placeholder="name@example.com"></label></div>
-      <div><span class="cap">Focused</span><label class="h-field"><span class="h-field__label">Email</span><input class="h-input is-focus" type="email" placeholder="name@example.com"></label></div>
-      <div><span class="cap">Filled, optional</span><label class="h-field"><span class="h-field__label">Phone<small>(optional)</small></span><input class="h-input" type="tel" value="+1 718 555 0142"></label></div>
-      <div><span class="cap">Error</span><label class="h-field h-field--error"><span class="h-field__label">Email</span><input class="h-input" type="email" value="maria@clinic" aria-invalid="true"><span class="h-field__hint">Enter a full email address, like name@example.com.</span></label></div>
-      <div><span class="cap">Disabled</span><label class="h-field"><span class="h-field__label">Email</span><input class="h-input" type="email" value="maria@brooklyndental.com" disabled></label></div>
-    </div>
-  </div>
-  <div class="demo">
-    <div class="row row--top" style="gap:32px 64px">
-      <div><span class="cap">One-time code. Click in and type six digits</span>
-        <div class="m-otp" data-m-otp><input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6 digit code"></div></div>
-      <div><span class="cap">States: filled, focus, empty</span>
-        <div class="h-otp" role="group" aria-label="Verification code">
-      <input inputmode="numeric" maxlength="1" value="4" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" value="8" aria-label="Digit 2"><input class="is-focus" inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6">
-    </div></div>
-    </div>
-  </div>
-  <dl class="spec">
-    <div><dt>Field</dt><dd>40px high, radius full, 16px side padding</dd></div>
-    <div><dt>Label</dt><dd>14 / 18, <code>--color-text-heading</code></dd></div>
-    <div><dt>Border</dt><dd><code>--color-border-subtle</code>, focus <code>--color-border-focus</code></dd></div>
-    <div><dt>Code cell</dt><dd>52 × 60px, radius 16</dd></div>
-  </dl>
-</section>
-
-<section class="ds-section" id="search">
-  <h2>Search</h2>
-  <p>The main AI search field on the homepage and in the header.</p>
-  <div class="demo demo--subtle">
-    <div class="stack">
-      <div><span class="cap">Default. Click the microphone</span><div class="h-search" data-voice><input type="search" aria-label="Search" placeholder="Try “persistent knee pain” or “dentist near me”"><div class="h-search__wave" aria-hidden="true"></div><span class="h-search__time" aria-live="off">0:00</span><button class="h-iconbtn h-iconbtn--neutral h-search__mic" aria-label="Voice input">{{i:mic}}</button><button class="h-iconbtn h-iconbtn--neutral h-search__cancel" aria-label="Cancel voice input">{{i:x}}</button><button class="h-iconbtn h-iconbtn--primary h-search__send" aria-label="Search"><svg class="h-icon h-morph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-morph__head" d="M5 12 L12 5 L19 12"/><path class="h-morph__shaft" d="M12 19 L12 5"/></svg></button></div></div>
-      <div><span class="cap">Typing</span><div class="h-search is-focus" data-voice><input type="search" aria-label="Search" value="Dentist near me"><div class="h-search__wave" aria-hidden="true"></div><span class="h-search__time" aria-live="off">0:00</span><button class="h-iconbtn h-iconbtn--neutral h-search__mic" aria-label="Voice input">{{i:mic}}</button><button class="h-iconbtn h-iconbtn--neutral h-search__cancel" aria-label="Cancel voice input">{{i:x}}</button><button class="h-iconbtn h-iconbtn--primary h-search__send" aria-label="Search"><svg class="h-icon h-morph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-morph__head" d="M5 12 L12 5 L19 12"/><path class="h-morph__shaft" d="M12 19 L12 5"/></svg></button></div></div>
-      <div><span class="cap">Listening. Cancel stops it, the tick sends what was heard</span><div class="h-search is-listening" data-voice><input type="search" aria-label="Search" placeholder="Try “persistent knee pain” or “dentist near me”"><div class="h-search__wave" aria-hidden="true"></div><span class="h-search__time" aria-live="off">0:00</span><button class="h-iconbtn h-iconbtn--neutral h-search__mic" aria-label="Voice input">{{i:mic}}</button><button class="h-iconbtn h-iconbtn--neutral h-search__cancel" aria-label="Cancel voice input">{{i:x}}</button><button class="h-iconbtn h-iconbtn--primary h-search__send" aria-label="Search"><svg class="h-icon h-morph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-morph__head" d="M5 12 L12 5 L19 12"/><path class="h-morph__shaft" d="M12 19 L12 5"/></svg></button></div></div>
-    </div>
-  </div>
-  <dl class="spec">
-    <div><dt>Height</dt><dd>64px</dd></div>
-    <div><dt>Padding</dt><dd>8, 24 on the left</dd></div>
-    <div><dt>Text</dt><dd>16 / 24</dd></div>
-    <div><dt>Shadow</dt><dd><code>--shadow-default</code></dd></div>
-  </dl>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Suggestions and placeholder colour.</strong> Search suggestions while typing are drafted on the Provider portal page of the Figma file and are not part of this component yet. The placeholder in Figma is Navy 400, which is below the contrast minimum on white, so this page uses Navy 500.</span></p>
-</section>
-
-<section class="ds-section" id="dropdown">
-  <h2>Dropdown</h2>
-  <p>Filter triggers above search results: specialty, location, insurance.</p>
-  <div class="demo">
-    <div class="row row--top" style="gap:48px">
-      <div><span class="cap">Click to open, pick an item, click again or outside to close</span>
-        <div class="row" style="gap:12px;align-items:flex-start">
-          <div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:briefcase-medical}}<span data-value>All specialties</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:briefcase-medical}}All specialties{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Orthopedics{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Dermatology{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Dentistry{{i:check}}</li></ul></div>
-          <div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:map-pin}}<span data-value>Brooklyn, NY</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:locate-fixed}}Use current location{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:map-pin}}Brooklyn, NY{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:map-pin}}Queens, NY{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:map-pin}}Manhattan, NY{{i:check}}</li></ul></div>
-          <div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:shield}}<span data-value>All insurance</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:shield}}All insurance{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}Aetna{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}Cigna{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}UnitedHealthcare{{i:check}}</li></ul></div>
-        </div>
-      </div>
-      <div><span class="cap">Open, with hover and selected items</span>
-        <button class="h-dropdown__trigger" aria-expanded="true">{{i:map-pin}}Brooklyn, NY{{i:chevron-up}}</button>
-        <ul class="h-menu" role="listbox" aria-label="Location">
-          <li class="h-menu__item" role="option">{{i:locate-fixed}}Use current location</li>
-          <li class="h-menu__item" role="option" aria-selected="true">{{i:map-pin}}Brooklyn, NY{{i:check}}</li>
-          <li class="h-menu__item is-hover" role="option">{{i:map-pin}}Queens, NY</li>
-          <li class="h-menu__item" role="option">{{i:map-pin}}Manhattan, NY</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <dl class="spec">
-    <div><dt>Trigger</dt><dd>36px high, padding 8 / 16, radius full</dd></div>
-    <div><dt>Menu</dt><dd>300px wide, padding 8, radius 16</dd></div>
-    <div><dt>Item</dt><dd>44px high, padding 12, radius 8</dd></div>
-  </dl>
-</section>
-
-<section class="ds-section" id="selection">
-  <h2>Checkbox, radio, switch</h2>
-  <p>Checkbox for several choices, radio for one of a set, switch for a setting that applies immediately.</p>
-  <div class="demo">
-    <table class="matrix">
-      <thead><tr><th></th><th>Off</th><th>On</th><th>Focused</th><th>Disabled off</th><th>Disabled on</th></tr></thead>
-      <tbody>
-        <tr><th>Checkbox</th>
-          <td><label class="h-check"><input type="checkbox">In-network only</label></td>
-          <td><label class="h-check"><input type="checkbox" checked>In-network only</label></td>
-          <td><label class="h-check"><input type="checkbox" class="is-focus">In-network only</label></td>
-          <td><label class="h-check"><input type="checkbox" disabled>In-network only</label></td>
-          <td><label class="h-check"><input type="checkbox" checked disabled>In-network only</label></td></tr>
-        <tr><th>Radio</th>
-          <td><label class="h-radio"><input type="radio" name="r1">In person</label></td>
-          <td><label class="h-radio"><input type="radio" name="r2" checked>In person</label></td>
-          <td><label class="h-radio"><input type="radio" name="r3" class="is-focus">In person</label></td>
-          <td><label class="h-radio"><input type="radio" name="r4" disabled>In person</label></td>
-          <td><label class="h-radio"><input type="radio" name="r5" checked disabled>In person</label></td></tr>
-        <tr><th>Switch</th>
-          <td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders"><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="true" aria-label="Email reminders"><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch is-focus" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders"><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders" disabled><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="true" aria-label="Email reminders" disabled><i></i></button>Email reminders</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <dl class="spec">
-    <div><dt>Checkbox, radio</dt><dd>20 × 20px, checkbox radius 6</dd></div>
-    <div><dt>Switch</dt><dd>36 × 20px, 16px knob. The knob stretches toward where it is going and lands with a small bounce</dd></div>
-    <div><dt>Label</dt><dd>14 / 20, 8px gap</dd></div>
-  </dl>
-  <h3>Segmented control</h3>
-  <div class="demo demo--subtle"><div class="row" style="gap:32px"><div style="width:354px"><span class="cap">Two options. Click to switch</span><div class="h-seg h-seg--light" data-m-seg role="group" aria-label="Visit type"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">In person</button><button type="button" aria-pressed="false">Video visit</button></div></div><div style="width:460px"><span class="cap">Three options</span><div class="h-seg h-seg--light" data-m-seg role="group" aria-label="Device"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Tablet</button><button type="button" aria-pressed="false">Mobile</button></div></div></div></div>
-  <dl class="spec"><div><dt>Track</dt><dd>44 high, 4px padding, radius full, <code>--navy-50</code></dd></div><div><dt>Option</dt><dd>36 high, 14 / 20; selected sits on a white pill with <code>--shadow-light</code></dd></div></dl>
 </section>
 
 <section class="ds-section" id="tags">
@@ -429,9 +323,123 @@
     <div><dt>Dot</dt><dd>8 × 8px, current 20 × 8px, 12px gap</dd></div>
   </dl>
 </section>
+
+<section class="ds-section" id="selection">
+  <h2>Checkbox, radio, switch</h2>
+  <p>Checkbox for several choices, radio for one of a set, switch for a setting that applies immediately.</p>
+  <div class="demo">
+    <table class="matrix">
+      <thead><tr><th></th><th>Off</th><th>On</th><th>Focused</th><th>Disabled off</th><th>Disabled on</th></tr></thead>
+      <tbody>
+        <tr><th>Checkbox</th>
+          <td><label class="h-check"><input type="checkbox">In-network only</label></td>
+          <td><label class="h-check"><input type="checkbox" checked>In-network only</label></td>
+          <td><label class="h-check"><input type="checkbox" class="is-focus">In-network only</label></td>
+          <td><label class="h-check"><input type="checkbox" disabled>In-network only</label></td>
+          <td><label class="h-check"><input type="checkbox" checked disabled>In-network only</label></td></tr>
+        <tr><th>Radio</th>
+          <td><label class="h-radio"><input type="radio" name="r1">In person</label></td>
+          <td><label class="h-radio"><input type="radio" name="r2" checked>In person</label></td>
+          <td><label class="h-radio"><input type="radio" name="r3" class="is-focus">In person</label></td>
+          <td><label class="h-radio"><input type="radio" name="r4" disabled>In person</label></td>
+          <td><label class="h-radio"><input type="radio" name="r5" checked disabled>In person</label></td></tr>
+        <tr><th>Switch</th>
+          <td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders"><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="true" aria-label="Email reminders"><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch is-focus" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders"><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders" disabled><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="true" aria-label="Email reminders" disabled><i></i></button>Email reminders</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <dl class="spec">
+    <div><dt>Checkbox, radio</dt><dd>20 × 20px, checkbox radius 6</dd></div>
+    <div><dt>Switch</dt><dd>36 × 20px, 16px knob. The knob stretches toward where it is going and lands with a small bounce</dd></div>
+    <div><dt>Label</dt><dd>14 / 20, 8px gap</dd></div>
+  </dl>
+  <h3>Segmented control</h3>
+  <div class="demo demo--subtle"><div class="row" style="gap:32px"><div style="width:354px"><span class="cap">Two options. Click to switch</span><div class="h-seg h-seg--light" data-m-seg role="group" aria-label="Visit type"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">In person</button><button type="button" aria-pressed="false">Video visit</button></div></div><div style="width:460px"><span class="cap">Three options</span><div class="h-seg h-seg--light" data-m-seg role="group" aria-label="Device"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Tablet</button><button type="button" aria-pressed="false">Mobile</button></div></div></div></div>
+  <dl class="spec"><div><dt>Track</dt><dd>44 high, 4px padding, radius full, <code>--navy-50</code></dd></div><div><dt>Option</dt><dd>36 high, 14 / 20; selected sits on a white pill with <code>--shadow-light</code></dd></div></dl>
+</section>
+
+<section class="ds-section" id="fields">
+  <h2>Text fields</h2>
+  <p>Label above, fully rounded field. Helper or error text sits under the field.</p>
+  <div class="demo">
+    <div class="row row--top">
+      <div><span class="cap">Default</span><label class="h-field"><span class="h-field__label">Email</span><input class="h-input" type="email" placeholder="name@example.com"></label></div>
+      <div><span class="cap">Focused</span><label class="h-field"><span class="h-field__label">Email</span><input class="h-input is-focus" type="email" placeholder="name@example.com"></label></div>
+      <div><span class="cap">Filled, optional</span><label class="h-field"><span class="h-field__label">Phone<small>(optional)</small></span><input class="h-input" type="tel" value="+1 718 555 0142"></label></div>
+      <div><span class="cap">Error</span><label class="h-field h-field--error"><span class="h-field__label">Email</span><input class="h-input" type="email" value="maria@clinic" aria-invalid="true"><span class="h-field__hint">Enter a full email address, like name@example.com.</span></label></div>
+      <div><span class="cap">Disabled</span><label class="h-field"><span class="h-field__label">Email</span><input class="h-input" type="email" value="maria@brooklyndental.com" disabled></label></div>
+    </div>
+  </div>
+  <div class="demo">
+    <div class="row row--top" style="gap:32px 64px">
+      <div><span class="cap">One-time code. Click in and type six digits</span>
+        <div class="m-otp" data-m-otp><input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6 digit code"></div></div>
+      <div><span class="cap">States: filled, focus, empty</span>
+        <div class="h-otp" role="group" aria-label="Verification code">
+      <input inputmode="numeric" maxlength="1" value="4" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" value="8" aria-label="Digit 2"><input class="is-focus" inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+    </div></div>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Field</dt><dd>40px high, radius full, 16px side padding</dd></div>
+    <div><dt>Label</dt><dd>14 / 18, <code>--color-text-heading</code></dd></div>
+    <div><dt>Border</dt><dd><code>--color-border-subtle</code>, focus <code>--color-border-focus</code></dd></div>
+    <div><dt>Code cell</dt><dd>52 × 60px, radius 16</dd></div>
+  </dl>
+</section>
+
+<section class="ds-section" id="search">
+  <h2>Search</h2>
+  <p>The main AI search field on the homepage and in the header.</p>
+  <div class="demo demo--subtle">
+    <div class="stack">
+      <div><span class="cap">Default. Click the microphone</span><div class="h-search" data-voice><input type="search" aria-label="Search" placeholder="Try “persistent knee pain” or “dentist near me”"><div class="h-search__wave" aria-hidden="true"></div><span class="h-search__time" aria-live="off">0:00</span><button class="h-iconbtn h-iconbtn--neutral h-search__mic" aria-label="Voice input">{{i:mic}}</button><button class="h-iconbtn h-iconbtn--neutral h-search__cancel" aria-label="Cancel voice input">{{i:x}}</button><button class="h-iconbtn h-iconbtn--primary h-search__send" aria-label="Search"><svg class="h-icon h-morph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-morph__head" d="M5 12 L12 5 L19 12"/><path class="h-morph__shaft" d="M12 19 L12 5"/></svg></button></div></div>
+      <div><span class="cap">Typing</span><div class="h-search is-focus" data-voice><input type="search" aria-label="Search" value="Dentist near me"><div class="h-search__wave" aria-hidden="true"></div><span class="h-search__time" aria-live="off">0:00</span><button class="h-iconbtn h-iconbtn--neutral h-search__mic" aria-label="Voice input">{{i:mic}}</button><button class="h-iconbtn h-iconbtn--neutral h-search__cancel" aria-label="Cancel voice input">{{i:x}}</button><button class="h-iconbtn h-iconbtn--primary h-search__send" aria-label="Search"><svg class="h-icon h-morph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-morph__head" d="M5 12 L12 5 L19 12"/><path class="h-morph__shaft" d="M12 19 L12 5"/></svg></button></div></div>
+      <div><span class="cap">Listening. Cancel stops it, the tick sends what was heard</span><div class="h-search is-listening" data-voice><input type="search" aria-label="Search" placeholder="Try “persistent knee pain” or “dentist near me”"><div class="h-search__wave" aria-hidden="true"></div><span class="h-search__time" aria-live="off">0:00</span><button class="h-iconbtn h-iconbtn--neutral h-search__mic" aria-label="Voice input">{{i:mic}}</button><button class="h-iconbtn h-iconbtn--neutral h-search__cancel" aria-label="Cancel voice input">{{i:x}}</button><button class="h-iconbtn h-iconbtn--primary h-search__send" aria-label="Search"><svg class="h-icon h-morph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-morph__head" d="M5 12 L12 5 L19 12"/><path class="h-morph__shaft" d="M12 19 L12 5"/></svg></button></div></div>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Height</dt><dd>64px</dd></div>
+    <div><dt>Padding</dt><dd>8, 24 on the left</dd></div>
+    <div><dt>Text</dt><dd>16 / 24</dd></div>
+    <div><dt>Shadow</dt><dd><code>--shadow-default</code></dd></div>
+  </dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Suggestions and placeholder colour.</strong> Search suggestions while typing are drafted on the Provider portal page of the Figma file and are not part of this component yet. The placeholder in Figma is Navy 400, which is below the contrast minimum on white, so this page uses Navy 500.</span></p>
+</section>
+
+<section class="ds-section" id="dropdown">
+  <h2>Dropdown</h2>
+  <p>Filter triggers above search results: specialty, location, insurance.</p>
+  <div class="demo">
+    <div class="row row--top" style="gap:48px">
+      <div><span class="cap">Click to open, pick an item, click again or outside to close</span>
+        <div class="row" style="gap:12px;align-items:flex-start">
+          <div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:briefcase-medical}}<span data-value>All specialties</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:briefcase-medical}}All specialties{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Orthopedics{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Dermatology{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Dentistry{{i:check}}</li></ul></div>
+          <div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:map-pin}}<span data-value>Brooklyn, NY</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:locate-fixed}}Use current location{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:map-pin}}Brooklyn, NY{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:map-pin}}Queens, NY{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:map-pin}}Manhattan, NY{{i:check}}</li></ul></div>
+          <div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:shield}}<span data-value>All insurance</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:shield}}All insurance{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}Aetna{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}Cigna{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}UnitedHealthcare{{i:check}}</li></ul></div>
+        </div>
+      </div>
+      <div><span class="cap">Open, with hover and selected items</span>
+        <button class="h-dropdown__trigger" aria-expanded="true">{{i:map-pin}}Brooklyn, NY{{i:chevron-up}}</button>
+        <ul class="h-menu" role="listbox" aria-label="Location">
+          <li class="h-menu__item" role="option">{{i:locate-fixed}}Use current location</li>
+          <li class="h-menu__item" role="option" aria-selected="true">{{i:map-pin}}Brooklyn, NY{{i:check}}</li>
+          <li class="h-menu__item is-hover" role="option">{{i:map-pin}}Queens, NY</li>
+          <li class="h-menu__item" role="option">{{i:map-pin}}Manhattan, NY</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Trigger</dt><dd>36px high, padding 8 / 16, radius full</dd></div>
+    <div><dt>Menu</dt><dd>300px wide, padding 8, radius 16</dd></div>
+    <div><dt>Item</dt><dd>44px high, padding 12, radius 8, 4px gap between items</dd></div>
+  </dl>
+</section>
+
 <section class="ds-section" id="cards">
   <h2>Cards</h2>
-  <p>Provider, clinic and treatment cards, with the small parts they share. They are assembled from parts already on this page: tags, links, the verified mark, the save button with its burst, buttons and the rating.</p>
+  <p>Cards, from the small parts they share up to the full provider card. They are assembled from parts already on this page: tags, links, the verified mark, the save button with its burst, buttons and the rating.</p>
   <h3>Date slot</h3>
   <div class="demo"><div class="row" style="gap:24px"><div><span class="cap">Default</span><button class="h-slot" style="width:84px" type="button" aria-pressed="false"><span class="h-slot__day">Fri</span><span class="h-slot__date">Sep 11</span></button></div><div><span class="cap">Hover</span><button class="h-slot is-hover" style="width:84px" type="button" aria-pressed="false" tabindex="-1"><span class="h-slot__day">Fri</span><span class="h-slot__date">Sep 11</span></button></div><div><span class="cap">Selected</span><button class="h-slot" style="width:84px" type="button" aria-pressed="true"><span class="h-slot__day">Fri</span><span class="h-slot__date">Sep 11</span></button></div><div><span class="cap">Disabled</span><button class="h-slot" style="width:84px" type="button" disabled><span class="h-slot__day">Fri</span><span class="h-slot__date">Sep 11</span></button></div></div></div>
   <dl class="spec"><div><dt>Size</dt><dd>84 x 44, radius 12, padding 4 / 8</dd></div><div><dt>Text</dt><dd>Day 12 / 16 <code>--navy-500</code>, date 14 / 18 <code>--navy-900</code></dd></div><div><dt>Hover</dt><dd><code>--blue-50</code> fill, <code>--blue-600</code> border</dd></div></dl>
@@ -439,9 +447,40 @@
   <div class="demo demo--subtle"><div class="row" style="gap:32px"><div><span class="cap">Inline, with reviews link</span><p class="h-meta"><span class="h-rating">{{i:star}}4.9</span><a href="#cards">128 reviews</a></p></div><div><span class="cap">On a photo</span><span class="h-rating" style="height:28px;padding:0 10px;border-radius:9999px;background:#fff">{{i:star}}4.9</span></div></div></div>
   <div class="demo"><div><span class="cap">Leaving a rating. Click a star</span><div class="row" style="gap:16px"><div class="h-stars" data-m-stars role="radiogroup" aria-label="Rate your visit"><button type="button" role="radio" aria-checked="false" aria-label="1 star"><span class="h-stars__burst"><i style="--a:12deg"></i><i style="--a:57deg"></i><i style="--a:102deg"></i><i style="--a:147deg"></i><i style="--a:192deg"></i><i style="--a:237deg"></i><i style="--a:282deg"></i><i style="--a:327deg"></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button><button type="button" role="radio" aria-checked="false" aria-label="2 stars"><span class="h-stars__burst"><i style="--a:12deg"></i><i style="--a:57deg"></i><i style="--a:102deg"></i><i style="--a:147deg"></i><i style="--a:192deg"></i><i style="--a:237deg"></i><i style="--a:282deg"></i><i style="--a:327deg"></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button><button type="button" role="radio" aria-checked="false" aria-label="3 stars"><span class="h-stars__burst"><i style="--a:12deg"></i><i style="--a:57deg"></i><i style="--a:102deg"></i><i style="--a:147deg"></i><i style="--a:192deg"></i><i style="--a:237deg"></i><i style="--a:282deg"></i><i style="--a:327deg"></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button><button type="button" role="radio" aria-checked="false" aria-label="4 stars"><span class="h-stars__burst"><i style="--a:12deg"></i><i style="--a:57deg"></i><i style="--a:102deg"></i><i style="--a:147deg"></i><i style="--a:192deg"></i><i style="--a:237deg"></i><i style="--a:282deg"></i><i style="--a:327deg"></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button><button type="button" role="radio" aria-checked="false" aria-label="5 stars"><span class="h-stars__burst"><i style="--a:12deg"></i><i style="--a:57deg"></i><i style="--a:102deg"></i><i style="--a:147deg"></i><i style="--a:192deg"></i><i style="--a:237deg"></i><i style="--a:282deg"></i><i style="--a:327deg"></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button></div><span class="h-stars__value" aria-live="polite">Tap to rate</span></div></div></div>
   <dl class="spec"><div><dt>Star</dt><dd>12 px, outline, <code>--orange-500</code></dd></div><div><dt>Text</dt><dd>caption 12 / 16</dd></div><div><dt>Rating input</dt><dd>24 px stars. Chosen stars fill one after another, the clicked one bursts</dd></div></dl>
-  <h3>Provider</h3>
-  <p>One component, shown here in every option it has in Figma (Card &amp; List / Doctor Card and Doctor tile). The desktop cards are live: pick a day, then a time.</p>
+  <h3>Treatment</h3>
+  <div class="demo demo--subtle"><div class="row row--top" style="gap:16px" data-treat-group><div><span class="cap">Default</span><button class="h-treat" type="button" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#specialty-drop"/></svg><span class="h-treat__title">Weight loss &amp; bariatric medicine</span><span class="h-treat__text">Medical and surgical options, with follow-up care.</span></button></div><div><span class="cap">Hover</span><button class="h-treat is-hover" type="button" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#specialty-drop"/></svg><span class="h-treat__title">Weight loss &amp; bariatric medicine</span><span class="h-treat__text">Medical and surgical options, with follow-up care.</span></button></div><div><span class="cap">Selected</span><button class="h-treat" type="button" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#specialty-drop"/></svg><span class="h-treat__title">Weight loss &amp; bariatric medicine</span><span class="h-treat__text">Medical and surgical options, with follow-up care.</span></button></div></div></div>
+  <h3>Clinic</h3>
+  <div class="demo demo--subtle"><div class="row row--top" style="gap:16px"><article class="h-card h-clinic"><div class="h-clinic__media"><img src="assets/photos/thumbs/cities/city-10-cancun-punta-cancun-aerial.jpg" alt="" loading="lazy"><span class="h-rating h-clinic__rating">{{i:star}}4.9</span><button class="h-iconbtn m-save h-clinic__save" data-m-save aria-pressed="false" aria-label="Save Costa Smile Clinic"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
+      <div class="h-clinic__body"><h4 class="h-clinic__name">Costa Smile Clinic<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></h4><p class="h-meta">{{i:map-pin}}Cancún, Mexico</p><p class="h-meta"><a href="#cards">Implants from $790</a></p></div></article><article class="h-card h-clinic"><div class="h-clinic__media"><img src="assets/photos/thumbs/cities/city-05-mexico-city-reforma-financial-centre.jpg" alt="" loading="lazy"><span class="h-rating h-clinic__rating">{{i:star}}4.8</span><button class="h-iconbtn m-save h-clinic__save" data-m-save aria-pressed="false" aria-label="Save Zona Río Dental"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
+      <div class="h-clinic__body"><h4 class="h-clinic__name">Zona Río Dental<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></h4><p class="h-meta">{{i:map-pin}}Mexico City, Mexico</p><p class="h-meta"><a href="#cards">Implants from $790</a></p></div></article><article class="h-card h-clinic"><div class="h-clinic__media"><img src="assets/photos/thumbs/cities/city-08-puerto-vallarta-beach-sunset.jpg" alt="" loading="lazy"><span class="h-rating h-clinic__rating">{{i:star}}4.7</span><button class="h-iconbtn m-save h-clinic__save" data-m-save aria-pressed="false" aria-label="Save Bahía Dental Studio"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
+      <div class="h-clinic__body"><h4 class="h-clinic__name">Bahía Dental Studio<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></h4><p class="h-meta">{{i:map-pin}}Puerto Vallarta, Mexico</p><p class="h-meta"><a href="#cards">Implants from $790</a></p></div></article><article class="h-card h-clinic"><div class="h-clinic__media h-clinic__media--empty">{{i:building}}<span class="h-rating h-clinic__rating">{{i:star}}4.6</span><button class="h-iconbtn m-save h-clinic__save" data-m-save aria-pressed="false" aria-label="Save Clínica del Mar"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
+      <div class="h-clinic__body"><h4 class="h-clinic__name">Clínica del Mar</h4><p class="h-meta">{{i:map-pin}}Tijuana, Mexico</p><p class="h-meta"><a href="#cards">Implants from $790</a></p></div></article></div></div>
+  <dl class="spec"><div><dt>Card</dt><dd>288 wide, padding 8, photo 16 : 10, radius 16</dd></div><div><dt>No photo</dt><dd>the last card: <code>--blue-50</code> panel with the building icon. Rating and save stay in place</dd></div></dl>
+  <h3>Provider tile</h3>
+  <p>The compact card for grids: saved providers, search results. Same on every screen size.</p>
   <div class="demo demo--subtle"><div class="row row--top" style="gap:24px">
+    <div><span class="cap">Tile. Book appointment</span><article class="h-card h-tile"><div class="h-tile__top"><img class="h-tile__photo" src="assets/photos/thumbs/doctors/doctor-06-young-female-doctor-office.jpg" alt="" width="72" height="72"><button class="h-iconbtn m-save h-tile__save" data-m-save aria-pressed="true" aria-label="Save Emily Carter"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
+      <div class="h-tile__id"><h4 class="h-provider__name">Emily Carter</h4><p class="h-meta">{{i:briefcase-medical}}Orthopedist, Physiotherapist</p><p class="h-meta"><span class="h-rating">{{i:star}}4.9</span><a href="#cards">128 reviews</a></p></div>
+      <p class="h-meta h-tile__place">{{i:map-pin}}<span>2.1 km away, 123 Maple Street, Toronto, ON, Canada</span></p>
+      <button class="h-btn h-btn--primary" type="button">Book appointment</button></article></div>
+    <div><span class="cap">Tile. View profile</span><article class="h-card h-tile"><div class="h-tile__top"><img class="h-tile__photo" src="assets/photos/thumbs/doctors/doctor-06-young-female-doctor-office.jpg" alt="" width="72" height="72"><button class="h-iconbtn m-save h-tile__save" data-m-save aria-pressed="true" aria-label="Save Emily Carter"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
+      <div class="h-tile__id"><h4 class="h-provider__name">Emily Carter</h4><p class="h-meta">{{i:briefcase-medical}}Orthopedist, Physiotherapist</p><p class="h-meta"><span class="h-rating">{{i:star}}4.9</span><a href="#cards">128 reviews</a></p></div>
+      <p class="h-meta h-tile__place">{{i:map-pin}}<span>2.1 km away, 123 Maple Street, Toronto, ON, Canada</span></p>
+      <button class="h-btn h-btn--primary" type="button">View profile</button></article></div>
+    <div><span class="cap">No photo. Book appointment</span><article class="h-card h-tile"><div class="h-tile__top"><span class="h-tile__photo h-tile__photo--initials" aria-hidden="true">EC</span><button class="h-iconbtn m-save h-tile__save" data-m-save aria-pressed="true" aria-label="Save Emily Carter"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
+      <div class="h-tile__id"><h4 class="h-provider__name">Emily Carter</h4><p class="h-meta">{{i:briefcase-medical}}Orthopedist, Physiotherapist</p><p class="h-meta"><span class="h-rating">{{i:star}}4.9</span><a href="#cards">128 reviews</a></p></div>
+      <p class="h-meta h-tile__place">{{i:map-pin}}<span>2.1 km away, 123 Maple Street, Toronto, ON, Canada</span></p>
+      <button class="h-btn h-btn--primary" type="button">Book appointment</button></article></div>
+    <div><span class="cap">No photo. View profile</span><article class="h-card h-tile"><div class="h-tile__top"><span class="h-tile__photo h-tile__photo--initials" aria-hidden="true">EC</span><button class="h-iconbtn m-save h-tile__save" data-m-save aria-pressed="true" aria-label="Save Emily Carter"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
+      <div class="h-tile__id"><h4 class="h-provider__name">Emily Carter</h4><p class="h-meta">{{i:briefcase-medical}}Orthopedist, Physiotherapist</p><p class="h-meta"><span class="h-rating">{{i:star}}4.9</span><a href="#cards">128 reviews</a></p></div>
+      <p class="h-meta h-tile__place">{{i:map-pin}}<span>2.1 km away, 123 Maple Street, Toronto, ON, Canada</span></p>
+      <button class="h-btn h-btn--primary" type="button">View profile</button></article></div>
+  </div></div>
+  <h3>Provider card</h3>
+  <p>The full card with booking. One component in three sizes; switch the size with the tabs. The cards are live: pick a day, then a time.</p>
+  <div data-tabs>
+  <div class="h-seg h-seg--light ds-tabs" data-m-seg role="group" aria-label="Screen size"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Tablet</button><button type="button" aria-pressed="false">Mobile</button></div>
+  <div class="demo demo--subtle" data-tab-panel><div class="row row--top" style="gap:24px">
     <div><span class="cap">Desktop. Default</span><article class="h-card h-provider" data-provider>
       <div class="h-provider__head"><img class="h-provider__photo" src="assets/photos/thumbs/doctors/doctor-10-smiling-female-doctor-hospital.jpg" alt="" width="125" height="125"><div class="h-provider__body"><h4 class="h-provider__name">Doris McQuenn<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></h4><p class="h-meta">{{i:briefcase-medical}}Orthopedist, Physiotherapist</p><p class="h-meta">{{i:map-pin}}<span>2.1 km away, 123 Maple Street, Toronto, ON, Canada <a href="#cards">View on map</a></span></p><p class="h-meta"><span class="h-rating">{{i:star}}4.9</span><a href="#cards">128 reviews</a></p><div class="h-provider__tags"><span class="h-tag">New patients</span><span class="h-tag">Video visits</span></div></div><button class="h-iconbtn m-save h-provider__save" data-m-save aria-pressed="false" aria-label="Save Doris McQuenn"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
       <div class="h-provider__sec"><div class="h-slots" role="group" aria-label="Choose a day"><button class="h-slot" type="button" data-day="Today, Sep 7" aria-pressed="false"><span class="h-slot__day">Today</span><span class="h-slot__date">Sep 7</span></button><button class="h-slot" type="button" data-day="Tomorrow, Sep 8" aria-pressed="false"><span class="h-slot__day">Tomorrow</span><span class="h-slot__date">Sep 8</span></button><button class="h-slot" type="button" data-day="Wed, Sep 9" aria-pressed="false"><span class="h-slot__day">Wed</span><span class="h-slot__date">Sep 9</span></button><button class="h-slot" type="button" data-day="Thu, Sep 10" disabled aria-pressed="false"><span class="h-slot__day">Thu</span><span class="h-slot__date">Sep 10</span></button><button class="h-slot" type="button" data-day="Fri, Sep 11" aria-pressed="false"><span class="h-slot__day">Fri</span><span class="h-slot__date">Sep 11</span></button><button class="h-slot" type="button" data-day="Mon, Sep 14" aria-pressed="false"><span class="h-slot__day">Mon</span><span class="h-slot__date">Sep 14</span></button><button class="h-slot" type="button" data-day="Tue, Sep 15" aria-pressed="false"><span class="h-slot__day">Tue</span><span class="h-slot__date">Sep 15</span></button><button class="h-slot" type="button" data-day="Wed, Sep 16" aria-pressed="false"><span class="h-slot__day">Wed</span><span class="h-slot__date">Sep 16</span></button><button class="h-slot" type="button" data-day="Thu, Sep 17" aria-pressed="false"><span class="h-slot__day">Thu</span><span class="h-slot__date">Sep 17</span></button><button class="h-slot" type="button" data-day="Fri, Sep 18" aria-pressed="false"><span class="h-slot__day">Fri</span><span class="h-slot__date">Sep 18</span></button><button class="h-slot" type="button" data-day="Mon, Sep 21" aria-pressed="false"><span class="h-slot__day">Mon</span><span class="h-slot__date">Sep 21</span></button><a class="h-link h-slots__more" href="#cards">More{{i:chevron-right}}</a></div></div>
@@ -461,7 +500,21 @@
       <div class="h-provider__sec" hidden><div class="h-provider__foot"><div class="h-seg" data-m-seg role="group" aria-label="Visit type"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">In person</button><button type="button" aria-pressed="false">Video visit</button></div><button class="h-btn h-btn--primary" type="button" data-book>Book</button></div></div>
     </article></div>
   </div></div>
-  <div class="demo demo--subtle"><div class="row row--top" style="gap:24px">
+  <div class="demo demo--subtle" data-tab-panel hidden><div class="row row--top" style="gap:24px">
+    <div><span class="cap">Tablet, 468 wide. Default</span><article class="h-card h-provider h-provider--t" data-provider>
+      <div class="h-provider__head"><img class="h-provider__photo" src="assets/photos/thumbs/doctors/doctor-10-smiling-female-doctor-hospital.jpg" alt="" width="108" height="108"><div class="h-provider__body"><h4 class="h-provider__name">Doris McQuenn<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></h4><p class="h-meta">{{i:briefcase-medical}}Orthopedist, Physiotherapist</p><p class="h-meta">{{i:map-pin}}<span>2.1 km away, 123 Maple Street, Toronto, ON, Canada <a href="#cards">View on map</a></span></p><p class="h-meta"><span class="h-rating">{{i:star}}4.9</span><a href="#cards">128 reviews</a></p><div class="h-provider__tags"><span class="h-tag">New patients</span><span class="h-tag">Video visits</span></div></div><button class="h-iconbtn m-save h-provider__save" data-m-save aria-pressed="false" aria-label="Save Doris McQuenn"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
+      <div class="h-provider__sec"><div class="h-slots" role="group" aria-label="Choose a day"><button class="h-slot" type="button" data-day="Today, Sep 7" aria-pressed="false"><span class="h-slot__day">Today</span><span class="h-slot__date">Sep 7</span></button><button class="h-slot" type="button" data-day="Tomorrow, Sep 8" aria-pressed="false"><span class="h-slot__day">Tomorrow</span><span class="h-slot__date">Sep 8</span></button><button class="h-slot" type="button" data-day="Wed, Sep 9" aria-pressed="false"><span class="h-slot__day">Wed</span><span class="h-slot__date">Sep 9</span></button><button class="h-slot" type="button" data-day="Thu, Sep 10" disabled aria-pressed="false"><span class="h-slot__day">Thu</span><span class="h-slot__date">Sep 10</span></button><button class="h-slot" type="button" data-day="Fri, Sep 11" aria-pressed="false"><span class="h-slot__day">Fri</span><span class="h-slot__date">Sep 11</span></button><button class="h-slot" type="button" data-day="Mon, Sep 14" aria-pressed="false"><span class="h-slot__day">Mon</span><span class="h-slot__date">Sep 14</span></button><button class="h-slot" type="button" data-day="Tue, Sep 15" aria-pressed="false"><span class="h-slot__day">Tue</span><span class="h-slot__date">Sep 15</span></button><button class="h-slot" type="button" data-day="Wed, Sep 16" aria-pressed="false"><span class="h-slot__day">Wed</span><span class="h-slot__date">Sep 16</span></button><button class="h-slot" type="button" data-day="Thu, Sep 17" aria-pressed="false"><span class="h-slot__day">Thu</span><span class="h-slot__date">Sep 17</span></button><button class="h-slot" type="button" data-day="Fri, Sep 18" aria-pressed="false"><span class="h-slot__day">Fri</span><span class="h-slot__date">Sep 18</span></button><button class="h-slot" type="button" data-day="Mon, Sep 21" aria-pressed="false"><span class="h-slot__day">Mon</span><span class="h-slot__date">Sep 21</span></button><a class="h-link h-slots__more" href="#cards">More{{i:chevron-right}}</a></div></div>
+      <div class="h-provider__sec" hidden><div class="h-slots" role="group" aria-label="Choose a time"><button class="h-slot h-slot--time" type="button" aria-pressed="false">08:00 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">08:30 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">09:00 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">09:30 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">10:00 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">10:30 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">11:00 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">11:30 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">12:00 PM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">12:30 PM</button></div></div>
+      <div class="h-provider__sec" hidden><div class="h-provider__foot"><div class="h-seg" data-m-seg role="group" aria-label="Visit type"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">In person</button><button type="button" aria-pressed="false">Video visit</button></div><button class="h-btn h-btn--primary" type="button" data-book>Book</button></div></div>
+    </article></div>
+    <div><span class="cap">Time selected</span><article class="h-card h-provider h-provider--t" data-provider>
+      <div class="h-provider__head"><img class="h-provider__photo" src="assets/photos/thumbs/doctors/doctor-10-smiling-female-doctor-hospital.jpg" alt="" width="108" height="108"><div class="h-provider__body"><h4 class="h-provider__name">Doris McQuenn<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></h4><p class="h-meta">{{i:briefcase-medical}}Orthopedist, Physiotherapist</p><p class="h-meta">{{i:map-pin}}<span>2.1 km away, 123 Maple Street, Toronto, ON, Canada <a href="#cards">View on map</a></span></p><p class="h-meta"><span class="h-rating">{{i:star}}4.9</span><a href="#cards">128 reviews</a></p><div class="h-provider__tags"><span class="h-tag">New patients</span><span class="h-tag">Video visits</span></div></div><button class="h-iconbtn m-save h-provider__save" data-m-save aria-pressed="false" aria-label="Save Doris McQuenn"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
+      <div class="h-provider__sec"><div class="h-slots" role="group" aria-label="Choose a day"><button class="h-slot" type="button" data-day="Today, Sep 7" aria-pressed="false"><span class="h-slot__day">Today</span><span class="h-slot__date">Sep 7</span></button><button class="h-slot" type="button" data-day="Tomorrow, Sep 8" aria-pressed="false"><span class="h-slot__day">Tomorrow</span><span class="h-slot__date">Sep 8</span></button><button class="h-slot" type="button" data-day="Wed, Sep 9" aria-pressed="false"><span class="h-slot__day">Wed</span><span class="h-slot__date">Sep 9</span></button><button class="h-slot" type="button" data-day="Thu, Sep 10" disabled aria-pressed="false"><span class="h-slot__day">Thu</span><span class="h-slot__date">Sep 10</span></button><button class="h-slot" type="button" data-day="Fri, Sep 11" aria-pressed="true"><span class="h-slot__day">Fri</span><span class="h-slot__date">Sep 11</span></button><button class="h-slot" type="button" data-day="Mon, Sep 14" aria-pressed="false"><span class="h-slot__day">Mon</span><span class="h-slot__date">Sep 14</span></button><button class="h-slot" type="button" data-day="Tue, Sep 15" aria-pressed="false"><span class="h-slot__day">Tue</span><span class="h-slot__date">Sep 15</span></button><button class="h-slot" type="button" data-day="Wed, Sep 16" aria-pressed="false"><span class="h-slot__day">Wed</span><span class="h-slot__date">Sep 16</span></button><button class="h-slot" type="button" data-day="Thu, Sep 17" aria-pressed="false"><span class="h-slot__day">Thu</span><span class="h-slot__date">Sep 17</span></button><button class="h-slot" type="button" data-day="Fri, Sep 18" aria-pressed="false"><span class="h-slot__day">Fri</span><span class="h-slot__date">Sep 18</span></button><button class="h-slot" type="button" data-day="Mon, Sep 21" aria-pressed="false"><span class="h-slot__day">Mon</span><span class="h-slot__date">Sep 21</span></button><a class="h-link h-slots__more" href="#cards">More{{i:chevron-right}}</a></div></div>
+      <div class="h-provider__sec" hidden><div class="h-slots" role="group" aria-label="Choose a time"><button class="h-slot h-slot--time" type="button" aria-pressed="false">08:00 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">08:30 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="true">09:00 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">09:30 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">10:00 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">10:30 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">11:00 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">11:30 AM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">12:00 PM</button><button class="h-slot h-slot--time" type="button" aria-pressed="false">12:30 PM</button></div></div>
+      <div class="h-provider__sec" hidden><div class="h-provider__foot"><div class="h-seg" data-m-seg role="group" aria-label="Visit type"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">In person</button><button type="button" aria-pressed="false">Video visit</button></div><button class="h-btn h-btn--primary" type="button" data-book>Book</button></div></div>
+    </article></div>
+  </div></div>
+  <div class="demo demo--subtle" data-tab-panel hidden><div class="row row--top" style="gap:24px">
     <div><span class="cap">Mobile, 350 wide. Days scroll sideways: drag or swipe</span><article class="h-card h-provider h-provider--m" data-provider-m>
       <div class="h-provider__head"><img class="h-provider__photo" src="assets/photos/thumbs/doctors/doctor-12-female-doctor-arms-crossed-clinic.jpg" alt="" width="64" height="64"><div class="h-provider__body"><h4 class="h-provider__name">Solomia Freid<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></h4><p class="h-meta">{{i:briefcase-medical}}Orthopedist, Physiotherapist</p><p class="h-meta">{{i:map-pin}}<span>2.1 km away, 123 Maple Street, Toronto, ON, Canada <a href="#cards">View on map</a></span></p></div><button class="h-iconbtn m-save h-provider__save" data-m-save aria-pressed="false" aria-label="Save Solomia Freid"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
       <p class="h-meta"><span class="h-rating">{{i:star}}4.9</span><a href="#cards">128 reviews</a></p><div class="h-provider__tags"><span class="h-tag">New patients</span><span class="h-tag">Video visits</span></div>
@@ -469,44 +522,75 @@
       <button class="h-btn h-btn--primary" type="button" data-book>Request appointment</button>
     </article></div>
   </div></div>
-  <div class="demo demo--subtle"><div class="row row--top" style="gap:24px">
-    <div><span class="cap">Tile. Book appointment</span><article class="h-card h-tile"><div class="h-tile__top"><img class="h-tile__photo" src="assets/photos/thumbs/doctors/doctor-06-young-female-doctor-office.jpg" alt="" width="72" height="72"><button class="h-iconbtn m-save h-tile__save" data-m-save aria-pressed="true" aria-label="Save Emily Carter"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
-      <div class="h-tile__id"><h4 class="h-provider__name">Emily Carter</h4><p class="h-meta">{{i:briefcase-medical}}Orthopedist, Physiotherapist</p><p class="h-meta"><span class="h-rating">{{i:star}}4.9</span><a href="#cards">128 reviews</a></p></div>
-      <p class="h-meta h-tile__place">{{i:map-pin}}<span>2.1 km away, 123 Maple Street, Toronto, ON, Canada</span></p>
-      <button class="h-btn h-btn--primary" type="button">Book appointment</button></article></div>
-    <div><span class="cap">Tile. View profile</span><article class="h-card h-tile"><div class="h-tile__top"><img class="h-tile__photo" src="assets/photos/thumbs/doctors/doctor-06-young-female-doctor-office.jpg" alt="" width="72" height="72"><button class="h-iconbtn m-save h-tile__save" data-m-save aria-pressed="true" aria-label="Save Emily Carter"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
-      <div class="h-tile__id"><h4 class="h-provider__name">Emily Carter</h4><p class="h-meta">{{i:briefcase-medical}}Orthopedist, Physiotherapist</p><p class="h-meta"><span class="h-rating">{{i:star}}4.9</span><a href="#cards">128 reviews</a></p></div>
-      <p class="h-meta h-tile__place">{{i:map-pin}}<span>2.1 km away, 123 Maple Street, Toronto, ON, Canada</span></p>
-      <button class="h-btn h-btn--primary" type="button">View profile</button></article></div>
-    <div><span class="cap">No photo. Book appointment</span><article class="h-card h-tile"><div class="h-tile__top"><span class="h-tile__photo h-tile__photo--initials" aria-hidden="true">EC</span><button class="h-iconbtn m-save h-tile__save" data-m-save aria-pressed="true" aria-label="Save Emily Carter"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
-      <div class="h-tile__id"><h4 class="h-provider__name">Emily Carter</h4><p class="h-meta">{{i:briefcase-medical}}Orthopedist, Physiotherapist</p><p class="h-meta"><span class="h-rating">{{i:star}}4.9</span><a href="#cards">128 reviews</a></p></div>
-      <p class="h-meta h-tile__place">{{i:map-pin}}<span>2.1 km away, 123 Maple Street, Toronto, ON, Canada</span></p>
-      <button class="h-btn h-btn--primary" type="button">Book appointment</button></article></div>
-    <div><span class="cap">No photo. View profile</span><article class="h-card h-tile"><div class="h-tile__top"><span class="h-tile__photo h-tile__photo--initials" aria-hidden="true">EC</span><button class="h-iconbtn m-save h-tile__save" data-m-save aria-pressed="true" aria-label="Save Emily Carter"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
-      <div class="h-tile__id"><h4 class="h-provider__name">Emily Carter</h4><p class="h-meta">{{i:briefcase-medical}}Orthopedist, Physiotherapist</p><p class="h-meta"><span class="h-rating">{{i:star}}4.9</span><a href="#cards">128 reviews</a></p></div>
-      <p class="h-meta h-tile__place">{{i:map-pin}}<span>2.1 km away, 123 Maple Street, Toronto, ON, Canada</span></p>
-      <button class="h-btn h-btn--primary" type="button">View profile</button></article></div>
-  </div></div>
+  </div>
   <dl class="spec">
-    <div><dt>Card</dt><dd>584 wide, radius 20, padding 12, 1px <code>--color-border-subtle</code></dd></div>
+    <div><dt>Card</dt><dd>Desktop 584 wide, tablet 468, mobile 350. Radius 20 (16 on mobile), padding 12, 1px <code>--color-border-subtle</code></dd></div>
     <div><dt>Photo</dt><dd>125 x 125, radius 16. Mobile 64, radius 12. Tile 72, radius 16, or initials on <code>--blue-50</code></dd></div>
     <div><dt>Text</dt><dd>Name 16 / 24. Every detail row is 12 / 16 with a 12px icon and a 6px gap, so the rating star sits in the same column as the other icons</dd></div>
-    <div><dt>Slots</dt><dd>Date slot 44 high, time slot 36 high, 12px gap, six in a row. On mobile the days are one row that scrolls sideways</dd></div>
+    <div><dt>Slots</dt><dd>Date slot 44 high, time slot 36 high, 12px gap, six in a row, five on tablet. On mobile the days are one row that scrolls sideways</dd></div>
     <div><dt>Reuses</dt><dd>date slot, rating, tag, link, verified, save button, segmented control, primary button</dd></div>
   </dl>
-  <h3>Clinic</h3>
-  <div class="demo demo--subtle"><div class="row row--top" style="gap:16px"><article class="h-card h-clinic"><div class="h-clinic__media"><img src="assets/photos/thumbs/cities/city-10-cancun-punta-cancun-aerial.jpg" alt="" loading="lazy"><span class="h-rating h-clinic__rating">{{i:star}}4.9</span><button class="h-iconbtn m-save h-clinic__save" data-m-save aria-pressed="false" aria-label="Save Costa Smile Clinic"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
-      <div class="h-clinic__body"><h4 class="h-clinic__name">Costa Smile Clinic<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></h4><p class="h-meta">{{i:map-pin}}Cancún, Mexico</p><p class="h-meta"><a href="#cards">Implants from $790</a></p></div></article><article class="h-card h-clinic"><div class="h-clinic__media"><img src="assets/photos/thumbs/cities/city-05-mexico-city-reforma-financial-centre.jpg" alt="" loading="lazy"><span class="h-rating h-clinic__rating">{{i:star}}4.8</span><button class="h-iconbtn m-save h-clinic__save" data-m-save aria-pressed="false" aria-label="Save Zona Río Dental"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
-      <div class="h-clinic__body"><h4 class="h-clinic__name">Zona Río Dental<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></h4><p class="h-meta">{{i:map-pin}}Mexico City, Mexico</p><p class="h-meta"><a href="#cards">Implants from $790</a></p></div></article><article class="h-card h-clinic"><div class="h-clinic__media"><img src="assets/photos/thumbs/cities/city-08-puerto-vallarta-beach-sunset.jpg" alt="" loading="lazy"><span class="h-rating h-clinic__rating">{{i:star}}4.7</span><button class="h-iconbtn m-save h-clinic__save" data-m-save aria-pressed="false" aria-label="Save Bahía Dental Studio"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
-      <div class="h-clinic__body"><h4 class="h-clinic__name">Bahía Dental Studio<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></h4><p class="h-meta">{{i:map-pin}}Puerto Vallarta, Mexico</p><p class="h-meta"><a href="#cards">Implants from $790</a></p></div></article></div></div>
-  <h3>Treatment</h3>
-  <div class="demo demo--subtle"><div class="row row--top" style="gap:16px" data-treat-group><div><span class="cap">Default</span><button class="h-treat" type="button" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#specialty-drop"/></svg><span class="h-treat__title">Weight loss &amp; bariatric medicine</span><span class="h-treat__text">Medical and surgical options, with follow-up care.</span></button></div><div><span class="cap">Hover</span><button class="h-treat is-hover" type="button" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#specialty-drop"/></svg><span class="h-treat__title">Weight loss &amp; bariatric medicine</span><span class="h-treat__text">Medical and surgical options, with follow-up care.</span></button></div><div><span class="cap">Selected</span><button class="h-treat" type="button" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#specialty-drop"/></svg><span class="h-treat__title">Weight loss &amp; bariatric medicine</span><span class="h-treat__text">Medical and surgical options, with follow-up care.</span></button></div></div></div>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Card details.</strong> The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. The review card is not here yet; its design is coming separately. Clinic photos here are city placeholders, and names, prices and reviews are sample content.</span></p>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Card details.</strong> The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the review card (its design is coming separately), the compact card in the AI chat, the practitioner card on the clinic profile, the wide card on the provider profile, the map card and the pricing cards. Clinic photos here are city placeholders, and names, prices and reviews are sample content.</span></p>
+</section>
+
+<section class="ds-section" id="skeleton">
+  <h2>Skeleton</h2>
+  <p>Loading placeholders. They take the shape of the content that is coming, so the page does not jump when it arrives.</p>
+  <div class="demo"><div class="row row--top" style="gap:32px"><div><span class="cap">Title</span><span class="h-skel" style="width:160px;height:20px"></span></div><div><span class="cap">Text line</span><span class="h-skel" style="width:220px;height:12px"></span></div><div><span class="cap">Photo</span><span class="h-skel" style="width:72px;height:72px;border-radius:16px"></span></div><div><span class="cap">Tag</span><span class="h-skel" style="width:82px;height:24px;border-radius:999px"></span></div><div><span class="cap">Slot</span><span class="h-skel" style="width:84px;height:44px;border-radius:12px"></span></div><div><span class="cap">Button</span><span class="h-skel" style="width:160px;height:44px;border-radius:999px"></span></div></div></div>
+  <div class="demo demo--subtle"><div class="row row--top" style="gap:24px">
+    <div><span class="cap">Provider card</span><div class="h-card h-provider" aria-busy="true" aria-label="Loading provider"><div class="h-provider__head"><span class="h-skel" style="flex:none;width:125px;height:125px;border-radius:16px"></span><div class="h-provider__body" style="gap:10px;padding-top:4px"><span class="h-skel" style="width:150px;height:20px"></span><span class="h-skel" style="width:180px;height:12px"></span><span class="h-skel" style="width:320px;height:12px"></span><span class="h-skel" style="width:110px;height:12px"></span><span style="display:flex;gap:6px;margin-top:4px"><span class="h-skel" style="width:82px;height:24px;border-radius:999px"></span><span class="h-skel" style="width:72px;height:24px;border-radius:999px"></span></span></div></div><div class="h-provider__sec"><div class="h-slots"><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span></div></div></div></div>
+    <div><span class="cap">Provider tile</span><div class="h-card h-tile" aria-busy="true" aria-label="Loading provider"><span class="h-skel" style="width:72px;height:72px;border-radius:16px"></span><div class="h-tile__id" style="gap:10px"><span class="h-skel" style="width:130px;height:20px"></span><span class="h-skel" style="width:180px;height:12px"></span><span class="h-skel" style="width:110px;height:12px"></span></div><span class="h-skel" style="width:230px;height:12px"></span><span class="h-skel" style="height:44px;border-radius:999px"></span></div></div>
+    <div><span class="cap">Clinic card</span><div class="h-card h-clinic" aria-busy="true" aria-label="Loading clinic"><span class="h-skel" style="aspect-ratio:16/10;border-radius:16px"></span><div class="h-clinic__body" style="gap:10px;padding-top:16px"><span class="h-skel" style="width:160px;height:20px"></span><span class="h-skel" style="width:130px;height:12px"></span><span class="h-skel" style="width:110px;height:12px"></span></div></div></div>
+  </div></div>
+  <dl class="spec"><div><dt>Fill</dt><dd><code>--navy-100</code> with a lighter band that moves left to right, 1.4s. With reduced motion it stays still</dd></div><div><dt>Shape</dt><dd>same size and radius as the part it stands for</dd></div><div><dt>Use</dt><dd>search results, saved lists, profile sections. Not for buttons the user is waiting on; those use the button loading state</dd></div></dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>New section.</strong> Skeletons are not in the Figma file yet. These follow the card sizes above; say if you want a different look before they go to Figma.</span></p>
 </section>
 
 </div>
 
 <div class="ds-groupwrap"><h2 class="ds-group">Navigation</h2>
+
+<section class="ds-section" id="account">
+  <h2>Account controls and menus</h2>
+  <p>The small parts the header is built from. They come first; the full header and footer follow.</p>
+  <h3>Account controls</h3>
+  <div class="demo demo--subtle">
+    <div class="row row--top" style="gap:48px">
+      <div><span class="cap">Always three: my appointments, notifications, account. Point or click</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false">{{i:calendar}}</button><button id="demo-bell" class="m-bell" data-m-bell aria-label="Notifications, 2 new" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m-bell__wr" d="M21.5 4.5c1.2 1.6 1.8 3.4 1.8 5.5"/><path class="m-bell__wl" d="M2.5 4.5C1.3 6.1.7 7.9.7 10"/><path class="m-bell__clapper" d="M10.268 21a2 2 0 0 0 3.464 0"/><g class="m-bell__body"><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></g></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
+    </div>
+    <p style="margin-top:20px"><button class="h-btn h-btn--secondary" type="button" data-m-bell-ring="#demo-bell">{{i:bell}}Simulate a new message</button></p>
+  </div>
+  <h3>Account menu</h3>
+  <div class="demo demo--subtle">
+    <div class="row row--top" style="gap:48px">
+      <div><span class="cap">Opens from the account button</span>
+        <div class="h-accountmenu">
+          <div class="h-accountmenu__id"><span class="h-avatar" style="width:40px;height:40px">{{i:user}}</span><div><b>Alex Morgan</b><span>Personal account</span></div></div>
+          <a class="h-accountmenu__item is-hover" href="#account">{{i:settings-2}}Account settings</a>
+          <a class="h-accountmenu__item" href="#account">{{i:calendar}}My appointments</a>
+          <a class="h-accountmenu__item" href="#account">{{i:bookmark}}Saved providers</a>
+          <a class="h-accountmenu__item" href="#account">{{i:history}}Recent chats</a>
+          <hr>
+          <a class="h-accountmenu__item" href="#account">{{i:log-out}}Sign out</a>
+          <button class="h-accountmenu__switch" aria-label="Switch account, alex.morgan@example.com">alex.morgan@example.com{{i:arrow-right-left}}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Menu</dt><dd>300px wide, padding 12, 4px gap, radius 20, <code>--shadow-default</code></dd></div>
+    <div><dt>Item</dt><dd>48px high, padding 12, radius 12, 16 / 24, 20px icon, hover <code>--color-surface-tinted</code></dd></div>
+    <div><dt>Switch</dt><dd>the arrows change between accounts (personal, clinic) without signing out</dd></div>
+  </dl>
+  <h3>"More" menu</h3>
+  <div class="demo">
+    <div class="row row--top" style="gap:48px">
+      <div><span class="cap">Open</span>
+        <ul class="h-navmenu"><li><a href="#account">About</a></li><li><a class="is-hover" href="#account">Blog</a></li><li><a href="#account">Careers</a></li><li><a href="#account">Contact</a></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="ds-section" id="header">
   <h2>Header</h2>
@@ -525,7 +609,7 @@
       <div class="h-header">
         <a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a>
         <nav class="h-header__nav" aria-label="Example: main, signed in"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a><button class="h-navlink" aria-expanded="false">More{{i:chevron-down}}</button></nav>
-        <div class="h-header__actions h-header__actions--signed-in"><button class="h-btn h-btn--primary">Search with AI</button><button class="h-avatar" aria-label="Account">{{i:user}}</button></div>
+        <div class="h-header__actions h-header__actions--signed-in"><button class="h-btn h-btn--primary">Search with AI</button><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false">{{i:calendar}}</button><button aria-label="Notifications, 2 new" aria-pressed="false">{{i:bell}}<span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
       </div>
     </div></div>
     <div class="frame frame--white"><div class="canvas-1200">
@@ -536,50 +620,11 @@
       </div>
     </div></div>
   </div>
-  <h3>Account controls</h3>
-  <div class="demo demo--subtle">
-    <div class="row row--top" style="gap:48px">
-      <div><span class="cap">Appointments, notifications, account. Point or click</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false">{{i:calendar}}</button><button id="demo-bell" class="m-bell" data-m-bell aria-label="Notifications, 2 new" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m-bell__wr" d="M21.5 4.5c1.2 1.6 1.8 3.4 1.8 5.5"/><path class="m-bell__wl" d="M2.5 4.5C1.3 6.1.7 7.9.7 10"/><path class="m-bell__clapper" d="M10.268 21a2 2 0 0 0 3.464 0"/><g class="m-bell__body"><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></g></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
-      <div><span class="cap">Notifications, account</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="Notifications" aria-pressed="false">{{i:bell}}</button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
-      <div><span class="cap">Account only</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
-    </div>
-    <p style="margin-top:20px"><button class="h-btn h-btn--secondary" type="button" data-m-bell-ring="#demo-bell">{{i:bell}}Simulate a new message</button></p>
-  </div>
-  <h3>Account menu</h3>
-  <div class="demo demo--subtle">
-    <div class="row row--top" style="gap:48px">
-      <div><span class="cap">Opens from the account button</span>
-        <div class="h-accountmenu">
-          <div class="h-accountmenu__id"><span class="h-avatar" style="width:40px;height:40px">{{i:user}}</span><div><b>Alex Morgan</b><span>Personal account</span></div></div>
-          <a class="h-accountmenu__item is-hover" href="#header">{{i:settings-2}}Account settings</a>
-          <a class="h-accountmenu__item" href="#header">{{i:calendar}}My appointments</a>
-          <a class="h-accountmenu__item" href="#header">{{i:bookmark}}Saved providers</a>
-          <a class="h-accountmenu__item" href="#header">{{i:history}}Recent chats</a>
-          <hr>
-          <a class="h-accountmenu__item" href="#header">{{i:log-out}}Sign out</a>
-          <button class="h-accountmenu__switch" aria-label="Switch account, alex.morgan@example.com">alex.morgan@example.com{{i:arrow-right-left}}</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <dl class="spec">
-    <div><dt>Menu</dt><dd>300px wide, padding 12, 4px gap, radius 20, <code>--shadow-default</code></dd></div>
-    <div><dt>Item</dt><dd>48px high, padding 12, radius 12, 16 / 24, 20px icon, hover <code>--color-surface-tinted</code></dd></div>
-    <div><dt>Switch</dt><dd>the arrows change between accounts (personal, clinic) without signing out</dd></div>
-  </dl>
-  <h3>"More" menu</h3>
-  <div class="demo">
-    <div class="row row--top" style="gap:48px">
-      <div><span class="cap">Open</span>
-        <ul class="h-navmenu"><li><a href="#header">About</a></li><li><a class="is-hover" href="#header">Blog</a></li><li><a href="#header">Careers</a></li><li><a href="#header">Contact</a></li></ul>
-      </div>
-    </div>
-  </div>
   <dl class="spec">
     <div><dt>Bar</dt><dd>76px high, padding 16 / 24, radius full, <code>--color-surface-subtle</code></dd></div>
     <div><dt>Logo</dt><dd>28px high</dd></div>
     <div><dt>Links</dt><dd>14 / 20, 32px gap, hover <code>--color-text-brand</code></dd></div>
-    <div><dt>Island</dt><dd>padding 8, 8px gap, 40px buttons, 44px avatar, up to three items</dd></div>
+    <div><dt>Island</dt><dd>padding 8, 8px gap, 40px buttons. Always three items: my appointments, notifications, account</dd></div>
     <div><dt>Menu</dt><dd>194px wide, padding 12, radius 20, <code>--shadow-default</code></dd></div>
   </dl>
   <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Header details.</strong> The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).</span></p>
