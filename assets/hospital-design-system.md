@@ -488,6 +488,48 @@ Cards, from the smallest up to the full provider card. The parts they share, the
 
 > **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the review card (its design is coming separately), the wide card on the provider profile and the map card. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
 
+### Breadcrumb
+
+Shows where a page sits and gives a way back. The last item is the current page and is not a link.
+
+- **Text:** 12 / 16. Links --navy-900, current page at 40%
+- **Separator:** 12px chevron, 4px gap
+- **Hover:** --color-text-brand, underlined
+
+### Account controls and menus
+
+The small parts the header is built from. Desktop shows three items. On tablet the control is compact, only the account icon, and the rest is in the account menu. On mobile everything is in the menu behind the burger.
+
+- **Menu:** 300px wide, padding 12, 4px gap, radius 20, --shadow-default
+- **Item:** 48px high, padding 12, radius 12, 16 / 24, 20px icon, hover --color-surface-tinted
+- **Switch:** the arrows change between accounts (personal, clinic) without signing out
+
+### Header
+
+A floating pill at the top of every page. Signed out it holds Sign in and Search with AI. Signed in, the bar keeps only Search with AI, and the account controls stand outside the bar, on the right.
+
+- **Desktop bar:** 76px high, padding 16 / 24, radius full, --color-surface-subtle (white on a grey page)
+- **Tablet bar:** 944 x 64, padding 0 / 24, no "More". Signed in: one account icon in the bar
+- **Mobile bar:** 350 x 64, padding 0 / 16 / 0 / 24, 32px mark, 44px menu button
+- **Mobile menu:** opens under the bar: 350 wide, padding 24, radius 20. Links 20 / 28. Signed in it adds the account, Saved providers, My appointments and Sign out; signed out a Sign in button. "More" opens in place
+- **Logo:** 28px high
+- **Links:** 14 / 20, 32px gap, hover --color-text-brand
+- **Account controls:** desktop: three items, outside the bar, 24px to its right. Tablet: compact, the account icon only. Mobile: everything is in the menu
+
+> **To decide: Header details.** The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: whether "More" in the mobile menu opens in place as shown here (my proposal), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).
+
+### Footer
+
+Brand Blue, full width. Four link columns on desktop and tablet, two by two on mobile. The desktop and tablet previews are scaled down to fit.
+
+- **Padding:** desktop 72 / 120, tablet 48 / 40, mobile 32 / 20
+- **Columns:** desktop: brand plus four. Tablet: brand and socials on top, four below. Mobile: two by two
+- **Text:** 14 / 20, white at 70%, headings white
+- **Social button:** 40px, white at 20%, 18px icon
+- **Divider:** white at 20%
+
+> **To decide: Social links.** The four social media addresses are waiting for the client.
+
 ### Dialog and file upload
 
 A dialog sits over the page for one focused task. This one changes the profile photo and holds the upload area.
@@ -509,48 +551,6 @@ The parts of a conversation with the assistant: the two message types and the fi
 - **Field:** 56px high, radius full, padding 12, 32px buttons. Send is disabled until there is text
 
 > **To decide: Differences from Figma.** The Figma field has a third button on the left with a gradient outline; I left it out because its purpose is not labelled. The disabled send state and the focus border are my proposal. The chat sidebar and its list items are in Figma and are not added here yet.
-
-### Breadcrumb
-
-Shows where a page sits and gives a way back. The last item is the current page and is not a link.
-
-- **Text:** 12 / 16. Links --navy-900, current page at 40%
-- **Separator:** 12px chevron, 4px gap
-- **Hover:** --color-text-brand, underlined
-
-### Account controls and menus
-
-The small parts the header is built from. They come first; the full header and footer follow.
-
-- **Menu:** 300px wide, padding 12, 4px gap, radius 20, --shadow-default
-- **Item:** 48px high, padding 12, radius 12, 16 / 24, 20px icon, hover --color-surface-tinted
-- **Switch:** the arrows change between accounts (personal, clinic) without signing out
-
-### Header
-
-A floating pill at the top of every page. Signed out it holds Sign in and Search with AI. Signed in, the bar keeps only Search with AI, and the account controls stand outside the bar, on the right.
-
-- **Desktop bar:** 76px high, padding 16 / 24, radius full, --color-surface-subtle (white on a grey page)
-- **Tablet bar:** 944 x 64, padding 0 / 24, no "More"
-- **Mobile bar:** 350 x 64, padding 0 / 16 / 0 / 24, 32px mark, 44px menu button
-- **Mobile menu:** opens under the bar: 350 wide, padding 24, radius 20. Links 20 / 28. Signed in it adds the account, Saved providers, My appointments and Sign out; signed out a Sign in button. "More" opens in place
-- **Logo:** 28px high
-- **Links:** 14 / 20, 32px gap, hover --color-text-brand
-- **Account controls:** outside the bar, 24px to its right. Padding 8, 8px gap, 40px buttons, always three items
-
-> **To decide: Header details.** The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: how the account controls show on tablet when signed in (on mobile they live in the menu), whether "More" in the mobile menu opens in place as shown here (my proposal), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).
-
-### Footer
-
-Brand Blue, full width. Four link columns on desktop and tablet, two by two on mobile. The desktop and tablet previews are scaled down to fit.
-
-- **Padding:** desktop 72 / 120, tablet 48 / 40, mobile 32 / 20
-- **Columns:** desktop: brand plus four. Tablet: brand and socials on top, four below. Mobile: two by two
-- **Text:** 14 / 20, white at 70%, headings white
-- **Social button:** 40px, white at 20%, 18px icon
-- **Divider:** white at 20%
-
-> **To decide: Social links.** The four social media addresses are waiting for the client.
 
 ### Motion
 

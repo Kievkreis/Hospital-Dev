@@ -43,8 +43,6 @@
     <li><a href="#dropdown">Dropdown</a></li>
     <li><a href="#datepicker">Date and time picker</a></li>
     <li><a href="#cards">Cards</a></li>
-    <li><a href="#dialog">Dialog and file upload</a></li>
-    <li><a href="#chat">AI chat</a></li>
   </ul>
   <h2>Navigation</h2>
   <ul>
@@ -52,6 +50,11 @@
     <li><a href="#account">Account controls and menus</a></li>
     <li><a href="#header">Header</a></li>
     <li><a href="#footer">Footer</a></li>
+  </ul>
+  <h2>Additional</h2>
+  <ul>
+    <li><a href="#dialog">Dialog and file upload</a></li>
+    <li><a href="#chat">AI chat</a></li>
   </ul>
   <h2>Motion and loading</h2>
   <ul>
@@ -644,42 +647,6 @@
   <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Card details.</strong> The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the review card (its design is coming separately), the wide card on the provider profile and the map card. Clinic photos here are city placeholders, and names, prices and reviews are sample content.</span></p>
 </section>
 
-<section class="ds-section" id="dialog">
-  <h2>Dialog and file upload</h2>
-  <p>A dialog sits over the page for one focused task. This one changes the profile photo and holds the upload area.</p>
-  <div class="demo demo--flush"><div class="h-scrim"><div class="h-dialog" data-dialog-src role="group" aria-label="Example: change profile photo">
-    <div class="h-dialog__head"><h3>Change profile photo</h3><button class="h-dialog__close" type="button" aria-label="Close" data-dialog-close>{{i:x}}</button></div>
-    <p class="h-dialog__text">Choose a photo that helps you recognise your account.</p>
-    <div class="h-drop" data-drop><strong>Drop your photo here</strong><span>JPG or PNG · Maximum 5 MB</span><button class="h-btn h-btn--primary" type="button">Choose photo</button></div>
-    <div class="h-dialog__actions"><button class="h-btn h-btn--secondary" type="button" data-dialog-close>Cancel</button></div>
-  </div></div></div>
-  <p style="margin-top:16px"><button class="h-btn h-btn--secondary" type="button" data-dialog-open>Open it as a real dialog</button></p>
-  <div class="demo"><div class="row row--top" style="gap:24px">
-    <div><span class="cap">Upload area. Default</span><div class="h-drop" style="width:320px"><strong>Drop your photo here</strong><span>JPG or PNG · Maximum 5 MB</span><button class="h-btn h-btn--primary" type="button">Choose photo</button></div></div>
-    <div><span class="cap">A file is dragged over it</span><div class="h-drop is-over" style="width:320px"><strong>Drop your photo here</strong><span>JPG or PNG · Maximum 5 MB</span><button class="h-btn h-btn--primary" type="button">Choose photo</button></div></div>
-  </div></div>
-  <div class="demo"><div class="row row--top" style="gap:24px">
-    <div><span class="cap">Uploading</span><div class="h-file"><i>{{i:upload}}</i><span><strong>profile-photo.jpg</strong><small>1.2 MB of 2.4 MB</small><span class="h-file__bar"><b style="width:50%"></b></span></span><button type="button" aria-label="Cancel upload">{{i:x}}</button></div></div>
-    <div><span class="cap">Uploaded</span><div class="h-file h-file--done"><i>{{i:check}}</i><span><strong>profile-photo.jpg</strong><small>2.4 MB</small></span><button type="button" aria-label="Remove file">{{i:x}}</button></div></div>
-    <div><span class="cap">Error</span><div class="h-file h-file--error"><i>{{i:circle-alert}}</i><span><strong>scan.tiff</strong><small>This file type is not supported. Use JPG or PNG</small></span><button type="button" aria-label="Remove file">{{i:x}}</button></div></div>
-  </div></div>
-  <dl class="spec"><div><dt>Dialog</dt><dd>560 wide (960 for settings), radius 24, padding 32, 24px gap, title 24 / 24 weight 500, 32px close button</dd></div><div><dt>Behind it</dt><dd>the page is dimmed</dd></div><div><dt>Upload area</dt><dd>radius 16, padding 40, <code>--blue-50</code> fill, <code>--navy-100</code> border; <code>--blue-600</code> dashed border while a file is over it</dd></div><div><dt>File row</dt><dd>320 wide, radius 12, padding 12, 32px icon circle, name 14 / 20, detail 12 / 16, 4px progress bar</dd></div><div><dt>Close</dt><dd>the cross, Cancel, the Esc key, or a click outside</dd></div></dl>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>States not drawn in Figma yet.</strong> The dimmed background, the dragged-over state, upload progress, an uploaded file and an upload error are not on the approved screens. All of them here are my proposal.</span></p>
-</section>
-
-<section class="ds-section" id="chat">
-  <h2>AI chat</h2>
-  <p>The parts of a conversation with the assistant: the two message types and the field for asking.</p>
-  <div class="demo"><div class="h-chat">
-    <div class="h-msg h-msg--you"><span class="h-msg__from">You</span><p>I’m looking for a knee specialist in Toronto. I’d like someone who takes new patients.</p></div>
-    <div class="h-msg"><span class="h-msg__from">AI hospital assistant</span><p>I can help you compare nearby providers and their availability.</p><p>Here are three orthopedists within 5 km who are taking new patients.</p></div>
-    <form class="h-composer" data-composer><input aria-label="Ask the assistant" placeholder="Ask about your care, or find a doctor…"><button class="h-composer__btn" type="button" aria-label="Voice input">{{i:mic}}</button><button class="h-composer__btn h-composer__btn--send" type="submit" aria-label="Send" disabled>{{i:arrow-up}}</button></form>
-  </div></div>
-  <dl class="spec"><div><dt>Your message</dt><dd><code>--blue-50</code> bubble, radius 16, padding 16, sender 14 / 20 <code>--blue-600</code>, text 16 / 24</dd></div><div><dt>Assistant</dt><dd>no bubble, same text styles</dd></div><div><dt>Field</dt><dd>56px high, radius full, padding 12, 32px buttons. Send is disabled until there is text</dd></div></dl>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Differences from Figma.</strong> The Figma field has a third button on the left with a gradient outline; I left it out because its purpose is not labelled. The disabled send state and the focus border are my proposal. The chat sidebar and its list items are in Figma and are not added here yet.</span></p>
-</section>
-
-
 </div>
 
 <div class="ds-groupwrap"><h2 class="ds-group">Navigation</h2>
@@ -693,11 +660,12 @@
 
 <section class="ds-section" id="account">
   <h2>Account controls and menus</h2>
-  <p>The small parts the header is built from. They come first; the full header and footer follow.</p>
+  <p>The small parts the header is built from. Desktop shows three items. On tablet the control is compact, only the account icon, and the rest is in the account menu. On mobile everything is in the menu behind the burger.</p>
   <h3>Account controls</h3>
   <div class="demo demo--subtle">
     <div class="row row--top" style="gap:48px">
-      <div><span class="cap">Always three: my appointments, notifications, account. Point or click</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false">{{i:calendar}}</button><button id="demo-bell" class="m-bell" data-m-bell aria-label="Notifications, 2 new" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m-bell__wr" d="M21.5 4.5c1.2 1.6 1.8 3.4 1.8 5.5"/><path class="m-bell__wl" d="M2.5 4.5C1.3 6.1.7 7.9.7 10"/><path class="m-bell__clapper" d="M10.268 21a2 2 0 0 0 3.464 0"/><g class="m-bell__body"><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></g></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
+      <div><span class="cap">Desktop. Three items: my appointments, notifications, account. Point or click</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false">{{i:calendar}}</button><button id="demo-bell" class="m-bell" data-m-bell aria-label="Notifications, 2 new" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m-bell__wr" d="M21.5 4.5c1.2 1.6 1.8 3.4 1.8 5.5"/><path class="m-bell__wl" d="M2.5 4.5C1.3 6.1.7 7.9.7 10"/><path class="m-bell__clapper" d="M10.268 21a2 2 0 0 0 3.464 0"/><g class="m-bell__body"><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></g></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
+      <div><span class="cap">Tablet. Compact: account only</span><div class="m-island m-island--light m-island--solo"><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
     </div>
     <p style="margin-top:20px"><button class="h-btn h-btn--secondary" type="button" data-m-bell-ring="#demo-bell">{{i:bell}}Simulate a new message</button></p>
   </div>
@@ -759,6 +727,9 @@
     <div class="frame frame--white"><span class="cap">Tablet, 944 wide. Signed out</span>
       <div class="h-header h-header--tablet"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, tablet"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a></nav><div class="h-header__actions"><a class="h-navlink" href="#header">Sign in</a><button class="h-btn h-btn--primary">Search with AI</button></div></div>
     </div>
+    <div class="frame"><span class="cap">Signed in. Compact: only the account icon, inside the bar. It opens the account menu</span>
+      <div class="h-header h-header--tablet h-header--on-white"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, tablet, signed in"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a></nav><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button><div class="m-island m-island--light m-island--solo"><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div></div>
+    </div>
   </div>
   <div class="demo demo--flush" data-tab-panel hidden>
     <div class="frame frame--white"><span class="cap">Mobile, 350 wide. Signed out</span>
@@ -778,14 +749,14 @@
   </div>
   <dl class="spec">
     <div><dt>Desktop bar</dt><dd>76px high, padding 16 / 24, radius full, <code>--color-surface-subtle</code> (white on a grey page)</dd></div>
-    <div><dt>Tablet bar</dt><dd>944 x 64, padding 0 / 24, no "More"</dd></div>
+    <div><dt>Tablet bar</dt><dd>944 x 64, padding 0 / 24, no "More". Signed in: one account icon in the bar</dd></div>
     <div><dt>Mobile bar</dt><dd>350 x 64, padding 0 / 16 / 0 / 24, 32px mark, 44px menu button</dd></div>
     <div><dt>Mobile menu</dt><dd>opens under the bar: 350 wide, padding 24, radius 20. Links 20 / 28. Signed in it adds the account, Saved providers, My appointments and Sign out; signed out a Sign in button. "More" opens in place</dd></div>
     <div><dt>Logo</dt><dd>28px high</dd></div>
     <div><dt>Links</dt><dd>14 / 20, 32px gap, hover <code>--color-text-brand</code></dd></div>
-    <div><dt>Account controls</dt><dd>outside the bar, 24px to its right. Padding 8, 8px gap, 40px buttons, always three items</dd></div>
+    <div><dt>Account controls</dt><dd>desktop: three items, outside the bar, 24px to its right. Tablet: compact, the account icon only. Mobile: everything is in the menu</dd></div>
   </dl>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Header details.</strong> The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: how the account controls show on tablet when signed in (on mobile they live in the menu), whether "More" in the mobile menu opens in place as shown here (my proposal), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).</span></p>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Header details.</strong> The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: whether "More" in the mobile menu opens in place as shown here (my proposal), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).</span></p>
 </section>
 
 <section class="ds-section" id="footer">
@@ -859,6 +830,44 @@
     <div><dt>Divider</dt><dd>white at 20%</dd></div>
   </dl>
   <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Social links.</strong> The four social media addresses are waiting for the client.</span></p>
+</section>
+</div>
+
+<div class="ds-groupwrap"><h2 class="ds-group">Additional</h2>
+
+<section class="ds-section" id="dialog">
+  <h2>Dialog and file upload</h2>
+  <p>A dialog sits over the page for one focused task. This one changes the profile photo and holds the upload area.</p>
+  <div class="demo demo--flush"><div class="h-scrim"><div class="h-dialog" data-dialog-src role="group" aria-label="Example: change profile photo">
+    <div class="h-dialog__head"><h3>Change profile photo</h3><button class="h-dialog__close" type="button" aria-label="Close" data-dialog-close>{{i:x}}</button></div>
+    <p class="h-dialog__text">Choose a photo that helps you recognise your account.</p>
+    <div class="h-drop" data-drop><strong>Drop your photo here</strong><span>JPG or PNG · Maximum 5 MB</span><button class="h-btn h-btn--primary" type="button">Choose photo</button></div>
+    <div class="h-dialog__actions"><button class="h-btn h-btn--secondary" type="button" data-dialog-close>Cancel</button></div>
+  </div></div></div>
+  <p style="margin-top:16px"><button class="h-btn h-btn--secondary" type="button" data-dialog-open>Open it as a real dialog</button></p>
+  <div class="demo"><div class="row row--top" style="gap:24px">
+    <div><span class="cap">Upload area. Default</span><div class="h-drop" style="width:320px"><strong>Drop your photo here</strong><span>JPG or PNG · Maximum 5 MB</span><button class="h-btn h-btn--primary" type="button">Choose photo</button></div></div>
+    <div><span class="cap">A file is dragged over it</span><div class="h-drop is-over" style="width:320px"><strong>Drop your photo here</strong><span>JPG or PNG · Maximum 5 MB</span><button class="h-btn h-btn--primary" type="button">Choose photo</button></div></div>
+  </div></div>
+  <div class="demo"><div class="row row--top" style="gap:24px">
+    <div><span class="cap">Uploading</span><div class="h-file"><i>{{i:upload}}</i><span><strong>profile-photo.jpg</strong><small>1.2 MB of 2.4 MB</small><span class="h-file__bar"><b style="width:50%"></b></span></span><button type="button" aria-label="Cancel upload">{{i:x}}</button></div></div>
+    <div><span class="cap">Uploaded</span><div class="h-file h-file--done"><i>{{i:check}}</i><span><strong>profile-photo.jpg</strong><small>2.4 MB</small></span><button type="button" aria-label="Remove file">{{i:x}}</button></div></div>
+    <div><span class="cap">Error</span><div class="h-file h-file--error"><i>{{i:circle-alert}}</i><span><strong>scan.tiff</strong><small>This file type is not supported. Use JPG or PNG</small></span><button type="button" aria-label="Remove file">{{i:x}}</button></div></div>
+  </div></div>
+  <dl class="spec"><div><dt>Dialog</dt><dd>560 wide (960 for settings), radius 24, padding 32, 24px gap, title 24 / 24 weight 500, 32px close button</dd></div><div><dt>Behind it</dt><dd>the page is dimmed</dd></div><div><dt>Upload area</dt><dd>radius 16, padding 40, <code>--blue-50</code> fill, <code>--navy-100</code> border; <code>--blue-600</code> dashed border while a file is over it</dd></div><div><dt>File row</dt><dd>320 wide, radius 12, padding 12, 32px icon circle, name 14 / 20, detail 12 / 16, 4px progress bar</dd></div><div><dt>Close</dt><dd>the cross, Cancel, the Esc key, or a click outside</dd></div></dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>States not drawn in Figma yet.</strong> The dimmed background, the dragged-over state, upload progress, an uploaded file and an upload error are not on the approved screens. All of them here are my proposal.</span></p>
+</section>
+
+<section class="ds-section" id="chat">
+  <h2>AI chat</h2>
+  <p>The parts of a conversation with the assistant: the two message types and the field for asking.</p>
+  <div class="demo"><div class="h-chat">
+    <div class="h-msg h-msg--you"><span class="h-msg__from">You</span><p>I’m looking for a knee specialist in Toronto. I’d like someone who takes new patients.</p></div>
+    <div class="h-msg"><span class="h-msg__from">AI hospital assistant</span><p>I can help you compare nearby providers and their availability.</p><p>Here are three orthopedists within 5 km who are taking new patients.</p></div>
+    <form class="h-composer" data-composer><input aria-label="Ask the assistant" placeholder="Ask about your care, or find a doctor…"><button class="h-composer__btn" type="button" aria-label="Voice input">{{i:mic}}</button><button class="h-composer__btn h-composer__btn--send" type="submit" aria-label="Send" disabled>{{i:arrow-up}}</button></form>
+  </div></div>
+  <dl class="spec"><div><dt>Your message</dt><dd><code>--blue-50</code> bubble, radius 16, padding 16, sender 14 / 20 <code>--blue-600</code>, text 16 / 24</dd></div><div><dt>Assistant</dt><dd>no bubble, same text styles</dd></div><div><dt>Field</dt><dd>56px high, radius full, padding 12, 32px buttons. Send is disabled until there is text</dd></div></dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Differences from Figma.</strong> The Figma field has a third button on the left with a gradient outline; I left it out because its purpose is not labelled. The disabled send state and the focus border are my proposal. The chat sidebar and its list items are in Figma and are not added here yet.</span></p>
 </section>
 </div>
 

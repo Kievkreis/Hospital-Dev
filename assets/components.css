@@ -713,3 +713,9 @@ textarea.h-input--area { display: block; height: auto; min-height: 96px; padding
 .h-file--error > i { background: color-mix(in srgb, var(--color-status-error-accent) 14%, #fff); color: var(--color-status-error-accent); }
 .h-file--error small { color: var(--color-status-error-content); }
 @media (prefers-reduced-motion: reduce) { .h-mmenu__panel, .h-mmenu__sub, .h-toast, .h-tip::after { transition: none; animation: none !important; } }
+
+.h-dialog .h-dialog__head h3 { margin: 0; font: 500 24px/32px var(--font-sans); color: #2c3a4a; }
+.h-header--tablet .m-island { margin-right: -12px; }
+.m-island.m-island--solo button { background: var(--blue-50); color: var(--color-text-brand); }
+.h-header .m-island.m-island--solo { padding: 0; margin-right: -8px; background: none; }
+.h-header .m-island.m-island--solo button { width: 44px; height: 44px; }
