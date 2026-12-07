@@ -265,7 +265,7 @@
 
 /* Search: voice input. .is-listening swaps the field for a live waveform with cancel and confirm. */
 .h-search__wave, .h-search__time, .h-search__cancel, .h-search__done { display: none; }
-.h-search.is-listening input, .h-search.is-listening .h-search__mic, .h-search.is-listening .h-search__send { display: none; }
+.h-search.is-listening input, .h-search.is-listening .h-search__mic { display: none; }
 .h-search.is-listening { border-color: var(--color-border-focus); }
 .h-search.is-listening .h-search__wave { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: flex-end; gap: 4px; height: 32px; overflow: hidden; animation: h-fade .3s ease-out both; }
 .h-search.is-listening .h-search__wave { -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 18%, #000 94%, transparent); }
@@ -395,3 +395,12 @@
 .h-dots button:hover:not([aria-current="true"]) { width: 8px; background: var(--color-text-secondary); }
 .h-dots--inverse button:hover:not([aria-current="true"]) { background: rgb(255 255 255 / .6); }
 .h-dots button:focus:not(:focus-visible) { outline: none; }
+/* the send arrow turns into a tick while listening: the arrow head reshapes and the shaft folds away */
+.h-morph { width: 20px; height: 20px; }
+.h-morph path { transition: d .45s cubic-bezier(.34, 1.4, .64, 1), opacity .25s ease-out; }
+.h-search.is-listening .h-morph__head { d: path("M4 12.500 L9 17.500 L20 6.500"); }
+.h-search.is-listening .h-morph__shaft { d: path("M9 17.500 L9 17.500"); opacity: 0; }
+.h-search__send { position: relative; }
+.h-search__send.is-sent { animation: h-sent .42s cubic-bezier(.34, 1.56, .64, 1); }
+.h-search__send.is-sent::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2px var(--color-action-primary-bg-default); animation: h-ring .42s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .h-morph path { transition: none; } }

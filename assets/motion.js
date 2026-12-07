@@ -164,10 +164,11 @@
       render() { if (!on) return; if (!reduce) { row.style.transform = `translateX(${(-phase * PITCH).toFixed(2)}px)`; paint(); } const s = Math.floor(secs); time.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); },
     });
     const stop = () => { if (!fixed) { on = false; el.classList.remove("is-listening"); } };
-    const start = () => { secs = 0; t = 0; samples = bars.map(() => REST); on = true; el.classList.add("is-listening"); };
+    const start = () => { el.querySelector(".h-search__send").setAttribute("aria-label", "Use what I said"); secs = 0; t = 0; samples = bars.map(() => REST); on = true; el.classList.add("is-listening"); };
     el.querySelector(".h-search__mic").addEventListener("click", start);
     el.querySelector(".h-search__cancel").addEventListener("click", () => { stop(); });
-    el.querySelector(".h-search__done").addEventListener("click", () => { const d = el.querySelector(".h-search__done"); d.classList.remove("is-sent"); void d.offsetWidth; d.classList.add("is-sent"); setTimeout(() => { stop(); input.value = "Dentist near me"; el.classList.add("is-focus"); }, reduce ? 0 : 420); });
+    const send = el.querySelector(".h-search__send");
+    send.addEventListener("click", () => { if (!on) return; send.classList.remove("is-sent"); void send.offsetWidth; send.classList.add("is-sent"); setTimeout(() => { stop(); send.setAttribute("aria-label", "Search"); input.value = "Dentist near me"; el.classList.add("is-focus"); }, reduce ? 0 : 420); });
   });
 
   /* Save (bookmark): the icon squashes and bounces, fills blue and throws out a ring of small dots. */
