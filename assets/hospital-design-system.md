@@ -397,7 +397,7 @@ Provider, clinic, treatment and review cards. They are assembled from parts alre
 
 - **Card:** 602 wide, radius 24, 1px --color-border-subtle
 - **Photo:** 124 x 124, radius 16
-- **Slot:** 44 high, radius 12, 12px gap, six in a row; selected --color-action-primary-bg-default
+- **Slot:** Date slot: two text layers, day 12 / 16 and date 14 / 18. 44 high, radius 12, 12px gap, six in a row. States: default, hover, selected, disabled
 - **Reuses:** tag, link, verified, save button, primary button
 
 > **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page, and the review card is a proposal because Figma has no review component. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
