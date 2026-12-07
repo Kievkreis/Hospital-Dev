@@ -24,6 +24,7 @@ def topbar(current):
   </nav>
   <a class="signout" href="/api/logout">Sign out</a>
 </header>'''
+icon_html = lambda n: f'<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#{n}"/></svg>'
 icon = lambda m: f'<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#{m.group(1)}"/></svg>'
 src = (root / "tools/design-system.src.html").read_text()
 src = src.replace("{{head}}", HEAD)
@@ -80,18 +81,30 @@ md += ["## Files", "", "- `assets/tokens.css`: all tokens as CSS custom properti
 (root / "assets/hospital-design-system.md").write_text("\n".join(md))
 
 # ---- Assets page: galleries are built from whatever is in assets/photos/<group>/
-GROUPS = [("people", "People", "Licensed stock portraits of doctors and patients for cards, profiles and illustrations."),
-          ("cities", "Cities", "City and destination photos for the Global care pages.")]
-parts = []
+GROUPS = [("patients", "Patients", "Licensed stock portraits of everyday people for patient cards, reviews and call-to-action sections."),
+          ("doctors", "Doctors", "Licensed stock portraits of doctors for provider cards and profiles."),
+          ("cities", "Cities and destinations", "City and destination photos for the Global care pages.")]
+import zipfile
+parts, everything = [], []
 for key, title, lead in GROUPS:
     files = sorted(f for f in (root / "assets/photos" / key).iterdir() if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
+    everything += [(key, f) for f in files]
     if files:
-        cells = "".join(f'<figure><a href="assets/photos/{key}/{f.name}" download><img src="assets/photos/{key}/{f.name}" alt="" loading="lazy"></a><figcaption>{f.stem}</figcaption></figure>' for f in files)
+        with zipfile.ZipFile(root / f"assets/photos/hospital-{key}.zip", "w", zipfile.ZIP_STORED) as z:
+            for f in files: z.write(f, f"{key}/{f.name}")
+        cells = "".join(f'<figure><a href="assets/photos/{key}/{f.name}" download><img src="assets/photos/{key}/{f.name}" alt="" loading="lazy"></a><figcaption>{f.stem.replace("-", " ")}</figcaption></figure>' for f in files)
+        head = f'<div class="ds-section__head"><div><h2>{title}</h2><p>{lead} {len(files)} photos.</p></div><a class="h-btn h-btn--secondary" href="assets/photos/hospital-{key}.zip" download>{icon_html("download")}Download {title.lower()}</a></div>'
         body = f'<div class="demo"><div class="gallery">{cells}</div></div>'
     else:
+        head = f'<h2>{title}</h2><p>{lead}</p>'
         body = '<div class="demo empty"><p><b>No files here yet.</b> Photos placed in <code>assets/photos/' + key + '/</code> appear on this page after the next build.</p></div>'
-    parts.append(f'<section class="ds-section" id="{key}"><h2>{title}</h2><p>{lead} {len(files)} file{"" if len(files) == 1 else "s"}.</p>{body}</section>')
-ap = (root / "tools/assets.src.html").read_text().replace("{{head}}", HEAD).replace("{{groups}}", "\n".join(parts))
+    parts.append(f'<section class="ds-section" id="{key}">{head}{body}</section>')
+all_btn = ""
+if everything:
+    with zipfile.ZipFile(root / "assets/photos/hospital-photos.zip", "w", zipfile.ZIP_STORED) as z:
+        for key, f in everything: z.write(f, f"{key}/{f.name}")
+    all_btn = f'<p style="margin-top:24px"><a class="h-btn h-btn--primary" href="assets/photos/hospital-photos.zip" download>{icon_html("download")}Download all ({len(everything)} photos)</a></p>'
+ap = (root / "tools/assets.src.html").read_text().replace("{{head}}", HEAD).replace("{{groups}}", "\n".join(parts)).replace("{{download_all}}", all_btn)
 ap = re.sub(r"\{\{topbar:([\w-]+)\}\}", lambda m: topbar(m.group(1)), ap)
 (root / "assets.html").write_text(re.sub(r"\{\{i:([\w-]+)\}\}", icon, ap))
 print("built")
