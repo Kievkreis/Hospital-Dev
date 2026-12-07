@@ -53,3 +53,19 @@ document.querySelectorAll("[data-m-stars]").forEach(g => {
 
 /* Size tabs on the design system page: show the panel that matches the pressed tab. */
 document.querySelectorAll("[data-tabs]").forEach(t => { const btns = [...t.querySelectorAll(".ds-tabs button")], panels = [...t.querySelectorAll("[data-tab-panel]")]; btns.forEach((b, i) => b.addEventListener("click", () => panels.forEach((p, k) => { p.hidden = k !== i; }))); });
+
+/* Accordion: one item open at a time. */
+document.querySelectorAll("[data-acc]").forEach(acc => acc.addEventListener("click", e => { const q = e.target.closest(".h-acc__q"); if (!q) return; const item = q.parentElement, open = !item.classList.contains("is-open"); acc.querySelectorAll(".h-acc__item").forEach(i => { i.classList.remove("is-open"); i.querySelector(".h-acc__q").setAttribute("aria-expanded", "false"); }); if (open) { item.classList.add("is-open"); q.setAttribute("aria-expanded", "true"); } }));
+/* Pagination with page numbers: first, last, the current page and its neighbours, with gaps. */
+document.querySelectorAll("[data-pages]").forEach(nav => { const total = +nav.dataset.pages; let cur = 1; const ic = n => '<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#' + n + '"/></svg>';
+  const draw = () => { const show = new Set([1, total, cur - 1, cur, cur + 1].filter(n => n >= 1 && n <= total)); if (cur <= 2) show.add(3); if (cur >= total - 1) show.add(total - 2); let h = '<button type="button" data-go="' + (cur - 1) + '" aria-label="Previous page"' + (cur === 1 ? " disabled" : "") + ">" + ic("chevron-left") + "</button>", prev = 0; [...show].sort((a, b) => a - b).forEach(n => { if (n - prev > 1) h += '<span aria-hidden="true">…</span>'; h += '<button type="button" data-go="' + n + '"' + (n === cur ? ' aria-current="page"' : "") + ' aria-label="Page ' + n + '">' + n + "</button>"; prev = n; }); h += '<button type="button" data-go="' + (cur + 1) + '" aria-label="Next page"' + (cur === total ? " disabled" : "") + ">" + ic("chevron-right") + "</button>"; nav.innerHTML = h; };
+  nav.addEventListener("click", e => { const b = e.target.closest("button[data-go]"); if (!b || b.disabled) return; cur = +b.dataset.go; draw(); }); draw(); });
+/* Country tabs */
+document.querySelectorAll("[data-ctabs]").forEach(t => t.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; t.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b)); }));
+/* Dialog: the preview is copied into a real <dialog> so Esc, focus and the dimmed page behave as in the product. */
+document.querySelectorAll("[data-dialog-open]").forEach(btn => btn.addEventListener("click", () => { const src = document.querySelector("[data-dialog-src]"); const d = document.createElement("dialog"); d.className = "h-dialog"; d.setAttribute("aria-label", "Change profile photo"); d.innerHTML = src.innerHTML; document.body.append(d); d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-dialog-close]")) d.close(); }); d.addEventListener("close", () => { d.remove(); btn.focus(); }); d.showModal(); }));
+/* Upload area: show the dragged-over state while a file is over it. */
+document.addEventListener("dragover", e => { const z = e.target.closest && e.target.closest("[data-drop]"); if (z) { e.preventDefault(); z.classList.add("is-over"); } });
+["dragleave", "drop"].forEach(ev => document.addEventListener(ev, e => { const z = e.target.closest && e.target.closest("[data-drop]"); if (z) { e.preventDefault(); z.classList.remove("is-over"); } }));
+/* Chat field: send is available only when there is text. */
+document.querySelectorAll("[data-composer]").forEach(f => { const i = f.querySelector("input"), s = f.querySelector("[type=submit]"); i.addEventListener("input", () => { s.disabled = !i.value.trim(); }); f.addEventListener("submit", e => { e.preventDefault(); i.value = ""; s.disabled = true; }); });

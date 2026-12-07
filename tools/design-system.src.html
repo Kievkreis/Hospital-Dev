@@ -29,16 +29,23 @@
     <li><a href="#links">Links</a></li>
     <li><a href="#tags">Tags and labels</a></li>
     <li><a href="#status">Status and badges</a></li>
+    <li><a href="#avatar">Avatar</a></li>
     <li><a href="#dots">Pagination dots</a></li>
+    <li><a href="#pagination">Pagination</a></li>
     <li><a href="#selection">Checkbox, radio, switch</a></li>
+    <li><a href="#tabs">Tabs</a></li>
     <li><a href="#fields">Text fields</a></li>
     <li><a href="#steps">Steps</a></li>
     <li><a href="#search">Search</a></li>
     <li><a href="#dropdown">Dropdown</a></li>
+    <li><a href="#accordion">Accordion</a></li>
     <li><a href="#cards">Cards</a></li>
+    <li><a href="#dialog">Dialog and file upload</a></li>
+    <li><a href="#chat">AI chat</a></li>
   </ul>
   <h2>Navigation</h2>
   <ul>
+    <li><a href="#breadcrumb">Breadcrumb</a></li>
     <li><a href="#account">Account controls and menus</a></li>
     <li><a href="#header">Header</a></li>
     <li><a href="#footer">Footer</a></li>
@@ -315,6 +322,16 @@
   <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Status names.</strong> The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.</span></p>
 </section>
 
+<section class="ds-section" id="avatar">
+  <h2>Avatar</h2>
+  <p>A person or a clinic, as a photo or as initials when there is no photo.</p>
+  <div class="demo"><div class="row" style="gap:24px;align-items:flex-end">
+    <div><span class="cap">72</span><img class="h-av h-av--72" src="assets/photos/thumbs/doctors/doctor-10-smiling-female-doctor-hospital.jpg" alt="" width="72" height="72"></div><div><span class="cap">56</span><img class="h-av h-av--56" src="assets/photos/thumbs/doctors/doctor-10-smiling-female-doctor-hospital.jpg" alt="" width="56" height="56"></div><div><span class="cap">44</span><img class="h-av h-av--44" src="assets/photos/thumbs/doctors/doctor-10-smiling-female-doctor-hospital.jpg" alt="" width="44" height="44"></div><div><span class="cap">32</span><img class="h-av h-av--32" src="assets/photos/thumbs/doctors/doctor-10-smiling-female-doctor-hospital.jpg" alt="" width="32" height="32"></div><div><span class="cap">20</span><img class="h-av h-av--20" src="assets/photos/thumbs/doctors/doctor-10-smiling-female-doctor-hospital.jpg" alt="" width="20" height="20"></div>
+    <div><span class="cap">Initials</span><span class="h-av h-av--72" aria-hidden="true">EC</span></div><div><span class="cap">Initials</span><span class="h-av h-av--44" aria-hidden="true">EC</span></div><div><span class="cap">Rounded</span><span class="h-av h-av--72 h-av--rounded" aria-hidden="true">EC</span></div>
+  </div></div>
+  <dl class="spec"><div><dt>Sizes</dt><dd>72, 56, 44, 32, 20</dd></div><div><dt>Shape</dt><dd>circle for accounts and chat; rounded (radius 16 at 72, 12 at 56) on cards</dd></div><div><dt>Initials</dt><dd><code>--blue-50</code> fill, <code>--blue-600</code> text</dd></div></dl>
+</section>
+
 <section class="ds-section" id="dots">
   <h2>Pagination dots</h2>
   <p>Position in a carousel. The current dot is wider.</p>
@@ -323,6 +340,13 @@
   <dl class="spec">
     <div><dt>Dot</dt><dd>8 × 8px, current 20 × 8px, 12px gap</dd></div>
   </dl>
+</section>
+
+<section class="ds-section" id="pagination">
+  <h2>Pagination</h2>
+  <p>Moves between pages of results. Click a number or an arrow to try it.</p>
+  <div class="demo"><nav class="h-pages" data-pages="12" aria-label="Example: pages"></nav></div>
+  <dl class="spec"><div><dt>Item</dt><dd>40px circle, 14 / 22, 8px gap</dd></div><div><dt>Current</dt><dd><code>--blue-500</code> fill, white text</dd></div><div><dt>Hover</dt><dd><code>--navy-50</code> fill</dd></div><div><dt>Arrows</dt><dd>disabled on the first and last page</dd></div></dl>
 </section>
 
 <section class="ds-section" id="selection">
@@ -357,6 +381,16 @@
   <h3>Segmented control</h3>
   <div class="demo demo--subtle"><div class="row" style="gap:32px"><div style="width:354px"><span class="cap">Two options. Click to switch</span><div class="h-seg h-seg--light" data-m-seg role="group" aria-label="Visit type"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">In person</button><button type="button" aria-pressed="false">Video visit</button></div></div><div style="width:460px"><span class="cap">Three options</span><div class="h-seg h-seg--light" data-m-seg role="group" aria-label="Device"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Tablet</button><button type="button" aria-pressed="false">Mobile</button></div></div></div></div>
   <dl class="spec"><div><dt>Track</dt><dd>44 high, 4px padding, radius full, <code>--navy-50</code></dd></div><div><dt>Option</dt><dd>36 high, 14 / 20; selected sits on a white pill with <code>--shadow-light</code></dd></div></dl>
+</section>
+
+<section class="ds-section" id="tabs">
+  <h2>Tabs</h2>
+  <p>Switch between views of the same content. Two kinds: the segmented control for two or three short options, and country tabs with a flag on the Global care pages.</p>
+  <div class="demo"><div class="row row--top" style="gap:40px">
+    <div><span class="cap">Segmented</span><div class="h-seg" style="width:max-content" data-m-seg role="group" aria-label="Saved"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Doctors · 3</button><button type="button" aria-pressed="false">Clinics · 2</button></div></div>
+    <div><span class="cap">Country tabs. Point or click</span><div class="h-ctabs" data-ctabs role="tablist" aria-label="Country"><button type="button" role="tab" aria-selected="true">Mexico<img src="assets/flags/mexico.png" alt="" width="24" height="18"></button><button type="button" role="tab" aria-selected="false">Turkey<img src="assets/flags/turkey.png" alt="" width="24" height="18"></button><button type="button" role="tab" aria-selected="false">Thailand<img src="assets/flags/thailand.png" alt="" width="24" height="18"></button><button type="button" role="tab" aria-selected="false">Costa Rica<img src="assets/flags/costa-rica.png" alt="" width="24" height="18"></button></div></div>
+  </div></div>
+  <dl class="spec"><div><dt>Country tab</dt><dd>56px high, padding 16, label 16 / 24, flag 24 x 18</dd></div><div><dt>Hover and selected</dt><dd><code>--blue-50</code> fill with a <code>--blue-600</code> line below</dd></div><div><dt>Segmented</dt><dd>see <a class="h-link" href="#selection">Checkbox, radio, switch</a></dd></div></dl>
 </section>
 
 <section class="ds-section" id="fields">
@@ -443,6 +477,17 @@
     <div><dt>Menu</dt><dd>300px wide, padding 8, radius 16</dd></div>
     <div><dt>Item</dt><dd>44px high, padding 12, radius 8, 4px gap between items</dd></div>
   </dl>
+  <h3>Filter bar</h3>
+  <p>The row above search results: dropdowns for place, insurance, specialty and day, then switches for yes or no filters.</p>
+  <div class="demo"><div class="h-filters"><div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:briefcase-medical}}<span data-value>All specialties</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:briefcase-medical}}All specialties{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Orthopedics{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Dermatology{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Dentistry{{i:check}}</li></ul></div><div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:map-pin}}<span data-value>Brooklyn, NY</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:locate-fixed}}Use current location{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:map-pin}}Brooklyn, NY{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:map-pin}}Queens, NY{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:map-pin}}Manhattan, NY{{i:check}}</li></ul></div><div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:shield}}<span data-value>All insurance</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:shield}}All insurance{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}Aetna{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}Cigna{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}UnitedHealthcare{{i:check}}</li></ul></div><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="false" aria-label="New patients"><i></i></button>New patients</span><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="true" aria-label="Video visits"><i></i></button>Video visits</span></div></div>
+  <dl class="spec"><div><dt>Row</dt><dd>12px gap, wraps on small screens</dd></div><div><dt>Reuses</dt><dd>dropdown, switch</dd></div></dl>
+</section>
+
+<section class="ds-section" id="accordion">
+  <h2>Accordion</h2>
+  <p>Questions that open to show an answer. One item is open at a time. Click a question to try it.</p>
+  <div class="demo"><div class="h-acc" data-acc><div class="h-acc__item is-open"><button class="h-acc__q" type="button" aria-expanded="true"><span>Is claiming really free?</span>{{i:plus}}</button><div class="h-acc__a"><div><p>Yes, free forever, and you are never charged just for claiming your profile.</p></div></div></div><div class="h-acc__item"><button class="h-acc__q" type="button" aria-expanded="false"><span>How long does verification take?</span>{{i:plus}}</button><div class="h-acc__a"><div><p>Sample answer. Most profiles are checked within a few working days.</p></div></div></div><div class="h-acc__item"><button class="h-acc__q" type="button" aria-expanded="false"><span>Can I manage more than one location?</span>{{i:plus}}</button><div class="h-acc__a"><div><p>Sample answer. Yes, each location has its own profile and they share one workspace.</p></div></div></div></div></div>
+  <dl class="spec"><div><dt>Question</dt><dd>24 / 32, weight 350, padding 24 above and below, 24px plus icon</dd></div><div><dt>Answer</dt><dd>16 / 24, <code>--navy-500</code></dd></div><div><dt>Line</dt><dd>1px <code>--navy-100</code>; the open item has a <code>--blue-600</code> line</dd></div><div><dt>Open</dt><dd>the plus turns into a cross and the answer slides open</dd></div></dl>
 </section>
 
 <section class="ds-section" id="cards">
@@ -551,13 +596,54 @@
     <div><dt>Slots</dt><dd>Date slot 44 high, time slot 36 high, 12px gap, six in a row, five on tablet. On mobile the days are one row that scrolls sideways</dd></div>
     <div><dt>Reuses</dt><dd>date slot, rating, tag, link, verified, save button, segmented control, primary button</dd></div>
   </dl>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Card details.</strong> The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the review card (its design is coming separately), the wide card on the provider profile, the map card and the pricing cards. Clinic photos here are city placeholders, and names, prices and reviews are sample content.</span></p>
+  <h3>Pricing plan</h3>
+  <p>The plan card on the For providers page. The highlighted plan has a blue price and a filled button.</p>
+  <div class="demo demo--subtle"><div class="row row--top" style="gap:24px"><article class="h-card h-plan"><header><h4>Free listing</h4></header><p class="h-plan__price"><strong>$0</strong><span>forever</span></p><p class="h-plan__desc">Claim and manage your profile at no cost.</p><ul><li><i class="h-plan__mark">{{i:check}}</i><span>Claim and manage your profile</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>"Claimed" badge on your listing</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Limited profile editing</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Standard search visibility</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>1 staff / doctor profile</span></li><li class="is-off"><i class="h-plan__mark">{{i:minus}}</i><span>No Verified badge</span></li><li class="is-off"><i class="h-plan__mark">{{i:minus}}</i><span>No photos, video or gallery</span></li><li class="is-off"><i class="h-plan__mark">{{i:minus}}</i><span>No lead tracking or pay-per-lead</span></li></ul><button class="h-btn h-btn--secondary" type="button">Get listed for free</button></article><article class="h-card h-plan h-plan--popular"><header><h4>Enhanced listing</h4><span class="h-plan__badge">Most popular</span></header><p class="h-plan__price"><strong>$99</strong><span>/ year</span><s>$299/yr</s></p><p class="h-plan__desc">Renews at $299/year. Cancel anytime. No contracts.</p><ul><li class="is-head"><i class="h-plan__mark">{{i:check}}</i><span>Everything in Free, plus:</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Verified provider badge for your site &amp; ads</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Patient leads from high-intent searches</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Priority placement in AI recommendations</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Photos, video &amp; clinic tour</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Up to 10 staff / doctor profiles</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Booking &amp; inquiry form</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Performance analytics dashboard</span></li></ul><button class="h-btn h-btn--primary" type="button">Get started for $99/year</button></article></div></div>
+  <dl class="spec"><div><dt>Card</dt><dd>384 wide, radius 32, padding 24, 24px gap</dd></div><div><dt>Price</dt><dd>40 / 52, <code>--blue-600</code> on the highlighted plan</dd></div><div><dt>Features</dt><dd>16 / 24, 20px mark: tick on <code>--blue-50</code> when included, dash on grey when not</dd></div><div><dt>Label</dt><dd>Space Mono 12, <code>--navy-900</code> fill, radius 4</dd></div></dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Card details.</strong> The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the review card (its design is coming separately), the wide card on the provider profile and the map card. Clinic photos here are city placeholders, and names, prices and reviews are sample content.</span></p>
+</section>
+
+<section class="ds-section" id="dialog">
+  <h2>Dialog and file upload</h2>
+  <p>A dialog sits over the page for one focused task. This one changes the profile photo and holds the upload area.</p>
+  <div class="demo demo--flush"><div class="h-scrim"><div class="h-dialog" data-dialog-src role="group" aria-label="Example: change profile photo">
+    <div class="h-dialog__head"><h4>Change profile photo</h4><button class="h-dialog__close" type="button" aria-label="Close" data-dialog-close>{{i:x}}</button></div>
+    <p class="h-dialog__text">Choose a photo that helps you recognise your account.</p>
+    <div class="h-drop" data-drop><strong>Drop your photo here</strong><span>JPG or PNG · Maximum 5 MB</span><button class="h-btn h-btn--primary" type="button">Choose photo</button></div>
+    <div class="h-dialog__actions"><button class="h-btn h-btn--secondary" type="button" data-dialog-close>Cancel</button></div>
+  </div></div></div>
+  <p style="margin-top:16px"><button class="h-btn h-btn--secondary" type="button" data-dialog-open>Open it as a real dialog</button></p>
+  <div class="demo"><div class="row row--top" style="gap:24px">
+    <div><span class="cap">Upload area. Default</span><div class="h-drop" style="width:320px"><strong>Drop your photo here</strong><span>JPG or PNG · Maximum 5 MB</span><button class="h-btn h-btn--primary" type="button">Choose photo</button></div></div>
+    <div><span class="cap">A file is dragged over it</span><div class="h-drop is-over" style="width:320px"><strong>Drop your photo here</strong><span>JPG or PNG · Maximum 5 MB</span><button class="h-btn h-btn--primary" type="button">Choose photo</button></div></div>
+  </div></div>
+  <dl class="spec"><div><dt>Dialog</dt><dd>560 wide (960 for settings), radius 24, padding 32, 24px gap, title 24 / 24 weight 500, 32px close button</dd></div><div><dt>Behind it</dt><dd>the page is dimmed</dd></div><div><dt>Upload area</dt><dd>radius 16, padding 40, <code>--blue-50</code> fill, <code>--navy-100</code> border; <code>--blue-600</code> dashed border while a file is over it</dd></div><div><dt>Close</dt><dd>the cross, Cancel, the Esc key, or a click outside</dd></div></dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>States not drawn in Figma yet.</strong> The dimmed background, the dragged-over state, upload progress, an uploaded file and an upload error are not on the approved screens. The first two here are my proposal.</span></p>
+</section>
+
+<section class="ds-section" id="chat">
+  <h2>AI chat</h2>
+  <p>The parts of a conversation with the assistant: the two message types and the field for asking.</p>
+  <div class="demo"><div class="h-chat">
+    <div class="h-msg h-msg--you"><span class="h-msg__from">You</span><p>I’m looking for a knee specialist in Toronto. I’d like someone who takes new patients.</p></div>
+    <div class="h-msg"><span class="h-msg__from">AI hospital assistant</span><p>I can help you compare nearby providers and their availability.</p><p>Here are three orthopedists within 5 km who are taking new patients.</p></div>
+    <form class="h-composer" data-composer><input aria-label="Ask the assistant" placeholder="Ask about your care, or find a doctor…"><button class="h-composer__btn" type="button" aria-label="Voice input">{{i:mic}}</button><button class="h-composer__btn h-composer__btn--send" type="submit" aria-label="Send" disabled>{{i:arrow-up}}</button></form>
+  </div></div>
+  <dl class="spec"><div><dt>Your message</dt><dd><code>--blue-50</code> bubble, radius 16, padding 16, sender 14 / 20 <code>--blue-600</code>, text 16 / 24</dd></div><div><dt>Assistant</dt><dd>no bubble, same text styles</dd></div><div><dt>Field</dt><dd>56px high, radius full, padding 12, 32px buttons. Send is disabled until there is text</dd></div></dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Differences from Figma.</strong> The Figma field has a third button on the left with a gradient outline; I left it out because its purpose is not labelled. The disabled send state and the focus border are my proposal. The chat sidebar and its list items are in Figma and are not added here yet.</span></p>
 </section>
 
 
 </div>
 
 <div class="ds-groupwrap"><h2 class="ds-group">Navigation</h2>
+
+<section class="ds-section" id="breadcrumb">
+  <h2>Breadcrumb</h2>
+  <p>Shows where a page sits and gives a way back. The last item is the current page and is not a link.</p>
+  <div class="demo"><nav aria-label="Example: breadcrumb"><ol class="h-crumbs"><li><a href="#breadcrumb">Home</a></li><li><a href="#breadcrumb">Find care</a></li><li><span aria-current="page">Search results</span></li></ol></nav></div>
+  <dl class="spec"><div><dt>Text</dt><dd>12 / 16. Links <code>--navy-900</code>, current page at 40%</dd></div><div><dt>Separator</dt><dd>12px chevron, 4px gap</dd></div><div><dt>Hover</dt><dd><code>--color-text-brand</code>, underlined</dd></div></dl>
+</section>
 
 <section class="ds-section" id="account">
   <h2>Account controls and menus</h2>

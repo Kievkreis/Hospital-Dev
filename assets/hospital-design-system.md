@@ -339,11 +339,28 @@ Status pills describe the state of a profile, an appointment or a request. Use t
 
 > **To decide: Status names.** The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.
 
+### Avatar
+
+A person or a clinic, as a photo or as initials when there is no photo.
+
+- **Sizes:** 72, 56, 44, 32, 20
+- **Shape:** circle for accounts and chat; rounded (radius 16 at 72, 12 at 56) on cards
+- **Initials:** --blue-50 fill, --blue-600 text
+
 ### Pagination dots
 
 Position in a carousel. The current dot is wider.
 
 - **Dot:** 8 × 8px, current 20 × 8px, 12px gap
+
+### Pagination
+
+Moves between pages of results. Click a number or an arrow to try it.
+
+- **Item:** 40px circle, 14 / 22, 8px gap
+- **Current:** --blue-500 fill, white text
+- **Hover:** --navy-50 fill
+- **Arrows:** disabled on the first and last page
 
 ### Checkbox, radio, switch
 
@@ -354,6 +371,14 @@ Checkbox for several choices, radio for one of a set, switch for a setting that 
 - **Label:** 14 / 20, 8px gap
 - **Track:** 44 high, 4px padding, radius full, --navy-50
 - **Option:** 36 high, 14 / 20; selected sits on a white pill with --shadow-light
+
+### Tabs
+
+Switch between views of the same content. Two kinds: the segmented control for two or three short options, and country tabs with a flag on the Global care pages.
+
+- **Country tab:** 56px high, padding 16, label 16 / 24, flag 24 x 18
+- **Hover and selected:** --blue-50 fill with a --blue-600 line below
+- **Segmented:** see Checkbox, radio, switch
 
 ### Text fields
 
@@ -391,6 +416,17 @@ Filter triggers above search results: specialty, location, insurance.
 - **Trigger:** 36px high, padding 8 / 16, radius full
 - **Menu:** 300px wide, padding 8, radius 16
 - **Item:** 44px high, padding 12, radius 8, 4px gap between items
+- **Row:** 12px gap, wraps on small screens
+- **Reuses:** dropdown, switch
+
+### Accordion
+
+Questions that open to show an answer. One item is open at a time. Click a question to try it.
+
+- **Question:** 24 / 32, weight 350, padding 24 above and below, 24px plus icon
+- **Answer:** 16 / 24, --navy-500
+- **Line:** 1px --navy-100; the open item has a --blue-600 line
+- **Open:** the plus turns into a cross and the answer slides open
 
 ### Cards
 
@@ -414,8 +450,41 @@ Cards, from the small parts they share up to the full provider card. They are as
 - **Text:** Name 16 / 24. Every detail row is 12 / 16 with a 12px icon and a 6px gap, so the rating star sits in the same column as the other icons
 - **Slots:** Date slot 44 high, time slot 36 high, 12px gap, six in a row, five on tablet. On mobile the days are one row that scrolls sideways
 - **Reuses:** date slot, rating, tag, link, verified, save button, segmented control, primary button
+- **Card:** 384 wide, radius 32, padding 24, 24px gap
+- **Price:** 40 / 52, --blue-600 on the highlighted plan
+- **Features:** 16 / 24, 20px mark: tick on --blue-50 when included, dash on grey when not
+- **Label:** Space Mono 12, --navy-900 fill, radius 4
 
-> **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the review card (its design is coming separately), the wide card on the provider profile, the map card and the pricing cards. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
+> **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the review card (its design is coming separately), the wide card on the provider profile and the map card. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
+
+### Dialog and file upload
+
+A dialog sits over the page for one focused task. This one changes the profile photo and holds the upload area.
+
+- **Dialog:** 560 wide (960 for settings), radius 24, padding 32, 24px gap, title 24 / 24 weight 500, 32px close button
+- **Behind it:** the page is dimmed
+- **Upload area:** radius 16, padding 40, --blue-50 fill, --navy-100 border; --blue-600 dashed border while a file is over it
+- **Close:** the cross, Cancel, the Esc key, or a click outside
+
+> **To decide: States not drawn in Figma yet.** The dimmed background, the dragged-over state, upload progress, an uploaded file and an upload error are not on the approved screens. The first two here are my proposal.
+
+### AI chat
+
+The parts of a conversation with the assistant: the two message types and the field for asking.
+
+- **Your message:** --blue-50 bubble, radius 16, padding 16, sender 14 / 20 --blue-600, text 16 / 24
+- **Assistant:** no bubble, same text styles
+- **Field:** 56px high, radius full, padding 12, 32px buttons. Send is disabled until there is text
+
+> **To decide: Differences from Figma.** The Figma field has a third button on the left with a gradient outline; I left it out because its purpose is not labelled. The disabled send state and the focus border are my proposal. The chat sidebar and its list items are in Figma and are not added here yet.
+
+### Breadcrumb
+
+Shows where a page sits and gives a way back. The last item is the current page and is not a link.
+
+- **Text:** 12 / 16. Links --navy-900, current page at 40%
+- **Separator:** 12px chevron, 4px gap
+- **Hover:** --color-text-brand, underlined
 
 ### Account controls and menus
 
