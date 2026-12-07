@@ -502,7 +502,8 @@ The map beside search results and saved lists, and the smaller one on a profile.
 - **Map:** radius 20, 1px --color-border-subtle. 584 x 566 beside results
 - **Pin:** 28 x 36, --blue-600 with a white dot. Hover: a little larger. Selected: --navy-900, larger, on top of the others
 - **Controls:** white, --shadow-default; zoom is one 40px-wide pill, the full-map button a 40px circle. 12px from the edge
-- **Map card:** appears for the selected pin, bottom left, 12px from the edges. Radius 16, padding 12. Reuses avatar, verified, rating, link
+- **Map card:** appears for the selected pin, bottom left, 12px from the edges. 320 wide, radius 20, padding 12, 12px gap. Photo 56, radius 12. Close button top right. Reuses verified, rating, secondary and primary buttons
+- **Photo crop:** square, taken from the top of the picture so the face is never cut. This is the rule for every provider photo
 - **Location row:** radius 12, padding 12 / 16, 1px --color-border-subtle, name 14 / 20, address 12 / 16. Selected: --blue-600 border, --blue-50 fill
 - **Default:** the first location. One location: no list, only the address under the map
 - **Get directions:** opens Google Maps for the chosen location in a new tab
@@ -516,7 +517,8 @@ Shown where a list has nothing in it yet. It says what belongs here and gives on
 - **Layout:** centred, 16px gap, padding 64 / 40, text up to 440 wide
 - **Icon:** 24px in a 64px --blue-50 circle, --blue-600
 - **Text:** title H3 24 / 32, body 16 / 24 --color-text-muted
-- **Action:** one primary button
+- **Action:** one primary button; a second, secondary one only when there is a real alternative
+- **Where:** saved doctors and clinics, search with no results (the map stays), recent chats
 - **In Figma:** UI Screens, 07 · Bookmarks: "Saved doctors · empty" and "Saved clinics · empty"
 
 ### Breadcrumb

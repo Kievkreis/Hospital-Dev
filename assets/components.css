@@ -770,13 +770,23 @@ textarea.h-input--area { display: block; height: auto; min-height: 96px; padding
 .h-map__expand { position: absolute; right: 12px; bottom: 12px; z-index: 4; border-radius: 50%; box-shadow: var(--shadow-default); }
 .h-map__zoom--static, .h-map__expand--static { position: static; }
 .h-map__zoom button:focus-visible, .h-map__expand:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
-.h-mapcard { position: absolute; left: 12px; bottom: 12px; z-index: 4; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; width: 300px; max-width: calc(100% - 76px); padding: 12px; border-radius: 16px; background: #fff; box-shadow: var(--shadow-default); }
+.h-mapcard { position: absolute; left: 12px; bottom: 12px; z-index: 4; display: grid; gap: 12px; width: 320px; max-width: calc(100% - 24px); padding: 12px; border-radius: 20px; background: #fff; box-shadow: var(--shadow-default); }
+.h-mapcard[hidden] { display: none; }
 .h-mapcard.is-swap { animation: h-mapcard-in .35s var(--ease-out, ease-out); }
 @keyframes h-mapcard-in { from { opacity: 0; transform: translateY(8px); } }
-.h-mapcard > div { display: grid; gap: 2px; min-width: 0; }
-.h-mapcard .h-provider__name { margin: 0; }
+.h-mapcard__top { display: flex; align-items: flex-start; gap: 12px; }
+.h-mapcard__top > div { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.h-mapcard__photo { flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; object-position: 50% 0; }
 .h-mapcard .h-meta { align-items: center; gap: 8px; font-size: 12px; line-height: 16px; }
-.h-mapcard > .h-link { grid-column: 1 / -1; justify-self: start; margin-top: 4px; font-size: 14px; }
+.h-mapcard .h-meta a { white-space: nowrap; }
+.h-mapcard__close { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin: -4px -4px 0 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--color-text-secondary); cursor: pointer; }
+.h-mapcard__close:hover { background: var(--navy-50); }
+.h-mapcard__close:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.h-mapcard__close .h-icon { width: 20px; height: 20px; }
+.h-mapcard__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.h-map .h-map__expand { bottom: auto; top: 108px; }
+/* Provider photos are cropped from the top, so a face is never cut */
+.h-provider__photo, .h-tile__photo, .h-pcompact__avatar, img.h-av { object-position: 50% 0; }
 .h-loc { display: grid; gap: 16px; width: 584px; max-width: 100%; justify-items: start; }
 .h-loc__list { display: grid; gap: 8px; width: 100%; }
 .h-loc__list button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; border: 1px solid var(--color-border-subtle); border-radius: 12px; background: #fff; text-align: left; cursor: pointer; transition: border-color .2s ease-out, background .2s ease-out; }

@@ -298,3 +298,8 @@ a.card:hover { border-color: var(--blue-600); }
 .motiontable td:first-child { white-space: nowrap; color: var(--color-text-primary); }
 .motiontable td:last-child { white-space: nowrap; padding-right: 0; }
 .demo--open { overflow: visible; position: relative; z-index: 2; }
+
+.ds-more { margin-top: 16px; }
+.ds-more summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 400 14px/20px var(--font-sans); color: var(--color-text-brand); }
+.ds-more summary:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 4px; border-radius: 4px; }
+.ds-more[open] summary { margin-bottom: 12px; }

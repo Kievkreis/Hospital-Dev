@@ -91,8 +91,11 @@ document.querySelectorAll("[data-review]").forEach(r => { const slides = [...r.q
 /* Map: choosing a pin fills the map card; zoom has three steps. */
 document.querySelectorAll("[data-map]").forEach(map => { const card = map.querySelector(".h-mapcard"), layer = map.querySelector(".h-map__layer"), pins = [...map.querySelectorAll("button.h-pin")], zin = map.querySelector('[data-zoom="1"]'), zout = map.querySelector('[data-zoom="-1"]'); let z = 0;
   const set = (k, v) => { const el = card.querySelector('[data-f="' + k + '"]'); if (el) el.textContent = v; };
-  pins.forEach(p => p.addEventListener("click", () => { pins.forEach(x => x.setAttribute("aria-pressed", x === p)); set("name", p.dataset.name); set("spec", p.dataset.spec); set("rate", p.dataset.rate); set("dist", p.dataset.dist); set("initials", p.dataset.name.split(" ").map(w => w[0]).join("")); card.classList.remove("is-swap"); void card.offsetWidth; card.classList.add("is-swap"); }));
+  pins.forEach(p => p.addEventListener("click", () => { pins.forEach(x => x.setAttribute("aria-pressed", x === p)); set("name", p.dataset.name); set("spec", p.dataset.spec); set("rate", p.dataset.rate); set("dist", p.dataset.dist); card.hidden = false; card.classList.remove("is-swap"); void card.offsetWidth; card.classList.add("is-swap"); }));
   const zoom = () => { layer.style.transform = "scale(" + (1 + z * .25) + ")"; pins.forEach(p => { p.style.scale = String(1 / (1 + z * .25)); }); zin.disabled = z === 2; zout.disabled = z === 0; };
   map.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => { z = Math.max(0, Math.min(2, z + +b.dataset.zoom)); zoom(); })); zoom(); });
 /* Several locations: the chosen row moves the pin. */
 document.querySelectorAll("[data-loc]").forEach(loc => { const pin = loc.querySelector(".h-pin"), rows = [...loc.querySelectorAll('[role="radio"]')]; rows.forEach(r => r.addEventListener("click", () => { rows.forEach(x => x.setAttribute("aria-checked", x === r)); pin.style.left = r.dataset.x + "%"; pin.style.top = r.dataset.y + "%"; })); });
+
+/* Map card: the cross closes it and clears the chosen pin. */
+document.addEventListener("click", e => { const x = e.target.closest("[data-mapcard-close]"); if (!x) return; const card = x.closest(".h-mapcard"); card.hidden = true; card.closest("[data-map]").querySelectorAll("button.h-pin").forEach(p => p.setAttribute("aria-pressed", "false")); });
