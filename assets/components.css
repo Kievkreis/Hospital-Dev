@@ -581,7 +581,7 @@
 .h-acc__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease-out, ease-out); }
 .h-acc__item.is-open .h-acc__a { grid-template-rows: 1fr; }
 .h-acc__a > div { overflow: hidden; }
-.h-acc__a p { margin: 0; padding: 0 24px 24px 0; font: 400 16px/24px var(--font-sans); color: var(--navy-500); }
+.h-acc__a p { margin: 0; padding: 0 24px 24px 0; font: 400 16px/24px var(--font-sans); color: var(--color-text-muted); }
 .h-plan { display: flex; flex-direction: column; gap: 24px; width: 384px; padding: 24px; border: 0; border-radius: 32px; }
 .h-plan header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; }
 .h-plan h4 { margin: 0; font: 350 20px/28px var(--font-sans); color: #334458; }

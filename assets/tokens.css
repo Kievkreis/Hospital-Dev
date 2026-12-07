@@ -129,3 +129,6 @@
 .text-mono { font: 400 12px/16px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; }
 .text-mono-large { font: 400 16px/20px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; }
 .text-number { font: 400 56px/56px var(--font-sans); }
+
+/* Text is drawn the way Figma draws it on macOS; without this the same weight looks heavier in the browser. */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }

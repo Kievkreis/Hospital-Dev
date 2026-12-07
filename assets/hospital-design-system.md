@@ -466,7 +466,7 @@ A month to pick a day from, then the times for that day. Days with no free time 
 Cards, from the smallest up to the full provider card. The parts they share, the date slot and the rating, are higher on the page. They are assembled from parts already on this page: tags, links, the verified mark, the save button with its burst, buttons and the rating.
 
 - **Question:** 24 / 32, weight 350, padding 24 above and below, 24px plus icon
-- **Answer:** 16 / 24, --navy-500
+- **Answer:** body 16 / 24, --color-text-muted
 - **Line:** 1px --navy-100; the open item has a --blue-600 line
 - **Open:** the plus turns into a cross and the answer slides open
 - **Card:** 288 wide, padding 8, photo 16 : 10, radius 16
@@ -481,7 +481,7 @@ Cards, from the smallest up to the full provider card. The parts they share, the
 - **Text:** Name 16 / 24. Every detail row is 12 / 16 with a 12px icon and a 6px gap, so the rating star sits in the same column as the other icons
 - **Slots:** Date slot 44 high, time slot 36 high, 12px gap, six in a row, five on tablet. On mobile the days are one row that scrolls sideways
 - **Reuses:** date slot, rating, tag, link, verified, save button, segmented control, primary button
-- **Card:** 384 wide, radius 32, padding 24, 24px gap
+- **Card:** 384 wide, radius 32, padding 24, 24px gap. Cards in a row are the same height; the button sits at the bottom
 - **Price:** 40 / 52, --blue-600 on the highlighted plan
 - **Features:** 16 / 24, 20px mark: tick on --blue-50 when included, dash on grey when not
 - **Label:** Space Mono 12, --navy-900 fill, radius 4
