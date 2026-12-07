@@ -528,7 +528,7 @@ Brand Blue, full width. Four link columns on desktop and tablet, two by two on m
 - **Social button:** 40px, white at 20%, 18px icon
 - **Divider:** white at 20%
 
-> **To decide: Social links.** The four social media addresses are waiting for the client.
+> **Fix in Figma: Footer links.** Insurance plans (For patients) and Blog (Company) were added here for the new pages. The Figma footer still has the old lists.
 
 ### Dialog and file upload
 
