@@ -404,16 +404,6 @@ Cards, from the small parts they share up to the full provider card. They are as
 
 > **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the review card (its design is coming separately), the compact card in the AI chat, the practitioner card on the clinic profile, the wide card on the provider profile, the map card and the pricing cards. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
 
-### Skeleton
-
-Loading placeholders. They take the shape of the content that is coming, so the page does not jump when it arrives.
-
-- **Fill:** --navy-100 with a lighter band that moves left to right, 1.4s. With reduced motion it stays still
-- **Shape:** same size and radius as the part it stands for
-- **Use:** search results, saved lists, profile sections. Not for buttons the user is waiting on; those use the button loading state
-
-> **To decide: New section.** Skeletons are not in the Figma file yet. These follow the card sizes above; say if you want a different look before they go to Figma.
-
 ### Account controls and menus
 
 The small parts the header is built from. They come first; the full header and footer follow.
@@ -454,6 +444,16 @@ Components that move on springs instead of fixed timings, so they follow the poi
 - **Stretchy highlight:** leading edge 640 / 38, trailing edge 170 / 17
 - **Pop on select:** stiffness 520, damping 16
 - **CSS easing:** --ease-out for fades and slides, --ease-spring for a small bounce
+
+### Skeleton
+
+Loading placeholders. They take the shape of the content that is coming, so the page does not jump when it arrives.
+
+- **Fill:** --navy-100 with a lighter band that moves left to right, 1.4s. With reduced motion it stays still
+- **Shape:** same size and radius as the part it stands for
+- **Use:** search results, saved lists, profile sections. Not for buttons the user is waiting on; those use the button loading state
+
+> **To decide: New section.** Skeletons are not in the Figma file yet. These follow the card sizes above; say if you want a different look before they go to Figma.
 
 ## Files
 

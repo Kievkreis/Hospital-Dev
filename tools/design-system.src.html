@@ -35,7 +35,6 @@
     <li><a href="#search">Search</a></li>
     <li><a href="#dropdown">Dropdown</a></li>
     <li><a href="#cards">Cards</a></li>
-    <li><a href="#skeleton">Skeleton</a></li>
   </ul>
   <h2>Navigation</h2>
   <ul>
@@ -43,9 +42,10 @@
     <li><a href="#header">Header</a></li>
     <li><a href="#footer">Footer</a></li>
   </ul>
-  <h2>Motion</h2>
+  <h2>Motion and loading</h2>
   <ul>
     <li><a href="#motion">Motion</a></li>
+    <li><a href="#skeleton">Skeleton</a></li>
   </ul>
 </nav>
 
@@ -533,18 +533,6 @@
   <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Card details.</strong> The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the review card (its design is coming separately), the compact card in the AI chat, the practitioner card on the clinic profile, the wide card on the provider profile, the map card and the pricing cards. Clinic photos here are city placeholders, and names, prices and reviews are sample content.</span></p>
 </section>
 
-<section class="ds-section" id="skeleton">
-  <h2>Skeleton</h2>
-  <p>Loading placeholders. They take the shape of the content that is coming, so the page does not jump when it arrives.</p>
-  <div class="demo"><div class="row row--top" style="gap:32px"><div><span class="cap">Title</span><span class="h-skel" style="width:160px;height:20px"></span></div><div><span class="cap">Text line</span><span class="h-skel" style="width:220px;height:12px"></span></div><div><span class="cap">Photo</span><span class="h-skel" style="width:72px;height:72px;border-radius:16px"></span></div><div><span class="cap">Tag</span><span class="h-skel" style="width:82px;height:24px;border-radius:999px"></span></div><div><span class="cap">Slot</span><span class="h-skel" style="width:84px;height:44px;border-radius:12px"></span></div><div><span class="cap">Button</span><span class="h-skel" style="width:160px;height:44px;border-radius:999px"></span></div></div></div>
-  <div class="demo demo--subtle"><div class="row row--top" style="gap:24px">
-    <div><span class="cap">Provider card</span><div class="h-card h-provider" aria-busy="true" aria-label="Loading provider"><div class="h-provider__head"><span class="h-skel" style="flex:none;width:125px;height:125px;border-radius:16px"></span><div class="h-provider__body" style="gap:10px;padding-top:4px"><span class="h-skel" style="width:150px;height:20px"></span><span class="h-skel" style="width:180px;height:12px"></span><span class="h-skel" style="width:320px;height:12px"></span><span class="h-skel" style="width:110px;height:12px"></span><span style="display:flex;gap:6px;margin-top:4px"><span class="h-skel" style="width:82px;height:24px;border-radius:999px"></span><span class="h-skel" style="width:72px;height:24px;border-radius:999px"></span></span></div></div><div class="h-provider__sec"><div class="h-slots"><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span></div></div></div></div>
-    <div><span class="cap">Provider tile</span><div class="h-card h-tile" aria-busy="true" aria-label="Loading provider"><span class="h-skel" style="width:72px;height:72px;border-radius:16px"></span><div class="h-tile__id" style="gap:10px"><span class="h-skel" style="width:130px;height:20px"></span><span class="h-skel" style="width:180px;height:12px"></span><span class="h-skel" style="width:110px;height:12px"></span></div><span class="h-skel" style="width:230px;height:12px"></span><span class="h-skel" style="height:44px;border-radius:999px"></span></div></div>
-    <div><span class="cap">Clinic card</span><div class="h-card h-clinic" aria-busy="true" aria-label="Loading clinic"><span class="h-skel" style="aspect-ratio:16/10;border-radius:16px"></span><div class="h-clinic__body" style="gap:10px;padding-top:16px"><span class="h-skel" style="width:160px;height:20px"></span><span class="h-skel" style="width:130px;height:12px"></span><span class="h-skel" style="width:110px;height:12px"></span></div></div></div>
-  </div></div>
-  <dl class="spec"><div><dt>Fill</dt><dd><code>--navy-100</code> with a lighter band that moves left to right, 1.4s. With reduced motion it stays still</dd></div><div><dt>Shape</dt><dd>same size and radius as the part it stands for</dd></div><div><dt>Use</dt><dd>search results, saved lists, profile sections. Not for buttons the user is waiting on; those use the button loading state</dd></div></dl>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>New section.</strong> Skeletons are not in the Figma file yet. These follow the card sizes above; say if you want a different look before they go to Figma.</span></p>
-</section>
 
 </div>
 
@@ -681,6 +669,19 @@
     <div><dt>CSS easing</dt><dd><code>--ease-out</code> for fades and slides, <code>--ease-spring</code> for a small bounce</dd></div>
   </dl>
   <p style="margin-top:16px" class="row"><a class="h-btn h-btn--secondary" href="assets/motion.js" download>{{i:download}}motion.js</a><a class="h-btn h-btn--secondary" href="assets/motion.css" download>{{i:download}}motion.css</a></p>
+</section>
+
+<section class="ds-section" id="skeleton">
+  <h2>Skeleton</h2>
+  <p>Loading placeholders. They take the shape of the content that is coming, so the page does not jump when it arrives.</p>
+  <div class="demo"><div class="row row--top" style="gap:32px"><div><span class="cap">Title</span><span class="h-skel" style="width:160px;height:20px"></span></div><div><span class="cap">Text line</span><span class="h-skel" style="width:220px;height:12px"></span></div><div><span class="cap">Photo</span><span class="h-skel" style="width:72px;height:72px;border-radius:16px"></span></div><div><span class="cap">Tag</span><span class="h-skel" style="width:82px;height:24px;border-radius:999px"></span></div><div><span class="cap">Slot</span><span class="h-skel" style="width:84px;height:44px;border-radius:12px"></span></div><div><span class="cap">Button</span><span class="h-skel" style="width:160px;height:44px;border-radius:999px"></span></div></div></div>
+  <div class="demo demo--subtle"><div class="row row--top" style="gap:24px">
+    <div><span class="cap">Provider card</span><div class="h-card h-provider" aria-busy="true" aria-label="Loading provider"><div class="h-provider__head"><span class="h-skel" style="flex:none;width:125px;height:125px;border-radius:16px"></span><div class="h-provider__body" style="gap:10px;padding-top:4px"><span class="h-skel" style="width:150px;height:20px"></span><span class="h-skel" style="width:180px;height:12px"></span><span class="h-skel" style="width:320px;height:12px"></span><span class="h-skel" style="width:110px;height:12px"></span><span style="display:flex;gap:6px;margin-top:4px"><span class="h-skel" style="width:82px;height:24px;border-radius:999px"></span><span class="h-skel" style="width:72px;height:24px;border-radius:999px"></span></span></div></div><div class="h-provider__sec"><div class="h-slots"><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span><span class="h-skel" style="height:44px;border-radius:12px"></span></div></div></div></div>
+    <div><span class="cap">Provider tile</span><div class="h-card h-tile" aria-busy="true" aria-label="Loading provider"><span class="h-skel" style="width:72px;height:72px;border-radius:16px"></span><div class="h-tile__id" style="gap:10px"><span class="h-skel" style="width:130px;height:20px"></span><span class="h-skel" style="width:180px;height:12px"></span><span class="h-skel" style="width:110px;height:12px"></span></div><span class="h-skel" style="width:230px;height:12px"></span><span class="h-skel" style="height:44px;border-radius:999px"></span></div></div>
+    <div><span class="cap">Clinic card</span><div class="h-card h-clinic" aria-busy="true" aria-label="Loading clinic"><span class="h-skel" style="aspect-ratio:16/10;border-radius:16px"></span><div class="h-clinic__body" style="gap:10px;padding-top:16px"><span class="h-skel" style="width:160px;height:20px"></span><span class="h-skel" style="width:130px;height:12px"></span><span class="h-skel" style="width:110px;height:12px"></span></div></div></div>
+  </div></div>
+  <dl class="spec"><div><dt>Fill</dt><dd><code>--navy-100</code> with a lighter band that moves left to right, 1.4s. With reduced motion it stays still</dd></div><div><dt>Shape</dt><dd>same size and radius as the part it stands for</dd></div><div><dt>Use</dt><dd>search results, saved lists, profile sections. Not for buttons the user is waiting on; those use the button loading state</dd></div></dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>New section.</strong> Skeletons are not in the Figma file yet. These follow the card sizes above; say if you want a different look before they go to Figma.</span></p>
 </section>
 </div>
 
