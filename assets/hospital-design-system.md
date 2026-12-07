@@ -405,13 +405,17 @@ Cards, from the small parts they share up to the full provider card. They are as
 - **Card:** 288 wide, padding 8, photo 16 : 10, radius 16
 - **Rating chip:** filled star, --orange-500
 - **No photo:** the last card: --blue-50 panel with the building icon. Rating and save stay in place
+- **Card:** 417 wide, padding 12 / 14, 8px gap, radius 14
+- **Avatar:** 42px circle, photo or initials on --blue-50
+- **Button:** small primary, "Book online"
+- **Reuses:** verified, tag, rating, save button
 - **Card:** Desktop 584 wide, tablet 468, mobile 350. Radius 20 (16 on mobile), padding 12, 1px --color-border-subtle
 - **Photo:** 125 x 125, radius 16. Mobile 64, radius 12. Tile 72, radius 16, or initials on --blue-50
 - **Text:** Name 16 / 24. Every detail row is 12 / 16 with a 12px icon and a 6px gap, so the rating star sits in the same column as the other icons
 - **Slots:** Date slot 44 high, time slot 36 high, 12px gap, six in a row, five on tablet. On mobile the days are one row that scrolls sideways
 - **Reuses:** date slot, rating, tag, link, verified, save button, segmented control, primary button
 
-> **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the review card (its design is coming separately), the compact card in the AI chat, the practitioner card on the clinic profile, the wide card on the provider profile, the map card and the pricing cards. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
+> **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the review card (its design is coming separately), the wide card on the provider profile, the map card and the pricing cards. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
 
 ### Account controls and menus
 

@@ -523,3 +523,23 @@
 .h-footer--mobile ul { gap: 8px; }
 .h-footer--mobile .h-footer__bottom { flex-direction: column; gap: 12px; padding-top: 24px; }
 .h-footer--mobile .h-footer__bottom p { max-width: none; }
+
+/* Provider, compact: results in the AI search and chat */
+.h-pcompact { display: grid; gap: 8px; width: 417px; padding: 12px 14px; border-radius: 14px; }
+.h-pcompact__top { position: relative; display: flex; align-items: center; gap: 12px; padding-right: 32px; }
+.h-pcompact__avatar { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: var(--blue-50); font: 500 14px/20px var(--font-sans); color: var(--blue-600); }
+.h-pcompact__id { display: grid; gap: 2px; min-width: 0; }
+.h-pcompact .h-provider__name { margin: 0; gap: 6px; }
+.h-pcompact .h-provider__name .h-tag { height: 20px; padding: 2px 8px; font-size: 11px; line-height: 16px; }
+.h-pcompact .h-meta { align-items: center; gap: 8px; font-size: 12px; line-height: 16px; }
+.h-pcompact__place { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; }
+.h-pcompact__place .h-icon { width: 12px; height: 12px; }
+.h-pcompact .h-pcompact__save { position: absolute; top: -8px; right: -10px; color: var(--color-text-brand); }
+.h-pcompact__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.h-pcompact .h-provider__tags { margin: 0; }
+/* Tile with the photo beside the text (clinic profile) */
+.h-tile--row { width: 350px; }
+.h-tile__rowtop { display: flex; gap: 12px; }
+.h-tile--row .h-tile__photo { flex: none; width: 100px; height: 100px; border-radius: var(--radius-12); }
+.h-tile--row .h-provider__tags { margin-top: 8px; }
+.h-pcompact .h-provider__name .h-tag { border: 0; background: var(--blue-50); color: var(--blue-600); font-weight: 400; }
