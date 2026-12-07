@@ -583,6 +583,16 @@ The parts of a conversation with the assistant: the two message types and the fi
 
 > **To decide: Differences from Figma.** The Figma field has a third button on the left with a gradient outline; I left it out because its purpose is not labelled. The disabled send state and the focus border are my proposal. The chat sidebar and its list items are in Figma and are not added here yet.
 
+### Floating assistant button
+
+Optional. A small round button in the bottom right corner that reopens the AI assistant after its panel has been hidden. It can be left out of the first release.
+
+- **Button:** 40px circle, --blue-600, white 16px icon, --shadow-default
+- **Place:** fixed, 24px from the right and bottom edges, above page content
+- **Hover:** darker fill, grows slightly
+
+> **To decide: Optional part.** In Figma it appears on one screen only (the homepage with the assistant hidden). The hover and the new-reply count are my proposal.
+
 ### Motion
 
 How things move across the product. The rules first, then every place they are used.

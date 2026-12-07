@@ -57,6 +57,7 @@
   <ul>
     <li><a href="#dialog">Dialog and file upload</a></li>
     <li><a href="#chat">AI chat</a></li>
+    <li><a href="#fab">Floating assistant button</a></li>
   </ul>
   <h2>Motion and loading</h2>
   <ul>
@@ -917,6 +918,14 @@
   </div></div>
   <dl class="spec"><div><dt>Your message</dt><dd><code>--blue-50</code> bubble, radius 16, padding 16, sender 14 / 20 <code>--blue-600</code>, text 16 / 24</dd></div><div><dt>Assistant</dt><dd>no bubble, same text styles</dd></div><div><dt>Field</dt><dd>56px high, radius full, padding 12, 32px buttons. Send is disabled until there is text</dd></div></dl>
   <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Differences from Figma.</strong> The Figma field has a third button on the left with a gradient outline; I left it out because its purpose is not labelled. The disabled send state and the focus border are my proposal. The chat sidebar and its list items are in Figma and are not added here yet.</span></p>
+</section>
+
+<section class="ds-section" id="fab">
+  <h2>Floating assistant button</h2>
+  <p>Optional. A small round button in the bottom right corner that reopens the AI assistant after its panel has been hidden. It can be left out of the first release.</p>
+  <div class="demo"><div class="row" style="gap:40px"><div><span class="cap">Default</span><button class="h-fab" type="button" aria-label="Open the AI assistant"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg></button></div><div><span class="cap">Hover</span><button class="h-fab is-hover" type="button" aria-label="Open the AI assistant"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg></button></div><div><span class="cap">With a new reply</span><button class="h-fab" type="button" aria-label="Open the AI assistant, 1 new reply"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg><span class="h-count h-count--alert">1</span></button></div></div></div>
+  <dl class="spec"><div><dt>Button</dt><dd>40px circle, <code>--blue-600</code>, white 16px icon, <code>--shadow-default</code></dd></div><div><dt>Place</dt><dd>fixed, 24px from the right and bottom edges, above page content</dd></div><div><dt>Hover</dt><dd>darker fill, grows slightly</dd></div></dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Optional part.</strong> In Figma it appears on one screen only (the homepage with the assistant hidden). The hover and the new-reply count are my proposal.</span></p>
 </section>
 </div>
 
