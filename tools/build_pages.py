@@ -133,16 +133,25 @@ with zipfile.ZipFile(root / "assets/illustrations/hospital-illustrations.zip", "
     for f in sorted((root / "assets/illustrations/code").glob("*.svg")): z.write(f, f"illustrations/{f.name}")
     z.write(root / "assets/illus.css", "illustrations/illus.css")
 # ---- Window illustrations (looped video behind a frame)
-WINS = [("window-world-of-care", "A world of care", "Above the clouds"),
-        ("window-smile-worth-the-trip", "A smile worth the trip", "Dental clinic"),
-        ("window-close-to-home", "Close to home", "Cancún, Mexico"),
-        ("window-implants-in-mexico", "Implants in Mexico", "Riviera Nayarit, Mexico")]
+WINS = [("window-world-of-care", "A world of care", "Explore beyond borders", "3.42h", "Montreal", "41.39° N / 2.17° E", "sky"),
+        ("window-smile-worth-the-trip", "A smile worth the trip", "Verified dental clinics abroad", "Verified", "Dental clinic", "21.16° N / 86.85° W", "bottom"),
+        ("window-close-to-home", "Close to home", "Care a short flight away", "2.30h", "Cancún", "21.16° N / 86.85° W", "top"),
+        ("window-implants-in-mexico", "Implants in Mexico", "From $790, with crown", "3.42h", "Puerto Vallarta", "20.65° N / 105.23° W", "top")]
 WIN_CSS = re.search(r"/\* win:start \*/(.*?)/\* win:end \*/", ILL_CSS, re.S).group(1).strip()
+SCRIM = {"sky": '<stop offset="0" stop-color="#1f47b8" stop-opacity=".25"/><stop offset=".5" stop-color="#1f47b8" stop-opacity="0"/>', "top": '<stop offset="0" stop-color="#2452c4" stop-opacity=".96"/><stop offset=".4" stop-color="#3a6bd6" stop-opacity=".8"/><stop offset=".66" stop-color="#5f87ff" stop-opacity="0"/>', "bottom": '<stop offset="0" stop-color="#16294a" stop-opacity=".5"/><stop offset=".3" stop-color="#16294a" stop-opacity="0"/><stop offset=".58" stop-color="#16294a" stop-opacity="0"/><stop offset="1" stop-color="#16294a" stop-opacity=".82"/>'}
+ARC = "M35 139A130.300 130.300 0 0 1 287 139"
 wn = ""; wdir = root / "assets/illustrations/windows"
-for slug, title, place in WINS:
-    core = (f'<div class="win">\n  <video src="{{base}}{slug}.webm" poster="{{base}}{slug}.jpg" autoplay loop muted playsinline aria-hidden="true"></video>\n'
+for slug, title, sub, val, place, coord, pos in WINS:
+    ty = 372 if pos == "bottom" else 131
+    core = (f'<div class="win win--{pos}">\n  <video src="{{base}}{slug}.webm" poster="{{base}}{slug}.jpg" autoplay loop muted playsinline aria-hidden="true"></video>\n'
+            f'  <svg class="win__ui" viewBox="0 0 322 463" role="img" aria-label="{title}. {sub}. {val}, {place}">\n'
+            f'    <defs><linearGradient id="sc-{slug}" x1="0" y1="0" x2="0" y2="1">{SCRIM[pos]}</linearGradient></defs><rect width="322" height="463" fill="url(#sc-{slug})"/>\n'
+            f'    <path d="{ARC}" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="6" stroke-linecap="round"/>\n'
+            f'    <path class="win__arc" d="{ARC}" pathLength="1" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>\n'
+            f'    <text x="161" y="72" font-size="13.300" fill="#e7f2ff">{val}</text><text x="161" y="89" font-size="13.300" fill="#e7f2ff" fill-opacity=".6">{place}</text>\n'
+            f'    <text x="161" y="{ty}" font-size="23.200" font-weight="500" fill="#fff">{title}</text><text x="161" y="{ty+25}" font-size="14.100" fill="#e7f2ff">{sub}</text>\n  </svg>\n'
             f'  <img class="win__frame" src="{{base}}window-frame.png" alt="" width="610" height="848">\n'
-            f'  <p class="win__cap"><strong>{title}</strong><span>{place}</span></p>\n</div>')
+            f'  <p class="win__coord">{coord}</p>\n</div>')
     (wdir / f"{slug}.html").write_text("<style>\n" + WIN_CSS + "\n</style>\n" + core.replace("{base}", "") + "\n")
     btn = f'<span><button type="button" data-copy-file="assets/illustrations/windows/{slug}.html">Copy code</button><a href="assets/illustrations/windows/{slug}.webm" download>WebM</a></span>'
     wn += f'<figure>{core.replace("{base}", "assets/illustrations/windows/")}<figcaption><span>{title}</span>{btn}</figcaption></figure>'
