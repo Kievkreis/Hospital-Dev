@@ -719,3 +719,4 @@ textarea.h-input--area { display: block; height: auto; min-height: 96px; padding
 .m-island.m-island--solo button { background: var(--blue-50); color: var(--color-text-brand); }
 .h-header .m-island.m-island--solo { padding: 0; margin-right: -8px; background: none; }
 .h-header .m-island.m-island--solo button { width: 44px; height: 44px; }
+.h-seg button:disabled { color: var(--navy-300); cursor: not-allowed; }

@@ -397,7 +397,8 @@ Checkbox for several choices, radio for one of a set, switch for a setting that 
 - **Switch:** 36 × 20px, 16px knob. The knob stretches toward where it is going and lands with a small bounce
 - **Label:** 14 / 20, 8px gap
 - **Track:** 44 high, 4px padding, radius full, --navy-50
-- **Option:** 36 high, 14 / 20; selected sits on a white pill with --shadow-light
+- **Option:** 36 high, 14 / 20, 20px side padding; selected sits on a white pill with --shadow-light
+- **Disabled option:** --navy-300 text, no hover, cannot be chosen. Used when a provider does not offer video or in-person visits
 
 ### Tabs
 
