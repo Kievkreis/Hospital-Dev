@@ -56,6 +56,13 @@
 .h-iconbtn--primary:disabled, .h-iconbtn--neutral:disabled { background: var(--color-action-disabled-bg); color: var(--color-action-disabled-content); }
 .h-iconbtn--ghost:disabled { background: transparent; color: var(--color-action-disabled-content); }
 
+.h-arrow { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--color-surface-page); color: var(--color-text-heading); cursor: pointer; transition: background-color .16s ease-out, color .16s ease-out; }
+.h-arrow:hover, .h-arrow.is-hover { background: var(--color-surface-tinted); color: var(--color-text-brand); }
+.h-arrow:active { background: var(--blue-100); }
+.h-arrow:focus-visible, .h-arrow.is-focus { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.h-arrow:disabled { background: var(--color-surface-page); color: var(--color-text-placeholder); cursor: not-allowed; }
+
 /* ---------- Links ---------- */
 .h-link { display: inline-flex; align-items: center; gap: 8px; font: 400 14px/20px var(--font-sans);
   color: var(--color-text-brand); text-decoration: none; text-underline-offset: 4px; }

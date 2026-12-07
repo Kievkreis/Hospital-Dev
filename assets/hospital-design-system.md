@@ -319,14 +319,13 @@ One size. Primary for the main action of a view, Secondary next to it, Ghost for
 For search submit, voice input and compact actions. Every icon button needs an accessible name.
 
 - **Size:** 44 × 44px
+- **Carousel arrow:** 40 × 40px, white, 20px chevron, 12px between the pair; disabled at the first and last slide
 - **Icon:** 20px
 - **Radius:** full
 
 ### Links
 
 Text links for moving to another page. Navigation links sit in the header and its menu. A disabled link stays visible but cannot be followed.
-
-> **Fix in Figma: Link needs a component.** Agreed: add Link to Figma as a component with these four states (default, hover, focused, disabled) in the three variants shown here.
 
 ### Text fields
 
@@ -336,8 +335,6 @@ Label above, fully rounded field. Helper or error text sits under the field.
 - **Label:** 14 / 18, --color-text-heading
 - **Border:** --color-border-subtle, focus --color-border-focus
 - **Code cell:** 52 × 60px, radius 16
-
-> **To decide: Some field states are a proposal.** Figma has default, active and filled. Hover, error and disabled are proposals built from the existing tokens. The one-time code cell in Figma still uses a third-party kit style; it is redrawn here with our tokens.
 
 ### Search
 
@@ -366,8 +363,6 @@ Checkbox for several choices, radio for one of a set, switch for a setting that 
 - **Switch:** 36 × 20px, 12px knob
 - **Label:** 14 / 20, 8px gap
 
-> **Fix in Figma: Checkbox, radio and switch need real components.** The file only has the "on" variant of each control, taken from a third-party kit with its own colours, and two different switches. This page defines the full set with our tokens; the Figma components should be rebuilt to match.
-
 ### Tags and labels
 
 Tags are selectable filter chips. The section label is a small uppercase marker above a section heading.
@@ -386,8 +381,6 @@ Status pills describe the state of a profile, an appointment or a request. Use t
 - **Count:** 20px high
 - **Verified:** 16px icon, --color-text-brand
 
-> **Fix in Figma: Status and badges need real components.** The file has status colour tokens but only one status variant (a green dot), and the badges come from a third-party kit in several sizes. Build one Status component with the five colours above. "Info" and "neutral" have no tokens yet and use Brand Blue and Navy directly.
-
 > **To decide: Status names.** The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.
 
 ### Pagination dots
@@ -395,8 +388,6 @@ Status pills describe the state of a profile, an appointment or a request. Use t
 Position in a carousel. The current dot is wider.
 
 - **Dot:** 8 × 8px, current 20 × 8px, 12px gap
-
-> **Fix in Figma: Dots use third-party colours.** The Figma component uses colours from a third-party kit. Here it is mapped to Navy; the Figma component should be re-linked to our variables.
 
 ### Header
 

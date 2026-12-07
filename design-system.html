@@ -237,8 +237,21 @@
   <h2>Icon buttons</h2>
   <p>For search submit, voice input and compact actions. Every icon button needs an accessible name.</p>
   <div class="demo"><table class="matrix" id="iconbtn-matrix"></table></div>
+  <h3>Carousel arrows</h3>
+  <div class="demo demo--subtle">
+    <table class="matrix">
+      <thead><tr><th></th><th>Default</th><th>Hover</th><th>Focused</th><th>Disabled</th></tr></thead>
+      <tbody><tr><th>Previous / next</th>
+        <td><div class="row" style="gap:12px"><button class="h-arrow" aria-label="Previous"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-left"/></svg></button><button class="h-arrow" aria-label="Next"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-right"/></svg></button></div></td>
+        <td><div class="row" style="gap:12px"><button class="h-arrow is-hover" aria-label="Previous"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-left"/></svg></button><button class="h-arrow is-hover" aria-label="Next"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-right"/></svg></button></div></td>
+        <td><div class="row" style="gap:12px"><button class="h-arrow is-focus" aria-label="Previous"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-left"/></svg></button><button class="h-arrow is-focus" aria-label="Next"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-right"/></svg></button></div></td>
+        <td><div class="row" style="gap:12px"><button class="h-arrow" aria-label="Previous" disabled><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-left"/></svg></button><button class="h-arrow" aria-label="Next" disabled><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-right"/></svg></button></div></td>
+      </tr></tbody>
+    </table>
+  </div>
   <dl class="spec">
     <div><dt>Size</dt><dd>44 × 44px</dd></div>
+    <div><dt>Carousel arrow</dt><dd>40 × 40px, white, 20px chevron, 12px between the pair; disabled at the first and last slide</dd></div>
     <div><dt>Icon</dt><dd>20px</dd></div>
     <div><dt>Radius</dt><dd>full</dd></div>
   </dl>
@@ -257,7 +270,6 @@
       </tbody>
     </table>
   </div>
-  <p class="note note--fix"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg><span><span class="note__tag">Fix in Figma</span><strong>Link needs a component.</strong> Agreed: add Link to Figma as a component with these four states (default, hover, focused, disabled) in the three variants shown here.</span></p>
 </section>
 
 <section class="ds-section" id="fields">
@@ -284,7 +296,6 @@
     <div><dt>Border</dt><dd><code>--color-border-subtle</code>, focus <code>--color-border-focus</code></dd></div>
     <div><dt>Code cell</dt><dd>52 × 60px, radius 16</dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Some field states are a proposal.</strong> Figma has default, active and filled. Hover, error and disabled are proposals built from the existing tokens. The one-time code cell in Figma still uses a third-party kit style; it is redrawn here with our tokens.</span></p>
 </section>
 
 <section class="ds-section" id="search">
@@ -368,7 +379,6 @@
     <div><dt>Switch</dt><dd>36 × 20px, 12px knob</dd></div>
     <div><dt>Label</dt><dd>14 / 20, 8px gap</dd></div>
   </dl>
-  <p class="note note--fix"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg><span><span class="note__tag">Fix in Figma</span><strong>Checkbox, radio and switch need real components.</strong> The file only has the "on" variant of each control, taken from a third-party kit with its own colours, and two different switches. This page defines the full set with our tokens; the Figma components should be rebuilt to match.</span></p>
 </section>
 
 <section class="ds-section" id="tags">
@@ -438,7 +448,6 @@
     <div><dt>Count</dt><dd>20px high</dd></div>
     <div><dt>Verified</dt><dd>16px icon, <code>--color-text-brand</code></dd></div>
   </dl>
-  <p class="note note--fix"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg><span><span class="note__tag">Fix in Figma</span><strong>Status and badges need real components.</strong> The file has status colour tokens but only one status variant (a green dot), and the badges come from a third-party kit in several sizes. Build one Status component with the five colours above. "Info" and "neutral" have no tokens yet and use Brand Blue and Navy directly.</span></p>
   <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Status names.</strong> The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.</span></p>
 </section>
 
@@ -450,7 +459,6 @@
   <dl class="spec">
     <div><dt>Dot</dt><dd>8 × 8px, current 20 × 8px, 12px gap</dd></div>
   </dl>
-  <p class="note note--fix"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg><span><span class="note__tag">Fix in Figma</span><strong>Dots use third-party colours.</strong> The Figma component uses colours from a third-party kit. Here it is mapped to Navy; the Figma component should be re-linked to our variables.</span></p>
 </section>
 </div>
 
