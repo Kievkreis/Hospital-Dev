@@ -387,9 +387,11 @@ Checkbox for several choices, radio for one of a set, switch for a setting that 
 
 Switch between views of the same content. Two kinds: the segmented control for two or three short options, and country tabs with a flag on the Global care pages.
 
-- **Country tab:** 56px high, padding 16, label 16 / 24, flag 24 x 18
-- **Hover and selected:** --blue-50 fill with a --blue-600 line below
+- **Country tab:** 40px high, radius full, padding 0 / 16, label 14 / 20, flag 20 x 15, 8px gap
+- **Selected:** --blue-50 fill, --blue-600 border and text. Hover: darker border
 - **Segmented:** see Checkbox, radio, switch
+
+> **To decide: Different from Figma.** The Figma country tab is 56px high with a 16px medium label and a blue line below. Here it follows our tags and dropdowns: smaller text, pill shape, no line. The Figma component should be updated to match once you approve this.
 
 ### Text fields
 
