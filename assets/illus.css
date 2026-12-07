@@ -1,35 +1,41 @@
-/* Coded illustrations. Hover (or keyboard focus) plays the animation. */
-.ill { display: block; width: 100%; height: auto; background: #fff; border-radius: var(--radius-12); border: 1px solid var(--color-border-subtle); font-family: var(--font-sans); }
-.ill .ic { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+/* Hospital.com coded illustrations. Hover (or keyboard focus on the figure) plays the animation. */
+.ill { display: block; width: 100%; height: auto; background: #fff; border-radius: 12px; font-family: "Aspekta", system-ui, sans-serif; }
+.ill .ic { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .ill .sh1 { filter: drop-shadow(0 1px 2px rgb(16 21 31 / .06)); }
 .ill .sh2 { filter: drop-shadow(0 6px 22px rgb(80 100 140 / .22)); }
 .ill * { transform-box: fill-box; transform-origin: center; }
-/* globe: the active connection moves from country to country */
-.ill--globe .hot { opacity: 0; }
-.ill--globe .dest:first-of-type .hot { opacity: 1; }
-figure:hover .ill--globe .hot, figure:focus-within .ill--globe .hot { animation: ill-turn 7.5s linear infinite; animation-delay: calc(var(--i) * 1.5s); opacity: 0; }
-figure:hover .ill--globe path.hot { stroke-dasharray: 1; animation-name: ill-turn-line; }
-@keyframes ill-turn { 0%, 20% { opacity: 1; } 24%, 100% { opacity: 0; } }
-@keyframes ill-turn-line { 0% { opacity: 1; stroke-dashoffset: 1; } 8%, 20% { opacity: 1; stroke-dashoffset: 0; } 24%, 100% { opacity: 0; stroke-dashoffset: 0; } }
-/* claim: line runs across, tick pops, card turns verified green */
-.ill--claim .go { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .5s ease-out; }
-.ill--claim .tick, .ill--claim .card, .ill--claim .halo, .ill--claim .ver, .ill--claim .ver rect { transition: all .45s cubic-bezier(.2,.8,.2,1); }
-.ill--claim .ver { color: #254bc1; }
-figure:hover .ill--claim .go { stroke-dashoffset: 0; }
-figure:hover .ill--claim .tick { transform: scale(1.18); transition-delay: .25s; }
-figure:hover .ill--claim .card { stroke: #249875; transition-delay: .55s; }
-figure:hover .ill--claim .halo { stroke: #bfe6d3; transform: scale(1.03); transition-delay: .55s; }
-figure:hover .ill--claim .ver { color: #11664e; transition-delay: .7s; }
-figure:hover .ill--claim .ver rect { fill: #eef8f3; stroke: #bfe6d3; transition-delay: .7s; }
-/* requests: the selection steps down the list */
-.ill--requests .on { opacity: 0; }
-.ill--requests .row:first-of-type .on { opacity: 1; }
-.ill--requests .row { opacity: calc(1 - var(--i) * .22); }
-figure:hover .ill--requests .row { opacity: 1; transition: opacity .3s; }
-figure:hover .ill--requests .on { animation: ill-step 6s linear infinite; animation-delay: calc(var(--i) * 1.5s); opacity: 0; }
-figure:hover .ill--requests .ring { animation: ill-ring 6s cubic-bezier(.3,.9,.3,1) infinite; }
-@keyframes ill-step { 0%, 24% { opacity: 1; } 25%, 100% { opacity: 0; } }
-@keyframes ill-ring { 0%, 20% { transform: translateY(0); } 25%, 45% { transform: translateY(92px); } 50%, 70% { transform: translateY(184px); } 75%, 95% { transform: translateY(276px); } 100% { transform: translateY(0); } }
+/* cycling highlight: one item is active at rest, on hover the highlight moves through all items; hovering one item holds it */
+.cyc .on { opacity: 0; transition: opacity .25s ease-out; }
+.cyc .rest .on { opacity: 1; }
+.cyc .it { cursor: pointer; }
+figure:hover .cyc4 .on { animation: ill-c4 6s linear infinite; animation-delay: calc(var(--i) * 1.5s); opacity: 0; }
+figure:hover .cyc5 .on { animation: ill-c5 7.5s linear infinite; animation-delay: calc(var(--i) * 1.5s); opacity: 0; }
+figure:hover .cyc6 .on { animation: ill-c6 9s linear infinite; animation-delay: calc(var(--i) * 1.5s); opacity: 0; }
+@keyframes ill-c4 { 0% { opacity: 0; } 6%, 25% { opacity: 1; } 32%, 100% { opacity: 0; } }
+@keyframes ill-c5 { 0% { opacity: 0; } 5%, 20% { opacity: 1; } 26%, 100% { opacity: 0; } }
+@keyframes ill-c6 { 0% { opacity: 0; } 5%, 16.6% { opacity: 1; } 22%, 100% { opacity: 0; } }
+figure:hover .cyc:has(.it:hover) .on { animation: none; opacity: 0; }
+figure:hover .cyc .it:hover .on { opacity: 1; }
+.ill--requests .it { opacity: calc(1 - var(--i) * .2); transition: opacity .3s; }
+figure:hover .ill--requests .it { opacity: 1; }
+/* claim: the unclaimed card hands over to the claimed one, which turns verified green */
+.ill--claim .go { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease-out; }
+.ill--claim .to { opacity: .5; transition: opacity .45s ease-out .45s; }
+.ill--claim .from { transition: opacity .45s ease-out .45s; }
+.ill--claim .halo { opacity: 0; }
+.ill--claim .tick, .ill--claim .disc, .ill--claim .mark, .ill--claim .card, .ill--claim .halo, .ill--claim .ver, .ill--claim .ver rect { transition: all .45s cubic-bezier(.2,.8,.2,1); }
+.ill--claim .ver { color: #516b86; }
+figure:hover .ill--claim .go.a { stroke-dashoffset: 0; }
+figure:hover .ill--claim .disc { fill: #2b5af9; stroke: #2b5af9; transition-delay: .25s; }
+figure:hover .ill--claim .mark { color: #fff !important; transition-delay: .25s; }
+figure:hover .ill--claim .tick { transform: scale(1.12); transition-delay: .25s; }
+figure:hover .ill--claim .go.b { stroke-dashoffset: 0; transition-delay: .45s; }
+figure:hover .ill--claim .to { opacity: 1; }
+figure:hover .ill--claim .from { opacity: .55; }
+figure:hover .ill--claim .card { stroke: #249875; transition-delay: .7s; }
+figure:hover .ill--claim .halo { opacity: 1; stroke: #bfe6d3; transition-delay: .7s; }
+figure:hover .ill--claim .ver { color: #fff; transition-delay: .85s; }
+figure:hover .ill--claim .ver rect { fill: #249875; stroke: #249875; transition-delay: .85s; }
 /* reviews: stars fill one by one, side cards fan out */
 .ill--reviews .side, .ill--reviews .main { transition: translate .5s cubic-bezier(.2,.8,.2,1); }
 figure:hover .ill--reviews .side.l { translate: -14px -10px; }
@@ -37,25 +43,24 @@ figure:hover .ill--reviews .side.r { translate: 14px 10px; }
 figure:hover .ill--reviews .main { translate: 0 -6px; }
 figure:hover .ill--reviews .star .ic { animation: ill-star .5s ease-out both; animation-delay: calc(var(--i) * .12s + .1s); }
 @keyframes ill-star { 0% { fill: none; transform: scale(.6); } 60% { transform: scale(1.25); } 100% { fill: #f58a24; transform: scale(1); } }
-/* verification: upload completes, review passes, third step turns green */
+/* verification and insurance: progress completes, then the result turns green (Green 500, the success accent) */
 .ill--verify .bar { transform-origin: left center; transform: scaleX(.67); transition: transform .7s ease-out; }
-.ill--verify .go { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s ease-out .6s; }
-.ill--verify .done { opacity: 0; transition: opacity .35s ease-out 1.1s; }
-.ill--verify .wait, .ill--verify .sh-off { transition: opacity .3s ease-out 1.1s; }
+.ill .go { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ill--verify .go { transition: stroke-dashoffset .6s ease-out .6s; }
+.ill--insurance .go { transition: stroke-dashoffset 1.2s ease-in-out; }
+.ill--verify .done, .ill--insurance .done { opacity: 0; transition: opacity .35s ease-out 1.1s; }
+.ill--verify .wait, .ill--verify .sh-off, .ill--insurance .wait { transition: opacity .3s ease-out 1.1s; }
 figure:hover .ill--verify .bar { transform: scaleX(1); }
-figure:hover .ill--verify .go { stroke-dashoffset: 0; }
-figure:hover .ill--verify .done { opacity: 1; }
-figure:hover .ill--verify .wait, figure:hover .ill--verify .sh-off { opacity: 0; }
-/* workspace: the highlight travels around the six sections */
-.ill--workspace .spin { transform-box: view-box; transform-origin: 400px 300px; }
-.ill--workspace .on { opacity: 0; }
-.ill--workspace .node[style*="--i:0"] .on { opacity: 1; }
-figure:hover .ill--workspace .spin { animation: ill-spin 9s steps(6) infinite; }
-figure:hover .ill--workspace .on { animation: ill-node 9s linear infinite; animation-delay: calc(var(--i) * 1.5s); opacity: 0; }
-@keyframes ill-spin { to { transform: rotate(360deg); } }
-@keyframes ill-node { 0%, 16.6% { opacity: 1; } 16.7%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { figure:hover .ill * { animation: none !important; transition: none !important; } }
-.gallery--ill figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; font-size: 14px; color: var(--color-text-primary); }
-.gallery--ill figcaption a { padding: 4px 12px; border: 1px solid var(--color-border-default); border-radius: var(--radius-full); font-size: 13px; line-height: 20px; color: var(--color-text-secondary); text-decoration: none; white-space: nowrap; }
-.gallery--ill figcaption a:hover { background: var(--color-surface-tinted); border-color: var(--color-border-focus); color: var(--color-text-brand); }
-.gallery--ill { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 28px 20px; }
+figure:hover .ill--verify .go, figure:hover .ill--insurance .go { stroke-dashoffset: 0; }
+figure:hover .ill--verify .done, figure:hover .ill--insurance .done { opacity: 1; }
+figure:hover .ill--verify .wait, figure:hover .ill--verify .sh-off, figure:hover .ill--insurance .wait { opacity: 0; }
+figure:hover .ill--insurance .tile { animation: ill-bob .6s ease-out both; animation-delay: calc(var(--i) * .25s); }
+@keyframes ill-bob { 40% { transform: translateY(-10px) scale(1.05); } 100% { transform: none; } }
+/* patient and provider: the two matched tiles light up and their labels move in */
+.ill--pp .glowr { opacity: 0; transition: opacity .35s ease-out; }
+.ill--pp .tile, .ill--pp .tag { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+figure:hover .ill--pp .tile.p, figure:hover .ill--pp .tile.d { transform: scale(1.06); }
+figure:hover .ill--pp .tile.p .glowr, figure:hover .ill--pp .tile.d .glowr { opacity: 1; }
+figure:hover .ill--pp .tp { transform: translate(16px, -14px); }
+figure:hover .ill--pp .td { transform: translate(-8px, -6px); }
+@media (prefers-reduced-motion: reduce) { .ill * { animation: none !important; transition: none !important; } }

@@ -15,11 +15,22 @@
 <header class="ds-intro">
   <h1>Illustrations</h1>
   <p class="lead">Product illustrations for hero and feature sections. White background, one soft blue glow, thin lines, and a stronger ring on the active item.</p>
-  <p style="margin-top:24px"><a class="h-btn h-btn--primary" href="assets/illustrations/hospital-illustrations.zip" download>{{i:download}}Download all</a></p>
+  <p style="margin-top:24px"><a class="h-btn h-btn--primary" href="assets/illustrations/hospital-illustrations.zip" download>{{i:download}}Download all code</a></p>
 </header>
-<section class="ds-section" id="approved"><h2>Approved</h2><p>Six of these are built in code and animate on hover; move the pointer over one to play it. Each has its own PNG download. The lock animates on the sign-in screen and the patient and provider illustration has a hover state in Figma; both are still images here.</p><div class="demo"><div class="gallery gallery--ill">{{approved}}</div></div></section>
-<section class="ds-section" id="review"><h2>In review</h2><p>Reworked after feedback, waiting for a yes.</p><div class="demo"><div class="gallery gallery--ill">{{review}}</div></div>
+<section class="ds-section" id="approved"><h2>Approved</h2><p>Built in code. Move the pointer over an illustration to play it; where one item is highlighted, pointing at another item holds the highlight there. "Copy code" gives a single SVG with its styles and animation inside.</p><div class="demo"><div class="gallery gallery--ill">{{approved}}</div></div>
+<p class="note note--info">{{i:info}}<span>The patient and provider illustration and the insurance one load their photos and logos from this site, so those files travel with the SVG. Text uses Aspekta, which the page must provide.</span></p></section>
+<section class="ds-section" id="review"><h2>In review</h2><p>Reworked after feedback, waiting for a yes. They animate the same way.</p><div class="demo"><div class="gallery gallery--ill">{{review}}</div></div>
 <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Sample content.</strong> Names, times, the 4.9 rating and the insurer logos inside the illustrations are placeholders.</span></p></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-copy-file]"); if (!b) return;
+  const t = document.getElementById("toast");
+  try { await navigator.clipboard.writeText(await (await fetch(b.dataset.copyFile)).text()); t.textContent = "Code copied"; }
+  catch { t.textContent = "Could not copy. Use Download SVG."; }
+  t.classList.add("is-on"); setTimeout(() => t.classList.remove("is-on"), 1600);
+});
+</script>
 </main>
 </body>
 </html>

@@ -268,3 +268,10 @@ a.card:hover { border-color: var(--blue-600); }
   .ramp__name { grid-column: 1 / -1; padding-top: 0; }
   .todo li { grid-template-columns: 1fr; gap: 4px; }
 }
+
+.gallery--ill { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 28px 20px; }
+.gallery--ill .ill, .gallery--ill img { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-12); }
+.gallery--ill figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; font-size: 14px; color: var(--color-text-primary); }
+.gallery--ill figcaption span:last-child { display: flex; gap: 6px; }
+.gallery--ill figcaption a, .gallery--ill figcaption button { padding: 4px 12px; border: 1px solid var(--color-border-default); border-radius: var(--radius-full); background: none; font: 400 13px/20px var(--font-sans); color: var(--color-text-secondary); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.gallery--ill figcaption a:hover, .gallery--ill figcaption button:hover { background: var(--color-surface-tinted); border-color: var(--color-border-focus); color: var(--color-text-brand); }

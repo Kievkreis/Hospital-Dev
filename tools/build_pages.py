@@ -114,16 +114,24 @@ ap = re.sub(r"\{\{topbar:([\w-]+)\}\}", lambda m: topbar(m.group(1)), ap)
 # ---- Illustrations page
 import importlib.util
 _s = importlib.util.spec_from_file_location("bi", root / "tools/build_illus.py"); _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
+ILL_CSS = (root / "assets/illus.css").read_text()
+STANDALONE_CSS = re.sub(r"figure:hover (\.(?:ill--\w+|cyc\d?))", r"\1:hover", ILL_CSS).replace(".cyc:hover:has(.it:hover)", ".cyc:has(.it:hover)").replace(".cyc:hover .it:hover", ".cyc .it:hover")
+(root / "assets/illustrations/code").mkdir(exist_ok=True)
 def gal(folder):
     fs = sorted((root / folder).glob("*.png")); cells = ""
     for f in fs:
-        live = _m.out.get(f.stem)
-        art = live if live else f'<img src="{folder}/{f.name}" alt="{f.stem.replace("-", " ")}" loading="lazy" width="800" height="600">'
-        cells += f'<figure tabindex="0">{art}<figcaption><span>{f.stem.replace("-", " ").capitalize()}{" · hover to play" if live else ""}</span><a href="{folder}/{f.name}" download>Download PNG</a></figcaption></figure>'
+        live = _m.out.get(f.stem); title = f.stem.replace("-", " ").capitalize()
+        if live:
+            (root / f"assets/illustrations/code/{f.stem}.svg").write_text(live.replace("<defs>", "<style>" + STANDALONE_CSS + "</style><defs>", 1))
+            btn = f'<span><button type="button" data-copy-file="assets/illustrations/code/{f.stem}.svg">Copy code</button><a href="assets/illustrations/code/{f.stem}.svg" download>Download SVG</a></span>'
+            cells += f'<figure tabindex="0">{live}<figcaption><span>{title}</span>{btn}</figcaption></figure>'
+        else:
+            cells += f'<figure><img src="{folder}/{f.name}" alt="{title}" loading="lazy" width="800" height="600"><figcaption><span>{title} · still image</span></figcaption></figure>'
     return cells, fs
 ok, okf = gal("assets/illustrations"); rv, rvf = gal("assets/illustrations/review")
 with zipfile.ZipFile(root / "assets/illustrations/hospital-illustrations.zip", "w", zipfile.ZIP_STORED) as z:
-    for f in okf + rvf: z.write(f, f"illustrations/{f.name}")
+    for f in sorted((root / "assets/illustrations/code").glob("*.svg")): z.write(f, f"illustrations/{f.name}")
+    z.write(root / "assets/illus.css", "illustrations/illus.css")
 il = (root / "tools/illustrations.src.html").read_text().replace("{{head}}", HEAD).replace("{{approved}}", ok).replace("{{review}}", rv)
 il = re.sub(r"\{\{topbar:([\w-]+)\}\}", lambda m: topbar(m.group(1)), il)
 (root / "illustrations.html").write_text(re.sub(r"\{\{i:([\w-]+)\}\}", icon, il))
