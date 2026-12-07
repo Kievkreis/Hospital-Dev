@@ -83,9 +83,12 @@ md += ["## Files", "", "- `assets/tokens.css`: all tokens as CSS custom properti
 # ---- Assets page: galleries are built from whatever is in assets/photos/<group>/
 GROUPS = [("patients", "Patients", "Licensed stock portraits of everyday people for patient cards, reviews and call-to-action sections."),
           ("doctors", "Doctors", "Licensed stock portraits of doctors for provider cards and profiles."),
-          ("cities", "Cities and destinations", "City and destination photos for the Global care pages. Only licensed stock will be added here."),
-          ("logos-insurers", "Insurer logos", "Example logos used in the design. The final list and permission to use them come from the client.")]
+          ("cities", "Cities and destinations", "City photos already used on the Global care pages in Figma: Cancún, Mexico City, Guadalajara and Puerto Vallarta."),
+          ("logos-insurers", "Insurer logos", "Example logos used in the design.")]
 import zipfile
+GROUP_NOTES = {
+  "cities": '<p class="note">{{i:triangle-alert}}<span><span class="note__tag">To check</span><strong>Source and size.</strong> These four are taken from the Figma file as they are. Cancún is 2400 px wide; Mexico City, Guadalajara and Puerto Vallarta are 626 px previews. I could not confirm the stock licence for any of them, so the originals still need to be found and downloaded from the stock account. The older Tijuana, Los Algodones and wireframe hero images are left out because they look AI-generated.</span></p>',
+  "logos-insurers": '<p class="note note--fix">{{i:triangle-alert}}<span><span class="note__tag">From the client</span><strong>Placeholder logos.</strong> These logos were copied from zocdoc.com as examples. The client needs to send the real insurer list, the official logo files and confirm permission to show them.</span></p>'}
 parts, everything = [], []
 for key, title, lead in GROUPS:
     base = "assets" if key.startswith("logos") else "assets/photos"
@@ -98,6 +101,7 @@ for key, title, lead in GROUPS:
         cells = "".join(f'<figure><a href="{base}/{key}/{f.name}" download><img src="{(base + "/thumbs") if base.endswith("photos") else base}/{key}/{f.name}" alt="" loading="lazy"></a><figcaption>{f.stem.replace("-", " ")}</figcaption></figure>' for f in files)
         head = f'<div class="ds-section__head"><div><h2>{title}</h2><p>{lead} {len(files)} photos.</p></div><a class="h-btn h-btn--secondary" href="{base}/hospital-{key}.zip" download>{icon_html("download")}Download {title.lower()}</a></div>'
         body = f'<div class="demo"><div class="gallery{" gallery--logos" if key.startswith("logos") else ""}">{cells}</div></div>'
+        body += GROUP_NOTES.get(key, '')
     else:
         head = f'<h2>{title}</h2><p>{lead}</p>'
         body = '<div class="demo empty"><p><b>No files here yet.</b> Photos placed in <code>assets/photos/' + key + '/</code> appear on this page after the next build.</p></div>'
@@ -133,21 +137,21 @@ with zipfile.ZipFile(root / "assets/illustrations/hospital-illustrations.zip", "
     for f in sorted((root / "assets/illustrations/code").glob("*.svg")): z.write(f, f"illustrations/{f.name}")
     z.write(root / "assets/illus.css", "illustrations/illus.css")
 # ---- Window illustrations (looped video behind a frame)
-WINS = [("window-world-of-care", "A world of care", "Explore beyond borders", "3.42h", "Montreal", "41.39° N / 2.17° E", "sky"),
-        ("window-smile-worth-the-trip", "A smile worth the trip", "Verified dental clinics abroad", "Verified", "Dental clinic", "21.16° N / 86.85° W", "bottom"),
-        ("window-close-to-home", "Close to home", "Care a short flight away", "2.30h", "Cancún", "21.16° N / 86.85° W", "top"),
-        ("window-implants-in-mexico", "Implants in Mexico", "From $790, with crown", "3.42h", "Puerto Vallarta", "20.65° N / 105.23° W", "top")]
+WINS = [("window-world-of-care", "A world of care", "Explore beyond borders", "3.42h", "Montreal", "41.39° N / 2.17° E", "sky", .46),
+        ("window-smile-worth-the-trip", "A smile worth the trip", "Verified dental clinics abroad", "Verified", "Dental clinic", "21.16° N / 86.85° W", "bottom", 1),
+        ("window-close-to-home", "Close to home", "Care a short flight away", "2.30h", "Cancún", "21.16° N / 86.85° W", "top", .3),
+        ("window-implants-in-mexico", "Implants in Mexico", "From $790, with crown", "4.15h", "Puerto Vallarta", "20.65° N / 105.23° W", "top", .62)]
 WIN_CSS = re.search(r"/\* win:start \*/(.*?)/\* win:end \*/", ILL_CSS, re.S).group(1).strip()
 SCRIM = {"sky": '<stop offset="0" stop-color="#1f47b8" stop-opacity=".25"/><stop offset=".5" stop-color="#1f47b8" stop-opacity="0"/>', "top": '<stop offset="0" stop-color="#2452c4" stop-opacity=".96"/><stop offset=".4" stop-color="#3a6bd6" stop-opacity=".8"/><stop offset=".66" stop-color="#5f87ff" stop-opacity="0"/>', "bottom": '<stop offset="0" stop-color="#16294a" stop-opacity=".5"/><stop offset=".3" stop-color="#16294a" stop-opacity="0"/><stop offset=".58" stop-color="#16294a" stop-opacity="0"/><stop offset="1" stop-color="#16294a" stop-opacity=".82"/>'}
 ARC = "M35 139A130.300 130.300 0 0 1 287 139"
 wn = ""; wdir = root / "assets/illustrations/windows"
-for slug, title, sub, val, place, coord, pos in WINS:
+for slug, title, sub, val, place, coord, pos, prog in WINS:
     ty = 372 if pos == "bottom" else 131
     core = (f'<div class="win win--{pos}">\n  <video src="{{base}}{slug}.webm" poster="{{base}}{slug}.jpg" autoplay loop muted playsinline aria-hidden="true"></video>\n'
-            f'  <svg class="win__ui" viewBox="0 0 322 463" role="img" aria-label="{title}. {sub}. {val}, {place}">\n'
+            f'  <svg class="win__ui" style="--p:{prog}" viewBox="0 0 322 463" role="img" aria-label="{title}. {sub}. {val}, {place}">\n'
             f'    <defs><linearGradient id="sc-{slug}" x1="0" y1="0" x2="0" y2="1">{SCRIM[pos]}</linearGradient></defs><rect width="322" height="463" fill="url(#sc-{slug})"/>\n'
             f'    <path d="{ARC}" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="6" stroke-linecap="round"/>\n'
-            f'    <path class="win__arc" d="{ARC}" pathLength="1" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>\n'
+            f'    <path class="win__arc" d="{ARC}" pathLength="1" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/><circle class="win__head" r="5.500" fill="#fff"/>\n'
             f'    <text x="161" y="72" font-size="13.300" fill="#e7f2ff">{val}</text><text x="161" y="89" font-size="13.300" fill="#e7f2ff" fill-opacity=".6">{place}</text>\n'
             f'    <text x="161" y="{ty}" font-size="23.200" font-weight="500" fill="#fff">{title}</text><text x="161" y="{ty+25}" font-size="14.100" fill="#e7f2ff">{sub}</text>\n  </svg>\n'
             f'  <img class="win__frame" src="{{base}}window-frame.png" alt="" width="610" height="848">\n'

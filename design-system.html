@@ -217,12 +217,11 @@
   <p>One size. Primary for the main action of a view, Secondary next to it, Ghost for low-emphasis actions, Inverse on Brand Blue. Leading and trailing icons are optional.</p>
   <div class="demo"><table class="matrix" id="btn-matrix"></table></div>
   <div class="demo">
-    <span class="cap">With icons and a long label</span>
+    <span class="cap">With icons</span>
     <div class="row">
       <button class="h-btn h-btn--primary"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#search"/></svg>Search with AI</button>
       <button class="h-btn h-btn--secondary">View all specialties<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></button>
       <button class="h-btn h-btn--ghost">Learn more</button>
-      <button class="h-btn h-btn--primary">Find the right provider and explore all available care options<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></button>
     </div>
   </div>
   <dl class="spec">
@@ -287,9 +286,13 @@
     </div>
   </div>
   <div class="demo">
-    <span class="cap">One-time code</span>
-    <div class="h-otp" role="group" aria-label="Verification code">
+    <div class="row row--top" style="gap:32px 64px">
+      <div><span class="cap">One-time code. Click in and type six digits</span>
+        <div class="m-otp" data-m-otp><input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6 digit code"></div></div>
+      <div><span class="cap">States: filled, focus, empty</span>
+        <div class="h-otp" role="group" aria-label="Verification code">
       <input inputmode="numeric" maxlength="1" value="4" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" value="8" aria-label="Digit 2"><input class="is-focus" inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+    </div></div>
     </div>
   </div>
   <dl class="spec">
@@ -497,9 +500,9 @@
   <h3>Account controls</h3>
   <div class="demo demo--subtle">
     <div class="row row--top" style="gap:48px">
-      <div><span class="cap">Appointments, notifications, account</span><div class="h-island"><button class="h-island__btn" aria-label="My appointments"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#calendar"/></svg></button><button class="h-island__btn" aria-label="Notifications, 2 new"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg><span class="h-count h-count--alert">2</span></button><button class="h-avatar" aria-label="Account"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
-      <div><span class="cap">Notifications, account</span><div class="h-island"><button class="h-island__btn" aria-label="Notifications"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg></button><button class="h-avatar" aria-label="Account"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
-      <div><span class="cap">Account only</span><div class="h-island"><button class="h-avatar" aria-label="Account"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
+      <div><span class="cap">Appointments, notifications, account. Point or click</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#calendar"/></svg></button><button aria-label="Notifications, 2 new" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
+      <div><span class="cap">Notifications, account</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="Notifications" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg></button><button aria-label="Account" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
+      <div><span class="cap">Account only</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="Account" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
     </div>
   </div>
   <h3>Account menu</h3>
@@ -579,13 +582,9 @@
 
 <section class="ds-section" id="motion">
   <h2>Motion</h2>
-  <p>Components that move on springs instead of fixed timings, so they follow the pointer and settle naturally. Each one plays by itself until someone uses it, and falls back to a plain change for people who ask their device for reduced motion.</p>
+  <p>Components that move on springs instead of fixed timings, so they follow the pointer and settle naturally. They play by themselves until someone uses them, and fall back to a plain change for people who ask their device for reduced motion. The stretchy highlight lives in <a class="h-link" href="#header">Header, account controls</a>, the one-time code in <a class="h-link" href="#fields">Text fields</a>, and the verification steps here.</p>
   <div class="demo demo--subtle">
     <div class="row row--top" style="gap:40px 64px">
-      <div><span class="cap">Account controls. Point at each icon, then click one</span>
-        <div class="m-island" data-m-island style="background:#fff"><span class="m-island__pill" style="background:var(--blue-50);box-shadow:none"></span><button aria-label="My appointments" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#calendar"/></svg></button><button aria-label="Notifications, 2 new" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
-      <div><span class="cap">Sign-in code. Click in and type six digits</span>
-        <div class="m-otp" data-m-otp><input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6 digit code"></div></div>
       <div><span class="cap">Verification steps</span>
         <div class="m-steps" data-m-steps="Profile|Documents|Review|Verified"><div class="m-steps__track"><span class="m-steps__bar"></span></div><div class="m-steps__names"></div><div class="m-steps__act"><button class="h-btn h-btn--secondary" type="button"><span>Back</span></button><button class="h-btn h-btn--primary" type="button"><span>Next</span></button></div></div></div>
     </div>

@@ -27,3 +27,5 @@
 .m-steps__names span.is-on { color: var(--color-text-primary); }
 .m-steps__act { display: flex; gap: 8px; margin-top: 24px; }
 .m-steps__act .h-btn { flex: 1; justify-content: center; }
+.m-island--light { background: #fff; }
+.m-island--light .m-island__pill { background: var(--blue-50); box-shadow: none; }

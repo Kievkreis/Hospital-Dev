@@ -83,7 +83,7 @@
       frame: dt => { bx.forEach(b => { step(b.y, dt); step(b.o, dt); }); step(M, dt); step(G, dt); },
       render() {
         const W = el.offsetWidth, bw = Math.min(BW, (W - GAP0 * (N - 1)) / N), m = clamp(M.x, 0, 1), g = clamp(G.x, 0, 1);
-        const gap = GAP0 * (1 - m), left0 = (W - (bw * N + gap * (N - 1))) / 2;
+        const gap = GAP0 * (1 - m), left0 = 0;
         bx.forEach((b, i) => {
           const r = RAD * (1 - m);
           b.el.style.left = left0 + i * (bw + gap) + "px";

@@ -419,7 +419,7 @@ Brand Blue, full width, four link columns. The preview is a 1440px footer scaled
 
 ### Motion
 
-Components that move on springs instead of fixed timings, so they follow the pointer and settle naturally. Each one plays by itself until someone uses it, and falls back to a plain change for people who ask their device for reduced motion.
+Components that move on springs instead of fixed timings, so they follow the pointer and settle naturally. They play by themselves until someone uses them, and fall back to a plain change for people who ask their device for reduced motion. The stretchy highlight lives in Header, account controls, the one-time code in Text fields, and the verification steps here.
 
 - **Follow the pointer:** stiffness 900, damping 50. No overshoot
 - **Settle on a value:** stiffness 280, damping 22. One small overshoot
