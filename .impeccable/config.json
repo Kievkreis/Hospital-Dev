@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "tools/design-system.src.html"
+        ],
+        "createdAt": "2026-12-07T10:30:13.510Z",
+        "reason": "Agent: source template is scanned without assets/site.css; rendered page steps are 48/40/24/18/16 and the file is a type specimen that lists 16, 14 and 12px styles"
+      }
+    ]
+  }
+}
