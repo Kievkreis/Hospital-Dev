@@ -604,7 +604,7 @@ dialog.h-dialog::backdrop { background: rgb(16 21 31 / .45); }
 dialog.h-dialog[open] { animation: h-dialog-in .35s var(--ease-out, ease-out); }
 @keyframes h-dialog-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
 .h-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.h-dialog__head h4 { margin: 0; font: 500 24px/32px var(--font-sans); color: #2c3a4a; }
+.h-dialog__head h3 { margin: 0; font: 500 24px/32px var(--font-sans); color: #2c3a4a; }
 .h-dialog__close { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--color-text-secondary); cursor: pointer; }
 .h-dialog__close:hover { background: var(--navy-50); }
 .h-dialog__close:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
