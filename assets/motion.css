@@ -44,3 +44,7 @@
 .m-bell svg { overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .m-bell__wl, .m-bell__wr { opacity: 0; }
 .m-bell .h-count { will-change: transform; }
+.m-switch.is-focus { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.m-switch:disabled[aria-checked="true"] { background: var(--navy-300, #98adc2); }
+.m-switch:disabled i { box-shadow: none; }
+.m-switchrow:has(:disabled) { color: var(--color-action-disabled-content); }

@@ -373,3 +373,17 @@
 .h-search .h-iconbtn:focus:not(:focus-visible), .m-save:focus:not(:focus-visible) { outline: none; }
 .h-rating .h-icon { fill: none; }
 .h-review__stars .h-icon { fill: none; }
+/* Verified is always the filled blue badge; not verified is the same shape in grey outline. */
+.h-verified { color: var(--color-text-heading); }
+.h-verified .h-icon { fill: var(--blue-600); color: #fff; stroke-width: 2; }
+.h-verified--no { color: var(--color-text-muted); }
+.h-verified--no .h-icon { fill: none; color: var(--navy-300, #98adc2); }
+.h-menu--pop { position: absolute; left: 0; top: calc(100% + 8px); z-index: 5; background: var(--color-surface-page); box-shadow: var(--shadow-default); transform-origin: 20% 0; animation: h-menu-in .28s cubic-bezier(.34, 1.4, .64, 1); }
+.h-menu--pop[hidden] { display: none; }
+.h-menu--pop .h-menu__item { cursor: pointer; }
+.h-menu--pop .h-menu__item[aria-selected="false"] .h-icon:last-child { visibility: hidden; }
+.h-menu__item:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
+.h-dropdown__trigger .h-icon:last-child { transition: transform .25s ease-out; }
+.h-dropdown[data-dropdown] .h-dropdown__trigger[aria-expanded="true"] .h-icon:last-child { transform: rotate(180deg); }
+@keyframes h-menu-in { from { opacity: 0; transform: translateY(-6px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .h-menu--pop { animation: none; } }

@@ -326,11 +326,11 @@
   <p>Filter triggers above search results: specialty, location, insurance.</p>
   <div class="demo">
     <div class="row row--top" style="gap:48px">
-      <div><span class="cap">Closed</span>
-        <div class="row" style="gap:12px">
-          <button class="h-dropdown__trigger" aria-expanded="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg>All specialties<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button>
-          <button class="h-dropdown__trigger" aria-expanded="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Brooklyn, NY<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button>
-          <button class="h-dropdown__trigger" aria-expanded="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#shield"/></svg>All insurance<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button>
+      <div><span class="cap">Click to open, pick an item, click again or outside to close</span>
+        <div class="row" style="gap:12px;align-items:flex-start">
+          <div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg><span data-value>All specialties</span><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg>All specialties<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg>Orthopedics<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg>Dermatology<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg>Dentistry<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></li></ul></div>
+          <div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg><span data-value>Brooklyn, NY</span><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#locate-fixed"/></svg>Use current location<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Brooklyn, NY<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Queens, NY<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg>Manhattan, NY<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></li></ul></div>
+          <div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#shield"/></svg><span data-value>All insurance</span><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-down"/></svg></button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#shield"/></svg>All insurance<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#shield"/></svg>Aetna<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#shield"/></svg>Cigna<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#shield"/></svg>UnitedHealthcare<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></li></ul></div>
         </div>
       </div>
       <div><span class="cap">Open, with hover and selected items</span>
@@ -371,24 +371,18 @@
           <td><label class="h-radio"><input type="radio" name="r4" disabled>In person</label></td>
           <td><label class="h-radio"><input type="radio" name="r5" checked disabled>In person</label></td></tr>
         <tr><th>Switch</th>
-          <td><label class="h-switch"><input type="checkbox" role="switch">Email reminders</label></td>
-          <td><label class="h-switch"><input type="checkbox" role="switch" checked>Email reminders</label></td>
-          <td><label class="h-switch"><input type="checkbox" role="switch" class="is-focus">Email reminders</label></td>
-          <td><label class="h-switch"><input type="checkbox" role="switch" disabled>Email reminders</label></td>
-          <td><label class="h-switch"><input type="checkbox" role="switch" checked disabled>Email reminders</label></td></tr>
+          <td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders"><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="true" aria-label="Email reminders"><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch is-focus" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders"><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders" disabled><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="true" aria-label="Email reminders" disabled><i></i></button>Email reminders</span></td></tr>
       </tbody>
     </table>
   </div>
   <dl class="spec">
     <div><dt>Checkbox, radio</dt><dd>20 × 20px, checkbox radius 6</dd></div>
-    <div><dt>Switch</dt><dd>36 × 20px, 12px knob</dd></div>
+    <div><dt>Switch</dt><dd>36 × 20px, 16px knob. The knob stretches toward where it is going and lands with a small bounce</dd></div>
     <div><dt>Label</dt><dd>14 / 20, 8px gap</dd></div>
   </dl>
   <h3>Segmented control</h3>
   <div class="demo demo--subtle"><div class="row" style="gap:32px"><div style="width:354px"><span class="cap">Two options. Click to switch</span><div class="h-seg h-seg--light" data-m-seg role="group" aria-label="Visit type"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">In person</button><button type="button" aria-pressed="false">Video visit</button></div></div><div style="width:460px"><span class="cap">Three options</span><div class="h-seg h-seg--light" data-m-seg role="group" aria-label="Device"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Tablet</button><button type="button" aria-pressed="false">Mobile</button></div></div></div></div>
   <dl class="spec"><div><dt>Track</dt><dd>44 high, 4px padding, radius full, <code>--navy-50</code></dd></div><div><dt>Option</dt><dd>36 high, 14 / 20; selected sits on a white pill with <code>--shadow-light</code></dd></div></dl>
-  <h3>Switch, animated</h3>
-  <div class="demo"><div class="row" style="gap:32px"><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders"><i></i></button>Email reminders</span><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="true" aria-label="Text reminders"><i></i></button>Text reminders</span></div></div>
 </section>
 
 <section class="ds-section" id="tags">
@@ -405,7 +399,7 @@
     <div><dt>Tag</dt><dd>32px high, padding 8 / 12, radius full, 12 / 16</dd></div>
     <div><dt>Section label</dt><dd>padding 4 / 12, radius 4, Space Mono 12 / 16</dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Selected tag.</strong> Figma has default and hover for the tag. A selected state is used on the screens but is not a variant yet; here it reuses the hover look.</span></p>
+  <p class="note note--info"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#info"/></svg><span>The section label is a decorative element in the mono font. Use it above section headings only, never for body text or buttons.</span></p>
 </section>
 
 <section class="ds-section" id="status">
@@ -416,15 +410,12 @@
       <tbody>
         <tr><th>Profile</th><td><div class="row" style="gap:8px">
           <span class="h-verified"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#badge-check"/></svg>Verified</span>
-          <span class="h-status h-status--success">Claimed</span>
-          <span class="h-status h-status--neutral">Not claimed</span>
-          <span class="h-status h-status--warning">Pending</span>
-          <span class="h-status h-status--error">Rejected</span>
+          <span class="h-verified h-verified--no"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#badge-check"/></svg>Not verified</span>
         </div></td></tr>
         <tr><th>Appointment</th><td><div class="row" style="gap:8px">
           <span class="h-status h-status--info">Requested</span>
           <span class="h-status h-status--success">Confirmed</span>
-          <span class="h-status h-status--warning">Reschedule proposed</span>
+          <span class="h-status h-status--warning">New time</span>
           <span class="h-status h-status--neutral">Completed</span>
           <span class="h-status h-status--error">Cancelled</span>
         </div></td></tr>
@@ -449,7 +440,7 @@
     <div class="row row--top" style="gap:56px">
       <div><span class="cap">Dot: online, away, busy, offline</span><div class="row" style="gap:12px;height:24px"><span class="h-dot h-dot--success" role="img" aria-label="Online"></span><span class="h-dot h-dot--warning" role="img" aria-label="Away"></span><span class="h-dot h-dot--error" role="img" aria-label="Busy"></span><span class="h-dot" role="img" aria-label="Offline"></span></div></div>
       <div><span class="cap">Count: default, alert, neutral</span><div class="row" style="gap:8px;height:24px"><span class="h-count">3</span><span class="h-count h-count--alert">12</span><span class="h-count h-count--neutral">99+</span></div></div>
-      <div><span class="cap">Verified: with label, icon only</span><div class="row" style="gap:16px;height:24px"><span class="h-verified"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#badge-check"/></svg>Verified</span><span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#badge-check"/></svg></span></div></div>
+      <div><span class="cap">Verified and not verified: with label, icon only</span><div class="row" style="gap:16px;height:24px"><span class="h-verified"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#badge-check"/></svg>Verified</span><span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#badge-check"/></svg></span><span class="h-verified h-verified--no"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#badge-check"/></svg>Not verified</span><span class="h-verified h-verified--no" role="img" aria-label="Not verified"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#badge-check"/></svg></span></div></div>
     </div>
   </div>
   <dl class="spec">

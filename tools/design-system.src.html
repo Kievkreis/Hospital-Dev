@@ -304,11 +304,11 @@
   <p>Filter triggers above search results: specialty, location, insurance.</p>
   <div class="demo">
     <div class="row row--top" style="gap:48px">
-      <div><span class="cap">Closed</span>
-        <div class="row" style="gap:12px">
-          <button class="h-dropdown__trigger" aria-expanded="false">{{i:briefcase-medical}}All specialties{{i:chevron-down}}</button>
-          <button class="h-dropdown__trigger" aria-expanded="false">{{i:map-pin}}Brooklyn, NY{{i:chevron-down}}</button>
-          <button class="h-dropdown__trigger" aria-expanded="false">{{i:shield}}All insurance{{i:chevron-down}}</button>
+      <div><span class="cap">Click to open, pick an item, click again or outside to close</span>
+        <div class="row" style="gap:12px;align-items:flex-start">
+          <div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:briefcase-medical}}<span data-value>All specialties</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:briefcase-medical}}All specialties{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Orthopedics{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Dermatology{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Dentistry{{i:check}}</li></ul></div>
+          <div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:map-pin}}<span data-value>Brooklyn, NY</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:locate-fixed}}Use current location{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:map-pin}}Brooklyn, NY{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:map-pin}}Queens, NY{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:map-pin}}Manhattan, NY{{i:check}}</li></ul></div>
+          <div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:shield}}<span data-value>All insurance</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:shield}}All insurance{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}Aetna{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}Cigna{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}UnitedHealthcare{{i:check}}</li></ul></div>
         </div>
       </div>
       <div><span class="cap">Open, with hover and selected items</span>
@@ -349,24 +349,18 @@
           <td><label class="h-radio"><input type="radio" name="r4" disabled>In person</label></td>
           <td><label class="h-radio"><input type="radio" name="r5" checked disabled>In person</label></td></tr>
         <tr><th>Switch</th>
-          <td><label class="h-switch"><input type="checkbox" role="switch">Email reminders</label></td>
-          <td><label class="h-switch"><input type="checkbox" role="switch" checked>Email reminders</label></td>
-          <td><label class="h-switch"><input type="checkbox" role="switch" class="is-focus">Email reminders</label></td>
-          <td><label class="h-switch"><input type="checkbox" role="switch" disabled>Email reminders</label></td>
-          <td><label class="h-switch"><input type="checkbox" role="switch" checked disabled>Email reminders</label></td></tr>
+          <td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders"><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="true" aria-label="Email reminders"><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch is-focus" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders"><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders" disabled><i></i></button>Email reminders</span></td><td><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="true" aria-label="Email reminders" disabled><i></i></button>Email reminders</span></td></tr>
       </tbody>
     </table>
   </div>
   <dl class="spec">
     <div><dt>Checkbox, radio</dt><dd>20 × 20px, checkbox radius 6</dd></div>
-    <div><dt>Switch</dt><dd>36 × 20px, 12px knob</dd></div>
+    <div><dt>Switch</dt><dd>36 × 20px, 16px knob. The knob stretches toward where it is going and lands with a small bounce</dd></div>
     <div><dt>Label</dt><dd>14 / 20, 8px gap</dd></div>
   </dl>
   <h3>Segmented control</h3>
   <div class="demo demo--subtle"><div class="row" style="gap:32px"><div style="width:354px"><span class="cap">Two options. Click to switch</span><div class="h-seg h-seg--light" data-m-seg role="group" aria-label="Visit type"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">In person</button><button type="button" aria-pressed="false">Video visit</button></div></div><div style="width:460px"><span class="cap">Three options</span><div class="h-seg h-seg--light" data-m-seg role="group" aria-label="Device"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Tablet</button><button type="button" aria-pressed="false">Mobile</button></div></div></div></div>
   <dl class="spec"><div><dt>Track</dt><dd>44 high, 4px padding, radius full, <code>--navy-50</code></dd></div><div><dt>Option</dt><dd>36 high, 14 / 20; selected sits on a white pill with <code>--shadow-light</code></dd></div></dl>
-  <h3>Switch, animated</h3>
-  <div class="demo"><div class="row" style="gap:32px"><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders"><i></i></button>Email reminders</span><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="true" aria-label="Text reminders"><i></i></button>Text reminders</span></div></div>
 </section>
 
 <section class="ds-section" id="tags">
@@ -383,7 +377,7 @@
     <div><dt>Tag</dt><dd>32px high, padding 8 / 12, radius full, 12 / 16</dd></div>
     <div><dt>Section label</dt><dd>padding 4 / 12, radius 4, Space Mono 12 / 16</dd></div>
   </dl>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Selected tag.</strong> Figma has default and hover for the tag. A selected state is used on the screens but is not a variant yet; here it reuses the hover look.</span></p>
+  <p class="note note--info">{{i:info}}<span>The section label is a decorative element in the mono font. Use it above section headings only, never for body text or buttons.</span></p>
 </section>
 
 <section class="ds-section" id="status">
@@ -394,15 +388,12 @@
       <tbody>
         <tr><th>Profile</th><td><div class="row" style="gap:8px">
           <span class="h-verified">{{i:badge-check}}Verified</span>
-          <span class="h-status h-status--success">Claimed</span>
-          <span class="h-status h-status--neutral">Not claimed</span>
-          <span class="h-status h-status--warning">Pending</span>
-          <span class="h-status h-status--error">Rejected</span>
+          <span class="h-verified h-verified--no">{{i:badge-check}}Not verified</span>
         </div></td></tr>
         <tr><th>Appointment</th><td><div class="row" style="gap:8px">
           <span class="h-status h-status--info">Requested</span>
           <span class="h-status h-status--success">Confirmed</span>
-          <span class="h-status h-status--warning">Reschedule proposed</span>
+          <span class="h-status h-status--warning">New time</span>
           <span class="h-status h-status--neutral">Completed</span>
           <span class="h-status h-status--error">Cancelled</span>
         </div></td></tr>
@@ -427,7 +418,7 @@
     <div class="row row--top" style="gap:56px">
       <div><span class="cap">Dot: online, away, busy, offline</span><div class="row" style="gap:12px;height:24px"><span class="h-dot h-dot--success" role="img" aria-label="Online"></span><span class="h-dot h-dot--warning" role="img" aria-label="Away"></span><span class="h-dot h-dot--error" role="img" aria-label="Busy"></span><span class="h-dot" role="img" aria-label="Offline"></span></div></div>
       <div><span class="cap">Count: default, alert, neutral</span><div class="row" style="gap:8px;height:24px"><span class="h-count">3</span><span class="h-count h-count--alert">12</span><span class="h-count h-count--neutral">99+</span></div></div>
-      <div><span class="cap">Verified: with label, icon only</span><div class="row" style="gap:16px;height:24px"><span class="h-verified">{{i:badge-check}}Verified</span><span class="h-verified" role="img" aria-label="Verified">{{i:badge-check}}</span></div></div>
+      <div><span class="cap">Verified and not verified: with label, icon only</span><div class="row" style="gap:16px;height:24px"><span class="h-verified">{{i:badge-check}}Verified</span><span class="h-verified" role="img" aria-label="Verified">{{i:badge-check}}</span><span class="h-verified h-verified--no">{{i:badge-check}}Not verified</span><span class="h-verified h-verified--no" role="img" aria-label="Not verified">{{i:badge-check}}</span></div></div>
     </div>
   </div>
   <dl class="spec">

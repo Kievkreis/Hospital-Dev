@@ -356,7 +356,7 @@ Filter triggers above search results: specialty, location, insurance.
 Checkbox for several choices, radio for one of a set, switch for a setting that applies immediately.
 
 - **Checkbox, radio:** 20 × 20px, checkbox radius 6
-- **Switch:** 36 × 20px, 12px knob
+- **Switch:** 36 × 20px, 16px knob. The knob stretches toward where it is going and lands with a small bounce
 - **Label:** 14 / 20, 8px gap
 - **Track:** 44 high, 4px padding, radius full, --navy-50
 - **Option:** 36 high, 14 / 20; selected sits on a white pill with --shadow-light
@@ -367,8 +367,6 @@ Tags are selectable filter chips. The section label is a small uppercase marker 
 
 - **Tag:** 32px high, padding 8 / 12, radius full, 12 / 16
 - **Section label:** padding 4 / 12, radius 4, Space Mono 12 / 16
-
-> **To decide: Selected tag.** Figma has default and hover for the tag. A selected state is used on the screens but is not a variant yet; here it reuses the hover look.
 
 ### Status and badges
 
