@@ -112,9 +112,15 @@ ap = re.sub(r"\{\{topbar:([\w-]+)\}\}", lambda m: topbar(m.group(1)), ap)
 (root / "assets.html").write_text(re.sub(r"\{\{i:([\w-]+)\}\}", icon, ap))
 
 # ---- Illustrations page
+import importlib.util
+_s = importlib.util.spec_from_file_location("bi", root / "tools/build_illus.py"); _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
 def gal(folder):
-    fs = sorted((root / folder).glob("*.png"))
-    return "".join(f'<figure><a href="{folder}/{f.name}" download><img src="{folder}/{f.name}" alt="{f.stem.replace("-", " ")}" loading="lazy" width="800" height="600"></a><figcaption>{f.stem.replace("-", " ").capitalize()}</figcaption></figure>' for f in fs), fs
+    fs = sorted((root / folder).glob("*.png")); cells = ""
+    for f in fs:
+        live = _m.out.get(f.stem)
+        art = live if live else f'<img src="{folder}/{f.name}" alt="{f.stem.replace("-", " ")}" loading="lazy" width="800" height="600">'
+        cells += f'<figure tabindex="0">{art}<figcaption><span>{f.stem.replace("-", " ").capitalize()}{" · hover to play" if live else ""}</span><a href="{folder}/{f.name}" download>Download PNG</a></figcaption></figure>'
+    return cells, fs
 ok, okf = gal("assets/illustrations"); rv, rvf = gal("assets/illustrations/review")
 with zipfile.ZipFile(root / "assets/illustrations/hospital-illustrations.zip", "w", zipfile.ZIP_STORED) as z:
     for f in okf + rvf: z.write(f, f"illustrations/{f.name}")
