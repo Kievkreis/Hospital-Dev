@@ -150,3 +150,17 @@ for n in range(1,31):
 b+=f'<g class="appt"><rect class="sh1" x="372" y="352" width="300" height="124" rx="24" fill="#fff" stroke="{N1}"/>{photo(394,374,52,"patients/patient-03-man-laughing-studio-grey",idn="ac")}{tx("Appointment requested",460,394,15,N9,500,"start")}{tx("Sep 16 · 10:30 AM",460,416,13,N5,400,"start")}<g class="s1">{pill("Ready for your team",470,448,B0,B2,B7,w=152)}</g><g class="s2">{pill("Confirmed",438,448,G5,"none","#fff",w=110,icon="check")}</g></g>'
 b+=f'<g class="next">{pill("One clear next step",214,424,"#fff",N1,N9,w=168)}</g>'
 out['a-clearer-schedule']=wrap('sched',b)
+
+# ---- your next step, mapped out: the route draws itself from the airport to the clinic
+ROUTE="M196 452C250 432 300 418 322 400S352 318 384 300S520 268 560 248S590 200 628 178"
+blocks=''.join(f'<rect x="{x}" y="{y}" width="46" height="30" rx="9" fill="#e8ecf4"/>' for y in range(116,500,52) for x in range(150+((y//52)%2)*26,700,70))
+b=f'<clipPath id="mapc"><rect x="130" y="100" width="540" height="400" rx="28"/></clipPath><g clip-path="url(#mapc)"><rect x="130" y="100" width="540" height="400" fill="#f6f8fc"/>{blocks}'
+b+='<path d="M130 330L670 250M250 100L290 500M470 100L520 500" stroke="#fff" stroke-width="16"/><path d="M130 420L670 340" stroke="#fff" stroke-width="10"/>'
+b+='<rect x="476" y="118" width="46" height="30" rx="9" fill="#d6ead9"/><rect x="302" y="274" width="46" height="30" rx="9" fill="#d6ead9"/><rect x="414" y="430" width="46" height="30" rx="9" fill="#d6ead9"/>'
+b+=f'<path d="M560 500C570 440 620 400 670 380V500Z" fill="#dce9f8"/><path d="M552 500C562 436 616 394 670 372" fill="none" stroke="#fff" stroke-width="5"/></g><rect x="130" y="100" width="540" height="400" rx="28" fill="none" stroke="{N1}"/>'
+b+=tx("BARCELONA",360,140,12,N5,500)+tx("OLD TOWN",430,408,11,N5,500)+tx("MEDITERRANEAN SEA",622,470,8,N5,500)
+b+=f'<path d="{ROUTE}" fill="none" stroke="{B2}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 12"/><path class="route" d="{ROUTE}" pathLength="1" fill="none" stroke="{B6}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+b+=f'<circle cx="196" cy="452" r="14" fill="#fff" stroke="{N1}"/><circle cx="196" cy="452" r="6" fill="{B6}"/>'+tx("FROM THE AIRPORT",222,476,10,N5,500,"start")
+b+=f'<g class="dest"><circle class="pulse" cx="628" cy="178" r="20" fill="{B6}" fill-opacity=".18"/><circle cx="628" cy="178" r="16" fill="{B6}" stroke="#fff" stroke-width="3"/><path d="M628 171v14M621 178h14" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/></g>'
+b+=f'<g class="tip"><rect class="sh1" x="500" y="212" width="150" height="56" rx="14" fill="#fff"/>{tx("Your clinic",516,236,14,B6,500,"start")}{tx("Care destination",516,254,11,N5,400,"start")}</g>'
+out['your-next-step-mapped-out']=wrap('map',b)
