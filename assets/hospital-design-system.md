@@ -1,0 +1,435 @@
+# Hospital.com design system
+
+Draft, generated 07 Dec 2026 from the dev handoff site. The site is the reference; this file is a snapshot for tools and offline use.
+
+## Tokens
+
+### Primitives: Brand Blue
+
+| Token | Value |
+|---|---|
+| `--blue-50` | `#eef4ff` |
+| `--blue-100` | `#dde8ff` |
+| `--blue-200` | `#bed2ff` |
+| `--blue-300` | `#9dbefd` |
+| `--blue-400` | `#5f87ff` |
+| `--blue-500` | `#3c74f7` |
+| `--blue-550` | `#2b6bec` |
+| `--blue-600` | `#2b5af9` |
+| `--blue-700` | `#254bc1` |
+| `--blue-800` | `#1f358d` |
+| `--blue-900` | `#1e316f` |
+| `--blue-950` | `#121d42` |
+
+### Primitives: Navy
+
+| Token | Value |
+|---|---|
+| `--navy-50` | `#f2f5f8` |
+| `--navy-100` | `#e2e8ef` |
+| `--navy-200` | `#c7d2df` |
+| `--navy-300` | `#9dafc2` |
+| `--navy-400` | `#7089a3` |
+| `--navy-500` | `#516b86` |
+| `--navy-600` | `#3e546c` |
+| `--navy-700` | `#334458` |
+| `--navy-800` | `#2c3a4a` |
+| `--navy-900` | `#16294a` |
+| `--navy-950` | `#020a11` |
+
+### Primitives: Coral
+
+| Token | Value |
+|---|---|
+| `--coral-50` | `#fff3ef` |
+| `--coral-100` | `#ffe4d9` |
+| `--coral-200` | `#ffcab7` |
+| `--coral-300` | `#ffa789` |
+| `--coral-400` | `#ff805b` |
+| `--coral-500` | `#ff6f42` |
+| `--coral-600` | `#ed4820` |
+| `--coral-700` | `#c73818` |
+| `--coral-800` | `#9e301a` |
+| `--coral-900` | `#7f2c1c` |
+| `--coral-950` | `#451309` |
+
+### Primitives: Green
+
+| Token | Value |
+|---|---|
+| `--green-50` | `#eef8f3` |
+| `--green-100` | `#ddefe5` |
+| `--green-200` | `#bfe6d3` |
+| `--green-300` | `#8ed1b4` |
+| `--green-400` | `#58b791` |
+| `--green-500` | `#249875` |
+| `--green-600` | `#197e62` |
+| `--green-700` | `#11664e` |
+| `--green-800` | `#0d5142` |
+| `--green-900` | `#093c35` |
+
+### Primitives: Orange
+
+| Token | Value |
+|---|---|
+| `--orange-50` | `#fff5e9` |
+| `--orange-100` | `#ffe9ca` |
+| `--orange-200` | `#ffd7a3` |
+| `--orange-300` | `#ffbb72` |
+| `--orange-400` | `#ffa447` |
+| `--orange-500` | `#f58a24` |
+| `--orange-600` | `#cb6816` |
+| `--orange-700` | `#9b4a0b` |
+| `--orange-800` | `#783a10` |
+| `--orange-900` | `#552b14` |
+
+### Primitives: Red
+
+| Token | Value |
+|---|---|
+| `--red-50` | `#fff1f3` |
+| `--red-100` | `#fce0e5` |
+| `--red-200` | `#f7c2cb` |
+| `--red-300` | `#ee98a8` |
+| `--red-400` | `#e87086` |
+| `--red-500` | `#de4c64` |
+| `--red-600` | `#c03550` |
+| `--red-700` | `#a32640` |
+| `--red-800` | `#7d2037` |
+| `--red-900` | `#551a2b` |
+
+### Primitives: Neutral and alpha
+
+| Token | Value |
+|---|---|
+| `--white` | `#ffffff` |
+| `--neutral-50` | `#f7f7f7` |
+| `--white-10` | `rgb(255 255 255 / 0.10)` |
+| `--white-20` | `rgb(255 255 255 / 0.20)` |
+| `--white-50` | `rgb(255 255 255 / 0.50)` |
+| `--white-55` | `rgb(255 255 255 / 0.55)` |
+
+### Semantic: surface
+
+| Token | Value |
+|---|---|
+| `--color-surface-page` | `var(--white)` |
+| `--color-surface-subtle` | `var(--neutral-50)` |
+| `--color-surface-tinted` | `var(--blue-50)` |
+| `--color-surface-brand` | `var(--blue-600)` |
+| `--color-surface-brand-strong` | `var(--blue-700)` |
+| `--color-surface-translucent` | `var(--white-10)` |
+
+### Semantic: text and icon
+
+| Token | Value |
+|---|---|
+| `--color-text-primary` | `var(--navy-900)` |
+| `--color-text-heading` | `var(--navy-700)` |
+| `--color-text-secondary` | `var(--navy-600)` |
+| `--color-text-muted` | `var(--navy-500)` |
+| `--color-text-subtle` | `var(--navy-400)` |
+| `--color-text-placeholder` | `var(--navy-300)` |
+| `--color-text-brand` | `var(--blue-600)` |
+| `--color-text-accent` | `var(--blue-550)` |
+| `--color-text-inverse` | `var(--white)` |
+| `--color-icon-default` | `var(--navy-600)` |
+
+### Semantic: border
+
+| Token | Value |
+|---|---|
+| `--color-border-default` | `var(--navy-200)` |
+| `--color-border-subtle` | `var(--navy-100)` |
+| `--color-border-focus` | `var(--blue-550)` |
+| `--color-border-inverse` | `var(--white-20)` |
+
+### Semantic: action
+
+| Token | Value |
+|---|---|
+| `--color-action-primary-bg-default` | `var(--blue-600)` |
+| `--color-action-primary-bg-hover` | `var(--blue-700)` |
+| `--color-action-primary-bg-pressed` | `var(--blue-800)` |
+| `--color-action-primary-content` | `var(--white)` |
+| `--color-action-secondary-bg-hover` | `var(--blue-50)` |
+| `--color-action-secondary-bg-pressed` | `var(--blue-100)` |
+| `--color-action-secondary-content` | `var(--blue-600)` |
+| `--color-action-secondary-border` | `var(--blue-600)` |
+| `--color-action-ghost-bg-hover` | `var(--navy-50)` |
+| `--color-action-ghost-bg-pressed` | `var(--navy-100)` |
+| `--color-action-ghost-content` | `var(--navy-900)` |
+| `--color-action-neutral-bg-default` | `var(--neutral-50)` |
+| `--color-action-neutral-bg-hover` | `var(--navy-100)` |
+| `--color-action-neutral-bg-pressed` | `var(--navy-200)` |
+| `--color-action-neutral-content` | `var(--navy-600)` |
+| `--color-action-inverse-bg-hover` | `var(--white-10)` |
+| `--color-action-inverse-bg-pressed` | `var(--white-20)` |
+| `--color-action-inverse-content` | `var(--white)` |
+| `--color-action-inverse-border` | `var(--white-55)` |
+| `--color-action-disabled-bg` | `var(--navy-100)` |
+| `--color-action-disabled-content` | `var(--navy-400)` |
+| `--color-action-disabled-border` | `var(--navy-200)` |
+| `--color-action-disabled-inverse-content` | `var(--white-50)` |
+| `--color-action-disabled-inverse-border` | `var(--white-20)` |
+
+### Semantic: status
+
+| Token | Value |
+|---|---|
+| `--color-status-success-bg` | `var(--green-50)` |
+| `--color-status-success-border` | `var(--green-200)` |
+| `--color-status-success-content` | `var(--green-700)` |
+| `--color-status-success-accent` | `var(--green-500)` |
+| `--color-status-warning-bg` | `var(--orange-50)` |
+| `--color-status-warning-border` | `var(--orange-200)` |
+| `--color-status-warning-content` | `var(--orange-700)` |
+| `--color-status-warning-accent` | `var(--orange-500)` |
+| `--color-status-error-bg` | `var(--red-50)` |
+| `--color-status-error-border` | `var(--red-200)` |
+| `--color-status-error-content` | `var(--red-700)` |
+| `--color-status-error-accent` | `var(--red-500)` |
+
+### Spacing (4px base)
+
+| Token | Value |
+|---|---|
+| `--space-0` | `0` |
+| `--space-px` | `1px` |
+| `--space-2` | `2px` |
+| `--space-4` | `4px` |
+| `--space-8` | `8px` |
+| `--space-12` | `12px` |
+| `--space-16` | `16px` |
+| `--space-20` | `20px` |
+| `--space-24` | `24px` |
+| `--space-32` | `32px` |
+| `--space-40` | `40px` |
+| `--space-48` | `48px` |
+| `--space-56` | `56px` |
+| `--space-64` | `64px` |
+| `--space-72` | `72px` |
+| `--space-80` | `80px` |
+| `--space-120` | `120px` |
+
+### Radius
+
+| Token | Value |
+|---|---|
+| `--radius-2` | `2px` |
+| `--radius-4` | `4px` |
+| `--radius-8` | `8px` |
+| `--radius-12` | `12px` |
+| `--radius-16` | `16px` |
+| `--radius-20` | `20px` |
+| `--radius-24` | `24px` |
+| `--radius-full` | `9999px` |
+
+### Elevation
+
+| Token | Value |
+|---|---|
+| `--shadow-default` | `0 1px 32px rgb(128 128 128 / 0.30)` |
+| `--shadow-light` | `0 1px 2px rgb(16 21 31 / 0.04)` |
+
+### Gradients
+
+| Token | Value |
+|---|---|
+| `--gradient-brand-flow` | `linear-gradient(90deg, #2b5af9, #79acfb)` |
+| `--gradient-digital-depth` | `linear-gradient(90deg, #020a11, #16294a 55%, #2b5af9)` |
+| `--gradient-human-signal` | `linear-gradient(90deg, #2b5af9, #ff6f42)` |
+| `--gradient-calm-light` | `linear-gradient(90deg, #ffffff, #e3eefa 55%, #79acfb)` |
+
+### Type
+
+| Token | Value |
+|---|---|
+| `--font-sans` | `"Aspekta", system-ui, -apple-system, "Segoe UI", sans-serif` |
+| `--font-mono` | `"Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace` |
+
+### Text styles (desktop)
+
+| Style | Font | Weight | Size / line height | Tracking |
+|---|---|---|---|---|
+| h1 | Aspekta | 250 | 48 / 52 | -0.5px |
+| h2 | Aspekta | 250 | 32 / 36 | -0.5px |
+| h3 | Aspekta | 350 | 24 / 32 | 0 |
+| h4 | Aspekta | 500 | 16 / 24 | 0 |
+| body-1 | Aspekta | 400 | 16 / 24 | 0 |
+| body-2 | Aspekta | 400 | 14 / 18 | 0 |
+| caption | Aspekta | 400 | 12 / 16 | 0 |
+| mono | Space Mono | 400 | 12 / 16 | 1px, uppercase |
+| mono-large | Space Mono | 400 | 16 / 20 | 1px, uppercase |
+| number | Aspekta | 400 | 56 / 56 | 0 |
+
+## Sections
+
+### Colour
+
+Six primitive ramps feed a set of semantic tokens. Components use the semantic tokens only, so a ramp can change without touching a component. Select any swatch or token to copy its CSS variable. Brand Blue has one extra step, 550, used only for focus rings and accents.
+
+> **Fix in Figma: The colour board is out of date.** Where: page "Colours", frame "DS / Colour Foundations". The board was drawn by hand and no longer matches the variables that the screens use. This page follows the variables.
+
+### Typography
+
+Aspekta carries all reading text and headings. Space Mono is only for short uppercase labels and metadata, never for sentences.
+
+- **Button and link label:** Aspekta 400, 14 / 20
+
+> **Fix in Figma: The typography board shows a different scale than the screens.** Where: page "Typography", frame "DS / Typography System". A developer who reads the board gets other sizes than the ones applied on the screens. This page follows the text styles applied on the screens.
+
+> **Fix in Figma: Tablet and mobile sizes are defined twice, with different numbers.** Where: local text styles "Tablet/H1" to "Tablet/H4" and the "Typography" variable collection. There are no mobile text styles at all.
+
+### Spacing, radius, elevation
+
+Spacing runs on a 4px base. Controls are fully rounded, menus and cards use 16 to 24.
+
+### Logo
+
+The blue horizontal lockup is the default. Use the mark alone where space is tight, and the reversed versions on Brand Blue.
+
+- **Blue:** #2B5AF9
+- **".com":** #637A93
+- **In the header:** 28px high
+
+### Icons
+
+The interface uses Lucide icons, drawn at 24px with a 1.5px round stroke and shown at 16, 18 or 20px. These are the ones used on the screens so far. Select an icon to copy its name.
+
+- **Default colour:** --color-icon-default
+- **In buttons:** 18px
+- **In icon buttons:** 20px
+
+> **Fix in Figma: Specialty icons are not finished.** Only six specialty icons exist, they have no names in Figma (the names here are placeholders), and two of them use a different blue. The full set still has to be drawn.
+
+### Buttons
+
+One size. Primary for the main action of a view, Secondary next to it, Ghost for low-emphasis actions, Inverse on Brand Blue. Leading and trailing icons are optional.
+
+- **Height:** 44px
+- **Padding:** 12 / 20
+- **Icon:** 18px, 8px gap
+- **Radius:** full
+- **Label:** Aspekta 400, 14 / 20
+- **Focus:** 2px ring, --color-border-focus, 2px offset
+
+### Icon buttons
+
+For search submit, voice input and compact actions. Every icon button needs an accessible name.
+
+- **Size:** 44 × 44px
+- **Icon:** 20px
+- **Radius:** full
+
+### Links
+
+Text links for moving to another page. Navigation links sit in the header and its menu. A disabled link stays visible but cannot be followed.
+
+> **Fix in Figma: Link needs a component.** Agreed: add Link to Figma as a component with these four states (default, hover, focused, disabled) in the three variants shown here.
+
+### Text fields
+
+Label above, fully rounded field. Helper or error text sits under the field.
+
+- **Field:** 40px high, radius full, 16px side padding
+- **Label:** 14 / 18, --color-text-heading
+- **Border:** --color-border-subtle, focus --color-border-focus
+- **Code cell:** 52 × 60px, radius 16
+
+> **To decide: Some field states are a proposal.** Figma has default, active and filled. Hover, error and disabled are proposals built from the existing tokens. The one-time code cell in Figma still uses a third-party kit style; it is redrawn here with our tokens.
+
+### Search
+
+The main AI search field on the homepage and in the header.
+
+- **Height:** 64px
+- **Padding:** 8, 24 on the left
+- **Text:** 16 / 24
+- **Shadow:** --shadow-default
+
+> **To decide: Suggestions and placeholder colour.** Search suggestions while typing are drafted on the Provider portal page of the Figma file and are not part of this component yet. The placeholder in Figma is Navy 400, which is below the contrast minimum on white, so this page uses Navy 500.
+
+### Dropdown
+
+Filter triggers above search results: specialty, location, insurance.
+
+- **Trigger:** 36px high, padding 8 / 16, radius full
+- **Menu:** 300px wide, padding 8, radius 16
+- **Item:** 44px high, padding 12, radius 8
+
+### Checkbox, radio, switch
+
+Checkbox for several choices, radio for one of a set, switch for a setting that applies immediately.
+
+- **Checkbox, radio:** 20 × 20px, checkbox radius 6
+- **Switch:** 36 × 20px, 12px knob
+- **Label:** 14 / 20, 8px gap
+
+> **Fix in Figma: Checkbox, radio and switch need real components.** The file only has the "on" variant of each control, taken from a third-party kit with its own colours, and two different switches. This page defines the full set with our tokens; the Figma components should be rebuilt to match.
+
+### Tags and labels
+
+Tags are selectable filter chips. The section label is a small uppercase marker above a section heading.
+
+- **Tag:** 32px high, padding 8 / 12, radius full, 12 / 16
+- **Section label:** padding 4 / 12, radius 4, Space Mono 12 / 16
+
+> **To decide: Selected tag.** Figma has default and hover for the tag. A selected state is used on the screens but is not a variant yet; here it reuses the hover look.
+
+### Status and badges
+
+Status pills describe the state of a profile, an appointment or a request. Use the colour together with the word, never colour alone.
+
+- **Status:** 24px high, radius full, 12 / 16, tokens --color-status-*
+- **Dot:** 8px
+- **Count:** 20px high
+- **Verified:** 16px icon, --color-text-brand
+
+> **Fix in Figma: Status and badges need real components.** The file has status colour tokens but only one status variant (a green dot), and the badges come from a third-party kit in several sizes. Build one Status component with the five colours above. "Info" and "neutral" have no tokens yet and use Brand Blue and Navy directly.
+
+> **To decide: Status names.** The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.
+
+### Pagination dots
+
+Position in a carousel. The current dot is wider.
+
+- **Dot:** 8 × 8px, current 20 × 8px, 12px gap
+
+> **Fix in Figma: Dots use third-party colours.** The Figma component uses colours from a third-party kit. Here it is mapped to Navy; the Figma component should be re-linked to our variables.
+
+### Header
+
+A floating pill at the top of every page. It has three states: signed out, signed in, and search.
+
+- **Menu:** 300px wide, padding 12, 4px gap, radius 20, --shadow-default
+- **Item:** 48px high, padding 12, radius 12, 16 / 24, 20px icon, hover --color-surface-tinted
+- **Switch:** the arrows change between accounts (personal, clinic) without signing out
+- **Bar:** 76px high, padding 16 / 24, radius full, --color-surface-subtle
+- **Logo:** 28px high
+- **Links:** 14 / 20, 32px gap, hover --color-text-brand
+- **Island:** padding 8, 8px gap, 40px buttons, 44px avatar, up to three items
+- **Menu:** 194px wide, padding 12, radius 20, --shadow-default
+
+> **To decide: Account menu items.** "My appointments" is added here as a proposal; the Figma menu has Account settings, Saved providers, Recent chats and Sign out. The menu is a plain frame on one login screen and should become a component.
+
+> **To decide: Header details.** The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).
+
+### Footer
+
+Brand Blue, full width, four link columns. The preview is a 1440px footer scaled down to fit.
+
+- **Padding:** 72 / 120
+- **Text:** 14 / 20, white at 70%, headings white
+- **Social button:** 40px, white at 20%, 18px icon
+- **Divider:** white at 20%
+
+> **To decide: Social links.** The four social media addresses are waiting for the client.
+
+## Files
+
+- `assets/tokens.css`: all tokens as CSS custom properties
+- `assets/components.css`: component styles
+- Icons: Lucide, 1.5px stroke; pack in `assets/hospital-icons.zip`
+- Logos: `assets/hospital-logos.zip`
+- Fonts: `assets/hospital-fonts.zip` (Aspekta 250, 350, 400, 500; Space Mono 400)

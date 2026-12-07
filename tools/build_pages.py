@@ -14,7 +14,7 @@ HEAD = f'''<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">'''
-NAV = [("./", "Overview", "index"), ("gradient.html", "Gradient", "gradient"), ("design-system.html", "Design system", "design-system"), ("illustrations.html", "Illustrations", "illustrations"), ("open-items.html", "Open items", "open-items")]
+NAV = [("./", "Overview", "index"), ("gradient.html", "Gradient", "gradient"), ("design-system.html", "Design system", "design-system"), ("illustrations.html", "Illustrations", "illustrations"), ("assets.html", "Assets", "assets"), ("open-items.html", "Open items", "open-items")]
 def topbar(current):
     links = "\n".join(f'    <a href="{h}"{" aria-current=\"page\"" if k == current else ""}>{t}</a>' for h, t, k in NAV)
     return f'''<header class="topbar">
@@ -55,4 +55,43 @@ def inline_svg(m):
     return f'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">{" ".join(body.split())}</svg>'
 login = (root / "tools/login.src.html").read_text().replace("{{head}}", HEAD)
 (root / "login.html").write_text(re.sub(r"\{\{svg:([\w-]+)\}\}", inline_svg, login))
+
+# ---- Markdown export of the design system (draft, regenerated on every build)
+import datetime, html
+def text(x): return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>|\{\{i:[\w-]+\}\}", "", x))).strip()
+md = ["# Hospital.com design system", "", f"Draft, generated {datetime.date.today():%d %b %Y} from the dev handoff site. The site is the reference; this file is a snapshot for tools and offline use.", ""]
+css = (root / "assets/tokens.css").read_text()
+md += ["## Tokens", ""]
+for block in re.finditer(r"/\* ([^*]+?) \*/\n((?:\s*--[^\n]+\n)+)", css):
+    md += [f"### {block.group(1).strip()}", "", "| Token | Value |", "|---|---|"]
+    md += [f"| `--{k}` | `{v.strip()}` |" for k, v in re.findall(r"--([\w-]+):\s*([^;]+);", block.group(2))] + [""]
+md += ["### Text styles (desktop)", "", "| Style | Font | Weight | Size / line height | Tracking |", "|---|---|---|---|---|"]
+for name, weight, size, lh, fam, rest in re.findall(r"\.text-([\w-]+) \{ font: (\d+) (\d+)px/(\d+)px var\(--font-(\w+)\);([^}]*)\}", css):
+    track = re.search(r"letter-spacing: ([^;]+)", rest)
+    md.append(f"| {name} | {'Aspekta' if fam == 'sans' else 'Space Mono'} | {weight} | {size} / {lh} | {track.group(1) if track else '0'}{', uppercase' if 'uppercase' in rest else ''} |")
+md += ["", "## Sections", ""]
+for sec in re.finditer(r'<section class="ds-section" id="([\w-]+)">\s*<h2>(.*?)</h2>\s*<p>(.*?)</p>(.*?)</section>', raw, re.S):
+    md += [f"### {text(sec.group(2))}", "", text(sec.group(3)), ""]
+    specs = re.findall(r"<div><dt>(.*?)</dt><dd>(.*?)</dd></div>", sec.group(4), re.S)
+    md += [f"- **{text(k)}:** {text(v)}" for k, v in specs if "Download" not in v] + ([""] if specs else [])
+    for note in re.finditer(r'<(?:p|div) class="(note[^"]*)">((?:(?!class="note[ "]).)*?)<span class="note__tag">(.*?)</span><strong>(.*?)</strong>(.*?)</(?:span|p)>', sec.group(4), re.S):
+        md += [f"> **{text(note.group(3))}: {text(note.group(4))}** {text(note.group(5))}", ""]
+md += ["## Files", "", "- `assets/tokens.css`: all tokens as CSS custom properties", "- `assets/components.css`: component styles", "- Icons: Lucide, 1.5px stroke; pack in `assets/hospital-icons.zip`", "- Logos: `assets/hospital-logos.zip`", "- Fonts: `assets/hospital-fonts.zip` (Aspekta 250, 350, 400, 500; Space Mono 400)", ""]
+(root / "assets/hospital-design-system.md").write_text("\n".join(md))
+
+# ---- Assets page: galleries are built from whatever is in assets/photos/<group>/
+GROUPS = [("people", "People", "Licensed stock portraits of doctors and patients for cards, profiles and illustrations."),
+          ("cities", "Cities", "City and destination photos for the Global care pages.")]
+parts = []
+for key, title, lead in GROUPS:
+    files = sorted(f for f in (root / "assets/photos" / key).iterdir() if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
+    if files:
+        cells = "".join(f'<figure><a href="assets/photos/{key}/{f.name}" download><img src="assets/photos/{key}/{f.name}" alt="" loading="lazy"></a><figcaption>{f.stem}</figcaption></figure>' for f in files)
+        body = f'<div class="demo"><div class="gallery">{cells}</div></div>'
+    else:
+        body = '<div class="demo empty"><p><b>No files here yet.</b> Photos placed in <code>assets/photos/' + key + '/</code> appear on this page after the next build.</p></div>'
+    parts.append(f'<section class="ds-section" id="{key}"><h2>{title}</h2><p>{lead} {len(files)} file{"" if len(files) == 1 else "s"}.</p>{body}</section>')
+ap = (root / "tools/assets.src.html").read_text().replace("{{head}}", HEAD).replace("{{groups}}", "\n".join(parts))
+ap = re.sub(r"\{\{topbar:([\w-]+)\}\}", lambda m: topbar(m.group(1)), ap)
+(root / "assets.html").write_text(re.sub(r"\{\{i:([\w-]+)\}\}", icon, ap))
 print("built")
