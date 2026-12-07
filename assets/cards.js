@@ -23,3 +23,30 @@ document.querySelectorAll("[data-dropdown]").forEach(dd => {
 });
 /* Pagination dots: click a dot to go to that slide. */
 document.querySelectorAll(".h-dots").forEach(g => g.addEventListener("click", e => { const b = e.target.closest("button"); if (b) g.querySelectorAll("button").forEach(x => x === b ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current")); }));
+
+/* Mobile provider card: pick a day in the sideways row; the row can be dragged with a mouse as well as swiped. */
+document.querySelectorAll("[data-provider-m]").forEach(card => { const row = card.querySelector(".h-slots"); row.addEventListener("click", e => { const b = e.target.closest(".h-slot"); if (!b || b.disabled || row.dataset.moved === "1") return; row.querySelectorAll(".h-slot").forEach(x => x.setAttribute("aria-pressed", x === b)); }); });
+document.querySelectorAll("[data-slider]").forEach(row => {
+  let down = false, x0 = 0, s0 = 0;
+  const edge = () => row.classList.toggle("is-end", row.scrollLeft + row.clientWidth >= row.scrollWidth - 2);
+  row.addEventListener("scroll", edge, { passive: true }); edge();
+  row.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; x0 = e.clientX; s0 = row.scrollLeft; row.dataset.moved = "0"; });
+  window.addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) { row.dataset.moved = "1"; row.classList.add("is-drag"); } row.scrollLeft = s0 - dx; });
+  window.addEventListener("pointerup", () => { if (!down) return; down = false; row.classList.remove("is-drag"); setTimeout(() => { row.dataset.moved = "0"; }, 0); });
+});
+/* Rating input: the chosen stars fill in turn and the clicked one bursts. Clicking the same star again clears it. */
+document.querySelectorAll("[data-m-stars]").forEach(g => {
+  const btns = [...g.querySelectorAll("button")], out = g.parentElement.querySelector(".h-stars__value"); let val = 0;
+  const paint = () => btns.forEach((b, i) => { b.classList.toggle("is-on", i < val); b.setAttribute("aria-checked", i === val - 1); });
+  btns.forEach((b, i) => {
+    b.addEventListener("click", () => {
+      const prev = val; val = val === i + 1 ? 0 : i + 1;
+      btns.forEach((x, k) => { x.classList.remove("is-pop", "is-burst", "is-hover"); x.style.setProperty("--i", Math.max(0, k - Math.min(prev, val))); });
+      void g.offsetWidth; paint();
+      if (val > prev) { btns.forEach((x, k) => { if (k >= prev && k < val) x.classList.add("is-pop"); }); b.classList.add("is-burst"); }
+      if (out) out.textContent = val ? val + " out of 5" : "Tap to rate";
+    });
+    b.addEventListener("pointerenter", () => btns.forEach((x, k) => x.classList.toggle("is-hover", k <= i && k >= val)));
+  });
+  g.addEventListener("pointerleave", () => btns.forEach(x => x.classList.remove("is-hover")));
+});

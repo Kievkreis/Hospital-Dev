@@ -375,7 +375,7 @@ Status pills describe the state of a profile, an appointment or a request. Use t
 - **Status:** 24px high, radius full, 12 / 16, tokens --color-status-*
 - **Dot:** 8px
 - **Count:** 20px high
-- **Verified:** 16px icon, --color-text-brand
+- **Verified:** 16px icon in both states. Verified is filled --blue-600, not verified is a --navy-300 outline
 
 > **To decide: Status names.** The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.
 
@@ -389,12 +389,17 @@ Position in a carousel. The current dot is wider.
 
 Provider, clinic and treatment cards, with the small parts they share. They are assembled from parts already on this page: tags, links, the verified mark, the save button with its burst, buttons and the rating.
 
+- **Size:** 84 x 44, radius 12, padding 4 / 8
+- **Text:** Day 12 / 16 --navy-500, date 14 / 18 --navy-900
+- **Hover:** --blue-50 fill, --blue-600 border
 - **Star:** 12 px, outline, --orange-500
 - **Text:** caption 12 / 16
-- **Card:** 602 wide, radius 24, 1px --color-border-subtle
-- **Photo:** 124 x 124, radius 16
-- **Slot:** Date slot: two text layers, day 12 / 16 and date 14 / 18. 44 high, radius 12, 12px gap, six in a row. States: default, hover, selected, disabled
-- **Reuses:** tag, link, verified, save button, primary button
+- **Rating input:** 24 px stars. Chosen stars fill one after another, the clicked one bursts
+- **Card:** 584 wide, radius 20, padding 12, 1px --color-border-subtle
+- **Photo:** 125 x 125, radius 16. Mobile 64, radius 12. Tile 72, radius 16, or initials on --blue-50
+- **Text:** Name 16 / 24. Every detail row is 12 / 16 with a 12px icon and a 6px gap, so the rating star sits in the same column as the other icons
+- **Slots:** Date slot 44 high, time slot 36 high, 12px gap, six in a row. On mobile the days are one row that scrolls sideways
+- **Reuses:** date slot, rating, tag, link, verified, save button, segmented control, primary button
 
 > **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. The review card is not here yet; its design is coming separately. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
 

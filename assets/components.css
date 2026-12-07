@@ -404,3 +404,74 @@
 .h-search__send.is-sent { animation: h-sent .42s cubic-bezier(.34, 1.56, .64, 1); }
 .h-search__send.is-sent::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2px var(--color-action-primary-bg-default); animation: h-ring .42s ease-out forwards; }
 @media (prefers-reduced-motion: reduce) { .h-morph path { transition: none; } }
+
+/* ---- 7 Dec, late: cards brought to the Figma components (Card & List / Doctor Card, Doctor tile, Date slot, Rating). */
+/* Verified: both states are drawn at the same outer size. The filled one strokes its edge in blue too, so it no longer looks smaller than the outline. */
+.h-verified .h-icon { width: 16px; height: 16px; flex: none; fill: none; }
+.h-verified .h-verified__b { fill: var(--blue-600); stroke: var(--blue-600); }
+.h-verified .h-verified__c { stroke: #fff; stroke-width: 2; }
+.h-verified--no .h-verified__b { fill: none; stroke: var(--navy-300); }
+.h-verified--no .h-verified__c { stroke: var(--navy-300); stroke-width: 1.5; }
+/* Date slot */
+.h-slot { min-height: 44px; padding: 4px 8px; border-color: var(--navy-200); color: var(--navy-900); }
+.h-slot__day { color: var(--navy-500); }
+.h-slot:hover:not(:disabled):not([aria-pressed="true"]), .h-slot.is-hover { background: var(--blue-50); border-color: var(--blue-600); }
+.h-slot:disabled { background: var(--navy-50); border-color: var(--navy-100); color: var(--navy-500); }
+.h-slot:disabled .h-slot__day { color: var(--navy-500); }
+.h-slot--time { min-height: 36px; font-size: 12px; line-height: 18px; }
+/* Provider card */
+.h-provider { width: 584px; border-radius: var(--radius-20); }
+.h-provider__head { gap: 12px; padding: 12px 44px 12px 12px; }
+.h-provider__photo { width: 125px; height: 125px; }
+.h-provider__body { gap: 4px; }
+.h-provider__name { gap: 4px; margin: 0 0 4px; font: 500 16px/24px var(--font-sans); }
+.h-provider .h-meta, .h-tile .h-meta { align-items: flex-start; gap: 6px; font-size: 12px; line-height: 16px; }
+.h-provider .h-meta > .h-icon, .h-tile .h-meta > .h-icon { width: 12px; height: 12px; margin-top: 2px; }
+.h-provider .h-meta .h-rating, .h-tile .h-meta .h-rating { color: var(--navy-900); }
+.h-provider .h-meta a, .h-tile .h-meta a { white-space: nowrap; }
+.h-provider__tags { gap: 6px; margin-top: 8px; }
+.h-provider__tags .h-tag { height: 24px; padding: 4px 8px; font-size: 11px; line-height: 16px; }
+.h-provider__head .h-provider__save { top: 0; right: 0; }
+.h-slots__more { font-size: 12px; line-height: 18px; gap: 4px; }
+.h-slots__more .h-icon { width: 16px; height: 16px; }
+.h-provider__foot .h-btn { height: 44px; padding: 12px 22px; }
+/* Mobile: one column, the days are a single row that scrolls sideways */
+.h-provider--m { display: grid; gap: 12px; width: 350px; padding: 12px; border-radius: var(--radius-16); overflow: hidden; }
+.h-provider--m .h-provider__head { padding: 0 32px 0 0; }
+.h-provider--m .h-provider__photo { width: 64px; height: 64px; border-radius: var(--radius-12); }
+.h-provider--m .h-provider__head .h-provider__save { top: -12px; right: -12px; }
+.h-provider--m .h-provider__tags { margin-top: 0; }
+.h-provider--m > .h-btn { width: 100%; }
+.h-slots--slider { display: flex; gap: 8px; margin: 0 -12px; padding: 0 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 12px; scrollbar-width: none; cursor: grab; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+.h-slots--slider::-webkit-scrollbar { display: none; }
+.h-slots--slider.is-end { -webkit-mask-image: none; mask-image: none; }
+.h-slots--slider.is-drag { cursor: grabbing; scroll-snap-type: none; }
+.h-slots--slider .h-slot { flex: none; width: 88px; min-height: 48px; scroll-snap-align: start; }
+/* Tile: the compact card used in grids (Saved, search results) */
+.h-tile { display: grid; gap: 16px; width: 284px; padding: 12px; border-radius: var(--radius-20); transition: box-shadow .2s ease-out, transform .45s var(--ease-spring, ease-out); }
+.h-tile:hover { box-shadow: var(--shadow-default); transform: translateY(-2px); }
+.h-tile__top { position: relative; display: flex; }
+.h-tile__photo { width: 72px; height: 72px; border-radius: var(--radius-16); object-fit: cover; background: var(--navy-100); }
+.h-tile__photo--initials { display: grid; place-items: center; background: var(--blue-50); font: 400 24px/32px var(--font-sans); color: var(--blue-600); }
+.h-tile .h-tile__save { position: absolute; top: -12px; right: -12px; color: var(--color-text-brand); }
+.h-tile__id { display: grid; gap: 4px; }
+.h-tile__id .h-provider__name { margin: 0; }
+.h-tile__place { padding-top: 16px; border-top: 1px solid var(--color-border-subtle); min-height: 49px; }
+.h-tile > .h-btn { width: 100%; }
+/* Rating input: stars fill one after another up to the chosen one, and the chosen one bursts */
+.h-stars { display: inline-flex; }
+.h-stars button { position: relative; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.h-stars button:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
+.h-stars svg { width: 24px; height: 24px; overflow: visible; }
+.h-stars path { fill: transparent; stroke: var(--orange-500); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; transition: fill .2s ease-out; transition-delay: calc(var(--i, 0) * 45ms); }
+.h-stars button.is-hover path { fill: color-mix(in srgb, var(--orange-500) 22%, transparent); transition-delay: 0s; }
+.h-stars button.is-on path { fill: var(--orange-500); }
+.h-stars button.is-pop svg { animation: h-star-pop .5s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes h-star-pop { 0% { transform: scale(.55) rotate(-14deg); } 60% { transform: scale(1.22) rotate(4deg); } 100% { transform: none; } }
+.h-stars__burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.h-stars__burst i { position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%; background: var(--orange-500); opacity: 0; }
+.h-stars__burst i:nth-child(even) { background: var(--blue-600); width: 4px; height: 4px; }
+.h-stars button.is-burst .h-stars__burst i { animation: h-star-burst .6s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes h-star-burst { 0% { opacity: 1; transform: rotate(var(--a)) translateY(-8px) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-26px) scale(.3); } }
+.h-stars__value { font: 400 14px/20px var(--font-sans); color: var(--color-text-secondary); }
+@media (prefers-reduced-motion: reduce) { .h-stars button.is-pop svg, .h-stars button.is-burst .h-stars__burst i { animation: none; } .h-stars path { transition: none; } .h-tile { transition: none; } }
