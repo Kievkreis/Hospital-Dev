@@ -183,6 +183,11 @@
     <div><dt>In icon buttons</dt><dd>20px</dd></div>
     <div><dt>Pack</dt><dd><a href="assets/hospital-icons.zip" download>Download SVGs</a></dd></div>
   </dl>
+  <h3>Country flags</h3>
+  <div class="acc"><details class="acc__item"><summary><span class="acc__title">Country flags</span><span class="acc__count">238 flags, 36 x 24</span>{{i:chevron-down}}</summary>
+    <div class="flags">{{flags}}</div>
+    <p class="flags__foot"><a class="h-btn h-btn--secondary" href="assets/hospital-flags.zip" download>{{i:download}}Download flags</a><span>PNG at 144 x 96 (4x), taken from the "Flag Icon Rectangle" set in Figma. Export SVG from Figma when vectors are needed.</span></p>
+  </details></div>
   <h3>Specialty icons</h3>
   <div class="demo"><div class="icons icons--lg" id="specialty-grid"></div></div>
   <p class="note note--fix">{{i:circle-alert}}<span><span class="note__tag">Fix in Figma</span><strong>Specialty icons are not finished.</strong> Only six specialty icons exist, they have no names in Figma (the names here are placeholders), and two of them use a different blue. The full set still has to be drawn.</span></p>
@@ -286,8 +291,9 @@
   <p>The main AI search field on the homepage and in the header.</p>
   <div class="demo demo--subtle">
     <div class="stack">
-      <div><span class="cap">Default</span><div class="h-search"><input type="search" aria-label="Search" placeholder="Try “persistent knee pain” or “dentist near me”"><button class="h-iconbtn h-iconbtn--neutral" aria-label="Voice input">{{i:mic}}</button><button class="h-iconbtn h-iconbtn--primary" aria-label="Search">{{i:arrow-up}}</button></div></div>
-      <div><span class="cap">Typing</span><div class="h-search is-focus"><input type="search" aria-label="Search" value="Dentist near me"><button class="h-iconbtn h-iconbtn--neutral" aria-label="Voice input">{{i:mic}}</button><button class="h-iconbtn h-iconbtn--primary" aria-label="Search">{{i:arrow-up}}</button></div></div>
+      <div><span class="cap">Default. Click the microphone</span><div class="h-search" data-voice><input type="search" aria-label="Search" placeholder="Try “persistent knee pain” or “dentist near me”"><div class="h-search__wave" aria-hidden="true"></div><span class="h-search__time" aria-live="off">0:00</span><button class="h-iconbtn h-iconbtn--neutral h-search__mic" aria-label="Voice input">{{i:mic}}</button><button class="h-iconbtn h-iconbtn--primary h-search__send" aria-label="Search">{{i:arrow-up}}</button><button class="h-iconbtn h-iconbtn--neutral h-search__cancel" aria-label="Cancel voice input">{{i:x}}</button><button class="h-iconbtn h-iconbtn--primary h-search__done" aria-label="Use what I said">{{i:check}}</button></div></div>
+      <div><span class="cap">Typing</span><div class="h-search is-focus" data-voice><input type="search" aria-label="Search" value="Dentist near me"><div class="h-search__wave" aria-hidden="true"></div><span class="h-search__time" aria-live="off">0:00</span><button class="h-iconbtn h-iconbtn--neutral h-search__mic" aria-label="Voice input">{{i:mic}}</button><button class="h-iconbtn h-iconbtn--primary h-search__send" aria-label="Search">{{i:arrow-up}}</button><button class="h-iconbtn h-iconbtn--neutral h-search__cancel" aria-label="Cancel voice input">{{i:x}}</button><button class="h-iconbtn h-iconbtn--primary h-search__done" aria-label="Use what I said">{{i:check}}</button></div></div>
+      <div><span class="cap">Listening. The field becomes a live waveform with cancel and confirm</span><div class="h-search is-listening" data-voice><input type="search" aria-label="Search" placeholder="Try “persistent knee pain” or “dentist near me”"><div class="h-search__wave" aria-hidden="true"></div><span class="h-search__time" aria-live="off">0:00</span><button class="h-iconbtn h-iconbtn--neutral h-search__mic" aria-label="Voice input">{{i:mic}}</button><button class="h-iconbtn h-iconbtn--primary h-search__send" aria-label="Search">{{i:arrow-up}}</button><button class="h-iconbtn h-iconbtn--neutral h-search__cancel" aria-label="Cancel voice input">{{i:x}}</button><button class="h-iconbtn h-iconbtn--primary h-search__done" aria-label="Use what I said">{{i:check}}</button></div></div>
     </div>
   </div>
   <dl class="spec">
@@ -391,8 +397,8 @@
           <span class="h-verified">{{i:badge-check}}Verified</span>
           <span class="h-status h-status--success">Claimed</span>
           <span class="h-status h-status--neutral">Not claimed</span>
-          <span class="h-status h-status--warning">Verification pending</span>
-          <span class="h-status h-status--error">Verification rejected</span>
+          <span class="h-status h-status--warning">Pending</span>
+          <span class="h-status h-status--error">Rejected</span>
         </div></td></tr>
         <tr><th>Appointment</th><td><div class="row" style="gap:8px">
           <span class="h-status h-status--info">Requested</span>
@@ -505,7 +511,6 @@
     <div><dt>Item</dt><dd>48px high, padding 12, radius 12, 16 / 24, 20px icon, hover <code>--color-surface-tinted</code></dd></div>
     <div><dt>Switch</dt><dd>the arrows change between accounts (personal, clinic) without signing out</dd></div>
   </dl>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Account menu items.</strong> "My appointments" is added here as a proposal; the Figma menu has Account settings, Saved providers, Recent chats and Sign out. The menu is a plain frame on one login screen and should become a component.</span></p>
   <h3>"More" menu</h3>
   <div class="demo">
     <div class="row row--top" style="gap:48px">

@@ -27,6 +27,9 @@ def topbar(current):
 icon_html = lambda n: f'<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#{n}"/></svg>'
 icon = lambda m: f'<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#{m.group(1)}"/></svg>'
 src = (root / "tools/design-system.src.html").read_text()
+import json as _json
+_fl = _json.loads((root / "assets/flags/flags.json").read_text())
+src = src.replace("{{flags}}", "".join(f'<figure><img src="assets/flags/{s}.png" alt="" width="36" height="24" loading="lazy"><figcaption>{n}</figcaption></figure>' for s, n in _fl))
 src = src.replace("{{head}}", HEAD)
 src = re.sub(r"\{\{topbar:([\w-]+)\}\}", lambda m: topbar(m.group(1)), src)
 src = re.sub(r"\{\{i:([\w-]+)\}\}", icon, src)

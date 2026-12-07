@@ -83,11 +83,11 @@
       frame: dt => { bx.forEach(b => { step(b.y, dt); step(b.o, dt); }); step(M, dt); step(G, dt); },
       render() {
         const W = el.offsetWidth, bw = Math.min(BW, (W - GAP0 * (N - 1)) / N), m = clamp(M.x, 0, 1), g = clamp(G.x, 0, 1);
-        const gap = GAP0 * (1 - m), left0 = 0;
+        const gap = GAP0 * (1 - m), cw = (bw * N + GAP0 * (N - 1) - gap * (N - 1)) / N;
         bx.forEach((b, i) => {
           const r = RAD * (1 - m);
-          b.el.style.left = left0 + i * (bw + gap) + "px";
-          b.el.style.width = bw + (i < N - 1 ? GAP0 * m + 1 : 0) + "px";
+          b.el.style.left = i * (cw + gap) + "px";
+          b.el.style.width = cw + (i < N - 1 && m > .02 ? 1 : 0) + "px";
           b.el.style.borderRadius = i === 0 ? `${RAD}px ${r}px ${r}px ${RAD}px` : i === N - 1 ? `${r}px ${RAD}px ${RAD}px ${r}px` : r + "px";
           b.el.style.background = g > .01 ? `color-mix(in srgb, var(--green-500) ${g * 100}%, #fff)` : "";
           b.el.style.boxShadow = g > .5 ? "none" : "";
@@ -95,6 +95,7 @@
           b.d.style.opacity = clamp(b.o.x, 0, 1) * (1 - g);
           b.d.style.transform = `translateY(${b.y.x}px)`;
         });
+        ok.style.width = bw * N + GAP0 * (N - 1) + "px";
         ok.style.opacity = clamp(g * 1.6 - .5, 0, 1); ok.style.transform = `translateY(${(1 - g) * 8}px)`;
       },
     });
@@ -140,5 +141,17 @@
         });
       },
     });
+  });
+  /* Search voice input: the microphone turns the field into a live waveform; cancel returns, confirm fills the field. */
+  document.querySelectorAll("[data-voice]").forEach(el => {
+    const wave = el.querySelector(".h-search__wave"), time = el.querySelector(".h-search__time"), input = el.querySelector("input");
+    const fixed = el.classList.contains("is-listening"); let tick = null;
+    for (let i = 0; i < 56; i++) { const b = document.createElement("i"); const loud = i > 14 && Math.sin(i * 1.7) + Math.sin(i * .6) > -.2; if (loud) { b.className = "is-loud"; b.style.setProperty("--h", 8 + Math.round(Math.abs(Math.sin(i * 2.3)) * 18)); b.style.setProperty("--i", i); } wave.appendChild(b); }
+    const stop = () => { clearInterval(tick); if (!fixed) el.classList.remove("is-listening"); };
+    const start = () => { let s = 0; time.textContent = "0:00"; el.classList.add("is-listening"); clearInterval(tick); tick = setInterval(() => { s++; time.textContent = "0:" + String(s % 60).padStart(2, "0"); }, 1000); el.querySelector(".h-search__done").focus({ preventScroll: true }); };
+    el.querySelector(".h-search__mic").addEventListener("click", start);
+    el.querySelector(".h-search__cancel").addEventListener("click", () => { stop(); if (!fixed) el.querySelector(".h-search__mic").focus({ preventScroll: true }); });
+    el.querySelector(".h-search__done").addEventListener("click", () => { stop(); if (!fixed) { input.value = "Dentist near me"; input.focus({ preventScroll: true }); } });
+    if (fixed) time.textContent = "0:04";
   });
 })();

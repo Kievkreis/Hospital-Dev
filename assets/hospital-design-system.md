@@ -402,8 +402,6 @@ A floating pill at the top of every page. It has three states: signed out, signe
 - **Island:** padding 8, 8px gap, 40px buttons, 44px avatar, up to three items
 - **Menu:** 194px wide, padding 12, radius 20, --shadow-default
 
-> **To decide: Account menu items.** "My appointments" is added here as a proposal; the Figma menu has Account settings, Saved providers, Recent chats and Sign out. The menu is a plain frame on one login screen and should become a component.
-
 > **To decide: Header details.** The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).
 
 ### Footer
