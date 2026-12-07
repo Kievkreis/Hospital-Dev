@@ -19,6 +19,9 @@
 </header>
 <section class="ds-section" id="approved"><h2>Approved</h2><p>Built in code. Move the pointer over an illustration to play it; where one item is highlighted, pointing at another item holds the highlight there. "Copy code" gives a single SVG with its styles and animation inside.</p><div class="demo"><div class="gallery gallery--ill">{{approved}}</div></div>
 <p class="note note--info">{{i:info}}<span>The patient and provider illustration and the insurance one load their photos and logos from this site, so those files travel with the SVG. Text uses Aspekta, which the page must provide.</span></p></section>
+<section class="ds-section" id="windows"><h2>Windows</h2><p>An aircraft window with a short video looping behind the frame. It plays on its own, with no hover. Each one is a WebM clip, a poster image for the first paint, and one shared frame image on top.</p><div class="demo"><div class="gallery gallery--ill gallery--win">{{windows}}</div></div>
+<p style="margin-top:16px"><a class="h-btn h-btn--secondary" href="assets/illustrations/hospital-windows.zip" download>{{i:download}}Download window files</a></p>
+<p class="note note--info">{{i:info}}<span>The video stops for people who ask their device for reduced motion, and the poster image shows instead. Clips are licensed stock footage, not AI-generated, except "A world of care", which is the existing cloud loop.</span></p></section>
 <section class="ds-section" id="review"><h2>In review</h2><p>Reworked after feedback, waiting for a yes. They animate the same way.</p><div class="demo"><div class="gallery gallery--ill">{{review}}</div></div>
 <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Sample content.</strong> Names, times, the 4.9 rating and the insurer logos inside the illustrations are placeholders.</span></p></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -30,6 +33,7 @@ document.addEventListener("click", async (e) => {
   catch { t.textContent = "Could not copy. Use Download SVG."; }
   t.classList.add("is-on"); setTimeout(() => t.classList.remove("is-on"), 1600);
 });
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".win video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
 </script>
 </main>
 </body>

@@ -132,7 +132,23 @@ ok, okf = gal("assets/illustrations"); rv, rvf = gal("assets/illustrations/revie
 with zipfile.ZipFile(root / "assets/illustrations/hospital-illustrations.zip", "w", zipfile.ZIP_STORED) as z:
     for f in sorted((root / "assets/illustrations/code").glob("*.svg")): z.write(f, f"illustrations/{f.name}")
     z.write(root / "assets/illus.css", "illustrations/illus.css")
-il = (root / "tools/illustrations.src.html").read_text().replace("{{head}}", HEAD).replace("{{approved}}", ok).replace("{{review}}", rv)
+# ---- Window illustrations (looped video behind a frame)
+WINS = [("window-world-of-care", "A world of care", "Above the clouds"),
+        ("window-smile-worth-the-trip", "A smile worth the trip", "Dental clinic"),
+        ("window-close-to-home", "Close to home", "Cancún, Mexico"),
+        ("window-implants-in-mexico", "Implants in Mexico", "Riviera Nayarit, Mexico")]
+WIN_CSS = re.search(r"/\* win:start \*/(.*?)/\* win:end \*/", ILL_CSS, re.S).group(1).strip()
+wn = ""; wdir = root / "assets/illustrations/windows"
+for slug, title, place in WINS:
+    core = (f'<div class="win">\n  <video src="{{base}}{slug}.webm" poster="{{base}}{slug}.jpg" autoplay loop muted playsinline aria-hidden="true"></video>\n'
+            f'  <img class="win__frame" src="{{base}}window-frame.png" alt="" width="610" height="848">\n'
+            f'  <p class="win__cap"><strong>{title}</strong><span>{place}</span></p>\n</div>')
+    (wdir / f"{slug}.html").write_text("<style>\n" + WIN_CSS + "\n</style>\n" + core.replace("{base}", "") + "\n")
+    btn = f'<span><button type="button" data-copy-file="assets/illustrations/windows/{slug}.html">Copy code</button><a href="assets/illustrations/windows/{slug}.webm" download>WebM</a></span>'
+    wn += f'<figure>{core.replace("{base}", "assets/illustrations/windows/")}<figcaption><span>{title}</span>{btn}</figcaption></figure>'
+with zipfile.ZipFile(root / "assets/illustrations/hospital-windows.zip", "w", zipfile.ZIP_STORED) as z:
+    for f in sorted(wdir.iterdir()): z.write(f, f"windows/{f.name}")
+il = (root / "tools/illustrations.src.html").read_text().replace("{{windows}}", wn).replace("{{head}}", HEAD).replace("{{approved}}", ok).replace("{{review}}", rv)
 il = re.sub(r"\{\{topbar:([\w-]+)\}\}", lambda m: topbar(m.group(1)), il)
 (root / "illustrations.html").write_text(re.sub(r"\{\{i:([\w-]+)\}\}", icon, il))
 print("built")
