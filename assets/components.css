@@ -795,3 +795,4 @@ textarea.h-input--area { display: block; height: auto; min-height: 96px; padding
 .h-empty .h-btn { margin-top: 8px; }
 .h-av--44 { width: 44px; height: 44px; }
 @media (prefers-reduced-motion: reduce) { .h-map__layer, .h-pin, .h-mapcard.is-swap, .h-map .h-pin--static { transition: none; animation: none; } }
+.h-mapcard p.h-provider__name { margin: 0; max-width: none; color: var(--color-text-heading); }
