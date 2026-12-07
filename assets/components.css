@@ -633,7 +633,8 @@ dialog.h-dialog[open] { animation: h-dialog-in .35s var(--ease-out, ease-out); }
 .h-composer__btn--send:disabled { opacity: .35; cursor: default; }
 .h-composer__btn:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .h-acc__a, .h-acc__q .h-icon, dialog.h-dialog[open] { transition: none; animation: none; } }
-.h-seg button { white-space: nowrap; }
+/* 20px on each side of the label, as in the Figma Tab item, so labels never touch the pill edge */
+.h-seg button { white-space: nowrap; padding: 0 20px; }
 
 /* ---- Mobile menu, and the parts that are not in Figma yet (proposals) ---- */
 .h-mmenu { display: grid; gap: 8px; width: 350px; }
