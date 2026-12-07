@@ -27,16 +27,20 @@
   });
 
   // primitive ramps
-  const steps = [50, 100, 200, 300, 400, 500, 550, 600, 700, 800, 900, 950];
+  const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
   const ramps = [['Brand Blue', 'blue'], ['Navy', 'navy'], ['Coral', 'coral'], ['Green', 'green'], ['Orange', 'orange'], ['Red', 'red']];
   const rampsEl = $('#ramps');
   for (const [name, key] of ramps) {
     const row = el('div', { class: 'ramp' }, `<div class="ramp__name">${name}</div>`);
     for (const s of steps) {
       const hex = val(`--${key}-${s}`);
-      if (!hex) { row.append(el('span')); continue; }
+      if (!hex) continue;
       row.append(el('button', { class: 'sw', 'data-copy': `var(--${key}-${s})`, title: `${name} ${s}` },
         `<span class="sw__chip" style="background:${hex}"></span><span class="sw__step">${s}</span><span class="sw__hex">${hex}</span>`));
+    }
+    if (key === 'blue') {
+      row.append(el('button', { class: 'sw sw--extra', 'data-copy': 'var(--blue-550)', title: 'Brand Blue 550' },
+        `<span class="sw__chip" style="background:${val('--blue-550')}"></span><span class="sw__step">550 · focus</span><span class="sw__hex">${val('--blue-550')}</span>`));
     }
     rampsEl.append(row);
   }
@@ -88,15 +92,20 @@
     ['status-error-content', 'Red 700', 'Error text'],
     ['status-error-accent', 'Red 500', 'Error dot, icon, field border'],
   ];
-  const tbody = $('#tokens tbody');
+  const groups = [['Surface', 'surface-'], ['Text and icon', 'text-', 'icon-'], ['Border', 'border-'], ['Action', 'action-'], ['Status', 'status-']];
+  const acc = $('#tokens');
   const probe = el('span');
   document.body.append(probe);
-  for (const [name, ref, use] of tokens) {
-    probe.style.color = `var(--color-${name})`;
-    const rgb = getComputedStyle(probe).color;
-    const tr = el('tr', {}, `<td><span class="chip" style="background:${rgb}"></span></td>
-      <td><button data-copy="var(--color-${name})"><code>--color-${name}</code></button></td><td>${ref}</td><td>${use}</td>`);
-    tbody.append(tr);
+  for (const [title, ...prefixes] of groups) {
+    const items = tokens.filter(([n]) => prefixes.some((p) => n.startsWith(p)));
+    const rows = items.map(([name, ref, use]) => {
+      probe.style.color = `var(--color-${name})`;
+      return `<tr><td><span class="chip" style="background:${getComputedStyle(probe).color}"></span></td>
+        <td><button data-copy="var(--color-${name})"><code>--color-${name}</code></button></td><td>${ref}</td><td>${use}</td></tr>`;
+    }).join('');
+    const dots = items.slice(0, 6).map(([name]) => `<i style="background:var(--color-${name})"></i>`).join('');
+    acc.append(el('details', { class: 'acc__item' }, `<summary><span class="acc__title">${title}</span><span class="acc__dots">${dots}</span><span class="acc__count">${items.length} tokens</span>${icon('chevron-down')}</summary>
+      <table class="tokens"><thead><tr><th></th><th>Token</th><th>Points to</th><th>Use</th></tr></thead><tbody>${rows}</tbody></table>`));
   }
   probe.remove();
 
@@ -134,6 +143,18 @@
   for (const n of ['drop', 'clock', 'peaks', 'tooth', 'curve', 'vessel']) {
     sgrid.append(el('button', { 'data-copy': `specialty-${n}` }, `${icon('specialty-' + n)}<span>${n}</span>`));
   }
+
+  // lists of flagged items, built from the notes on the page
+  const jump = (target, selector) => {
+    const list = $(target);
+    document.querySelectorAll(selector).forEach((n) => {
+      const sec = n.closest('.ds-section');
+      const title = n.querySelector('strong')?.textContent.replace(/\.$/, '') || '';
+      list.append(el('li', {}, `<a href="#${sec.id}">${sec.querySelector('h2').textContent}</a><span>${title}</span>`));
+    });
+  };
+  jump('#fix-list', '.note--fix');
+  jump('#decide-list', '.note:not(.note--fix):not(.note--info)');
 
   // current section in the side nav
   const links = [...document.querySelectorAll('.ds-nav a')];

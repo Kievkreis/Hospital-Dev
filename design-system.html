@@ -70,17 +70,21 @@
   <p class="lead">Every token and component of the Hospital.com design in one place, coded with its states. If this page and a Figma screen disagree, this page is the reference.</p>
   <p class="meta">Values come from the Figma variables and components. Desktop only for now; tablet and mobile follow.
     <a href="assets/tokens.css" download>tokens.css</a> · <a href="assets/components.css" download>components.css</a></p>
+  <ul class="legend">
+    <li><span class="note__tag note__tag--fix">Fix in Figma</span>the file is wrong or messy and should be corrected</li>
+    <li><span class="note__tag note__tag--dec">To decide</span>a proposal on this page that needs a yes or no</li>
+  </ul>
 </header>
 
 <h2 class="ds-group">Foundations</h2>
 
 <section class="ds-section" id="colour">
   <h2>Colour</h2>
-  <p>Six primitive ramps feed a set of semantic tokens. Components use the semantic tokens only, so a ramp can change without touching a component. Select any swatch or token to copy its CSS variable.</p>
+  <p>Six primitive ramps feed a set of semantic tokens. Components use the semantic tokens only, so a ramp can change without touching a component. Select any swatch or token to copy its CSS variable. Brand Blue has one extra step, 550, used only for focus rings and accents.</p>
   <h3>Primitive ramps</h3>
   <div class="demo" id="ramps"></div>
   <h3>Semantic tokens</h3>
-  <div class="demo"><table class="tokens" id="tokens"><thead><tr><th></th><th>Token</th><th>Points to</th><th>Use</th></tr></thead><tbody></tbody></table></div>
+  <div class="acc" id="tokens"></div>
   <h3>Gradients</h3>
   <div class="demo"><div class="grads">
     <figure><div style="background:var(--gradient-brand-flow)"></div><figcaption><b>Brand Flow</b>#2B5AF9 to #79ACFB</figcaption></figure>
@@ -89,7 +93,15 @@
     <figure><div style="background:var(--gradient-calm-light)"></div><figcaption><b>Calm Light</b>#FFFFFF, #E3EEFA, #79ACFB</figcaption></figure>
   </div></div>
   <p class="note note--info"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#info"/></svg><span>The animated login gradient has its own page with controls and a download: <a href="gradient.html">Gradient</a>.</span></p>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Mismatch in Figma.</strong> The "Colour Foundations" board shows Surface #F7F9FB and Text primary #020A11. The variables used on the screens are #F7F7F7 and #16294A, and those are the values on this page. The board also lists a "Sky" ramp and dark-mode values that do not exist as variables.</span></p>
+  <div class="note note--fix"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg><div><span class="note__tag">Fix in Figma</span><strong>The colour board is out of date.</strong>
+    <p>Where: page "Colours", frame "DS / Colour Foundations". The board was drawn by hand and no longer matches the variables that the screens use. This page follows the variables.</p>
+    <table><thead><tr><th>Item</th><th>On the board</th><th>Variable used on screens</th></tr></thead><tbody>
+      <tr><td>Surface</td><td>#F7F9FB</td><td>#F7F7F7 (color/surface/subtle)</td></tr>
+      <tr><td>Text primary</td><td>#020A11</td><td>#16294A (color/text/primary)</td></tr>
+      <tr><td>"Sky" ramp</td><td>11 steps</td><td>does not exist</td></tr>
+      <tr><td>Dark mode values</td><td>listed for every role</td><td>do not exist</td></tr>
+    </tbody></table>
+    <p>To do: update the board to the variable values and remove "Sky" and the dark values, or say the board is right and the variables change.</p></div></div>
 </section>
 
 <section class="ds-section" id="typography">
@@ -116,7 +128,24 @@
     <div><dt>Button and link label</dt><dd>Aspekta 400, 14 / 20</dd></div>
     <div><dt>Fonts</dt><dd><a href="assets/hospital-fonts.zip" download>Download woff2 (Aspekta 250, 350, 400, 500 and Space Mono)</a></dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Mismatch in Figma.</strong> The "Typography System" board shows a different scale (H1 56 at weight 450, H2 44, H3 32, labels at 550). The text styles applied on the screens are the ones in this table. Tablet styles currently repeat the desktop sizes, while the typography variables say H1 36, H2 28, H3 20 for tablet and 32, 24, 18 for mobile. To be settled with the tablet and mobile pass.</span></p>
+  <div class="note note--fix"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg><div><span class="note__tag">Fix in Figma</span><strong>The typography board shows a different scale than the screens.</strong>
+    <p>Where: page "Typography", frame "DS / Typography System". A developer who reads the board gets other sizes than the ones applied on the screens. This page follows the text styles applied on the screens.</p>
+    <table><thead><tr><th>Style</th><th>On the board</th><th>Applied on screens</th></tr></thead><tbody>
+      <tr><td>H1</td><td>56, weight 450</td><td>48 / 52, weight 250</td></tr>
+      <tr><td>H2</td><td>44, weight 400</td><td>32 / 36, weight 250</td></tr>
+      <tr><td>H3</td><td>32, weight 400</td><td>24 / 32, weight 350</td></tr>
+      <tr><td>H4</td><td>24, weight 300</td><td>16 / 24, weight 500</td></tr>
+      <tr><td>Labels</td><td>14, weight 550</td><td>14 / 20, weight 400</td></tr>
+    </tbody></table>
+    <p>To do: redraw the board with the applied styles, or change the styles to the board.</p></div></div>
+  <div class="note note--fix"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg><div><span class="note__tag">Fix in Figma</span><strong>Tablet and mobile sizes are defined twice, with different numbers.</strong>
+    <p>Where: local text styles "Tablet/H1" to "Tablet/H4" and the "Typography" variable collection. There are no mobile text styles at all.</p>
+    <table><thead><tr><th>Style</th><th>Tablet text style</th><th>Tablet variable</th><th>Mobile variable</th></tr></thead><tbody>
+      <tr><td>H1</td><td>48</td><td>36</td><td>32</td></tr>
+      <tr><td>H2</td><td>32</td><td>28</td><td>24</td></tr>
+      <tr><td>H3</td><td>24</td><td>20</td><td>18</td></tr>
+    </tbody></table>
+    <p>To do: pick one set of tablet and mobile sizes, then make the styles and the variables agree.</p></div></div>
 </section>
 
 <section class="ds-section" id="spacing">
@@ -156,7 +185,7 @@
     <div><dt>In the header</dt><dd>28px high</dd></div>
     <div><dt>All files</dt><dd><a href="assets/hospital-logos.zip" download>Download zip</a></dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>To confirm with the client.</strong> The Figma file holds several logo versions. This page uses the set on the Logo page of the file; the client should confirm it is the final one before production.</span></p>
+  <p class="note note--info"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#info"/></svg><span>These files come from the latest logo pack shared by the client.</span></p>
 </section>
 
 <section class="ds-section" id="icons">
@@ -171,7 +200,7 @@
   </dl>
   <h3>Specialty icons</h3>
   <div class="demo"><div class="icons icons--lg" id="specialty-grid"></div></div>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Not finished.</strong> Only six specialty icons exist, they have no names in Figma (the names here are placeholders), and two of them use a different blue. The full set still has to be drawn.</span></p>
+  <p class="note note--fix"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg><span><span class="note__tag">Fix in Figma</span><strong>Specialty icons are not finished.</strong> Only six specialty icons exist, they have no names in Figma (the names here are placeholders), and two of them use a different blue. The full set still has to be drawn.</span></p>
 </section>
 
 <div class="ds-groupwrap"><h2 class="ds-group">Components</h2>
@@ -219,11 +248,11 @@
       <tbody>
         <tr><th>Text link</th><td><a class="h-link" href="#links">View all specialties<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td><td><a class="h-link is-hover" href="#links">View all specialties<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td><td><a class="h-link is-focus" href="#links">View all specialties<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td></tr>
         <tr><th>Navigation link</th><td><a class="h-navlink" href="#links">Find care</a></td><td><a class="h-navlink is-hover" href="#links">Find care</a></td><td><a class="h-navlink is-focus" href="#links">Find care</a></td></tr>
-        <tr class="on-brand"><th>Inverse</th><td><a class="h-link h-link--inverse" href="#links">Explore care abroad<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td><td><a class="h-link h-link--inverse is-hover" href="#links">Explore care abroad<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td><td><a class="h-link h-link--inverse is-focus" href="#links" style="outline-color:#fff">Explore care abroad<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td></tr>
+        <tr class="on-brand"><th>Inverse</th><td><a class="h-link h-link--inverse" href="#links">Explore care abroad<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td><td><a class="h-link h-link--inverse is-hover" href="#links">Explore care abroad<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td><td><a class="h-link h-link--inverse is-focus" href="#links">Explore care abroad<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"/></svg></a></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Proposed states.</strong> Figma has the default look of the text link only. The hover (underline, arrow moves 3px) and focus states here are a proposal, and the link is not yet a Figma component.</span></p>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Link states are a proposal.</strong> Figma has the default look of the text link only. The hover (underline, arrow moves 3px) and focus states here are a proposal, and the link is not yet a Figma component.</span></p>
 </section>
 
 <section class="ds-section" id="fields">
@@ -250,7 +279,7 @@
     <div><dt>Border</dt><dd><code>--color-border-subtle</code>, focus <code>--color-border-focus</code></dd></div>
     <div><dt>Code cell</dt><dd>52 × 60px, radius 16</dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Proposed states.</strong> Figma has default, active and filled. Hover, error and disabled are proposals built from the existing tokens. The one-time code cell in Figma still uses a third-party kit style; it is redrawn here with our tokens.</span></p>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Some field states are a proposal.</strong> Figma has default, active and filled. Hover, error and disabled are proposals built from the existing tokens. The one-time code cell in Figma still uses a third-party kit style; it is redrawn here with our tokens.</span></p>
 </section>
 
 <section class="ds-section" id="search">
@@ -268,7 +297,7 @@
     <div><dt>Text</dt><dd>16 / 24</dd></div>
     <div><dt>Shadow</dt><dd><code>--shadow-default</code></dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Open.</strong> Search suggestions while typing are drafted on the Provider portal page of the Figma file and are not part of this component yet. The placeholder in Figma is Navy 400, which is below the contrast minimum on white, so this page uses Navy 500.</span></p>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Suggestions and placeholder colour.</strong> Search suggestions while typing are drafted on the Provider portal page of the Figma file and are not part of this component yet. The placeholder in Figma is Navy 400, which is below the contrast minimum on white, so this page uses Navy 500.</span></p>
 </section>
 
 <section class="ds-section" id="dropdown">
@@ -334,7 +363,7 @@
     <div><dt>Switch</dt><dd>36 × 20px, 12px knob</dd></div>
     <div><dt>Label</dt><dd>14 / 20, 8px gap</dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Needs a Figma component.</strong> The file only has the "on" variant of each control, taken from a third-party kit with its own colours, and two different switches. This page defines the full set with our tokens; the Figma components should be rebuilt to match.</span></p>
+  <p class="note note--fix"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg><span><span class="note__tag">Fix in Figma</span><strong>Checkbox, radio and switch need real components.</strong> The file only has the "on" variant of each control, taken from a third-party kit with its own colours, and two different switches. This page defines the full set with our tokens; the Figma components should be rebuilt to match.</span></p>
 </section>
 
 <section class="ds-section" id="tags">
@@ -351,7 +380,7 @@
     <div><dt>Tag</dt><dd>32px high, padding 8 / 12, radius full, 12 / 16</dd></div>
     <div><dt>Section label</dt><dd>padding 4 / 12, radius 4, Space Mono 12 / 16</dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Open.</strong> Figma has default and hover for the tag. A selected state is used on the screens but is not a variant yet; here it reuses the hover look.</span></p>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Selected tag.</strong> Figma has default and hover for the tag. A selected state is used on the screens but is not a variant yet; here it reuses the hover look.</span></p>
 </section>
 
 <section class="ds-section" id="status">
@@ -376,7 +405,7 @@
     <div><dt>Dot</dt><dd>8px</dd></div>
     <div><dt>Count</dt><dd>20px high</dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Needs a Figma component.</strong> The file has status colour tokens but only one status variant (a green dot), and the badges come from a third-party kit in several sizes. The set here is built on our status tokens. The "info" and "neutral" variants have no tokens yet and use Brand Blue and Navy directly.</span></p>
+  <p class="note note--fix"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg><span><span class="note__tag">Fix in Figma</span><strong>Status and badges need real components.</strong> The file has status colour tokens but only one status variant (a green dot), and the badges come from a third-party kit in several sizes. The set here is built on our status tokens. The "info" and "neutral" variants have no tokens yet and use Brand Blue and Navy directly.</span></p>
 </section>
 
 <section class="ds-section" id="dots">
@@ -387,7 +416,7 @@
   <dl class="spec">
     <div><dt>Dot</dt><dd>8 × 8px, current 20 × 8px, 12px gap</dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Open.</strong> The Figma component uses colours from a third-party kit. Here it is mapped to Navy; the Figma component should be re-linked to our variables.</span></p>
+  <p class="note note--fix"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg><span><span class="note__tag">Fix in Figma</span><strong>Dots use third-party colours.</strong> The Figma component uses colours from a third-party kit. Here it is mapped to Navy; the Figma component should be re-linked to our variables.</span></p>
 </section>
 </div>
 
@@ -445,7 +474,7 @@
     <div><dt>Island</dt><dd>padding 8, 8px gap, 40px buttons, 44px avatar</dd></div>
     <div><dt>Menu</dt><dd>194px wide, padding 12, radius 20, <code>--shadow-default</code></dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Open.</strong> Three things are not settled in Figma: the "My appointments" entry (shown above as a proposal with a calendar icon), a hover state for the island buttons and the avatar, and which header is final, since the file has two Header components (one with "More", one without, and one that shows the wordmark without the mark when signed in).</span></p>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Header details.</strong> Three things are not settled in Figma: the "My appointments" entry (shown above as a proposal with a calendar icon), a hover state for the island buttons and the avatar, and which header is final, since the file has two Header components (one with "More", one without, and one that shows the wordmark without the mark when signed in).</span></p>
 </section>
 
 <section class="ds-section" id="footer">
@@ -476,7 +505,7 @@
     <div><dt>Social button</dt><dd>40px, white at 20%, 18px icon</dd></div>
     <div><dt>Divider</dt><dd>white at 20%</dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><strong>Open.</strong> Link and social hover states are a proposal; Figma has none. The social links and the final list of footer links are waiting for the client.</span></p>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Footer hovers and links.</strong> Link and social hover states are a proposal; Figma has none. The social links and the final list of footer links are waiting for the client.</span></p>
 </section>
 </div>
 
@@ -484,6 +513,11 @@
 <section class="ds-section" id="open">
   <h2>Open items</h2>
   <p>What is not on this page yet, or is on it as a proposal that still needs a decision.</p>
+  <h3>Fix in Figma</h3>
+  <div class="demo"><ol class="jump" id="fix-list"></ol></div>
+  <h3>To decide</h3>
+  <div class="demo"><ol class="jump" id="decide-list"></ol></div>
+  <h3>Everything else</h3>
   <div class="demo">
     <ul class="todo">
       <li><b>Not added yet</b><span>Provider cards, list rows, accordion, country tab with flags, modals, date and time pickers, empty and error states. They exist on the screens but need a clean-up in Figma before they can be documented.</span></li>
