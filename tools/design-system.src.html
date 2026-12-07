@@ -29,6 +29,7 @@
     <li><a href="#links">Links</a></li>
     <li><a href="#tags">Tags and labels</a></li>
     <li><a href="#status">Status and badges</a></li>
+    <li><a href="#feedback">Tooltip and toast</a></li>
     <li><a href="#avatar">Avatar</a></li>
     <li><a href="#dots">Pagination dots</a></li>
     <li><a href="#pagination">Pagination</a></li>
@@ -38,6 +39,7 @@
     <li><a href="#steps">Steps</a></li>
     <li><a href="#search">Search</a></li>
     <li><a href="#dropdown">Dropdown</a></li>
+    <li><a href="#datepicker">Date and time picker</a></li>
     <li><a href="#accordion">Accordion</a></li>
     <li><a href="#cards">Cards</a></li>
     <li><a href="#dialog">Dialog and file upload</a></li>
@@ -322,6 +324,18 @@
   <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Status names.</strong> The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.</span></p>
 </section>
 
+<section class="ds-section" id="feedback">
+  <h2>Tooltip and toast</h2>
+  <p>A tooltip names an icon-only control when someone points at it or reaches it with the keyboard. A toast confirms something that just happened and goes away by itself.</p>
+  <div class="demo"><div class="row row--top" style="gap:48px">
+    <div><span class="cap">Tooltip. Point at a button</span><div class="row" style="gap:16px;padding-top:36px"><span class="h-tip" data-tip="Save provider"><button class="h-iconbtn h-iconbtn--neutral" type="button" aria-label="Save provider">{{i:bookmark}}</button></span><span class="h-tip is-shown" data-tip="Notifications"><button class="h-iconbtn h-iconbtn--neutral" type="button" aria-label="Notifications">{{i:bell}}</button></span></div></div>
+    <div><span class="cap">Toast</span><div class="h-toasts h-toasts--static"><div class="h-toast h-toast--success" role="status"><i>{{i:check}}</i><span>Provider saved</span><button type="button" aria-label="Dismiss">{{i:x}}</button></div><div class="h-toast" role="status"><i>{{i:bell}}</i><span>We sent a new code to your email</span><button type="button" aria-label="Dismiss">{{i:x}}</button></div><div class="h-toast h-toast--error" role="alert"><i>{{i:circle-alert}}</i><span>Could not save. Check your connection and try again</span><button type="button" aria-label="Dismiss">{{i:x}}</button></div></div>
+      <p style="margin-top:16px"><button class="h-btn h-btn--secondary" type="button" data-toast="Provider saved">Show a toast</button></p></div>
+  </div></div>
+  <dl class="spec"><div><dt>Tooltip</dt><dd><code>--navy-900</code>, white 12 / 16, padding 6 / 10, radius 8, 8px above the control. Appears after 0.3s</dd></div><div><dt>Toast</dt><dd>white, radius 16, padding 12 / 16, <code>--shadow-default</code>, 14 / 20, 24px icon circle. Bottom right on desktop, bottom centre on mobile</dd></div><div><dt>Kinds</dt><dd>success green, neutral blue, error red</dd></div><div><dt>Timing</dt><dd>stays 4 seconds, or until dismissed. Errors stay until dismissed</dd></div></dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>New.</strong> Neither is in Figma yet. Both are my proposal from our colours and radii.</span></p>
+</section>
+
 <section class="ds-section" id="avatar">
   <h2>Avatar</h2>
   <p>A person or a clinic, as a photo or as initials when there is no photo.</p>
@@ -421,6 +435,15 @@
     <div><dt>Border</dt><dd><code>--color-border-subtle</code>, focus <code>--color-border-focus</code></dd></div>
     <div><dt>Code cell</dt><dd>52 × 60px, radius 16</dd></div>
   </dl>
+  <h3>Text area</h3>
+  <p>For longer answers, such as a message to a clinic. It grows no wider than the field and can be made taller by the user.</p>
+  <div class="demo"><div class="row row--top" style="gap:24px">
+    <div><span class="cap">Default</span><label class="h-field"><span class="h-field__label">Message <small>Optional</small></span><textarea class="h-input h-input--area" rows="4" placeholder="Tell the clinic what you need help with"></textarea><span class="h-field__hint">Up to 500 characters.</span></label></div>
+    <div><span class="cap">Filled</span><label class="h-field"><span class="h-field__label">Message</span><textarea class="h-input h-input--area" rows="4">I have had knee pain for three weeks and would like a first visit.</textarea><span class="h-field__hint">66 of 500</span></label></div>
+    <div><span class="cap">Error</span><label class="h-field h-field--error"><span class="h-field__label">Message</span><textarea class="h-input h-input--area" rows="4" aria-invalid="true"></textarea><span class="h-field__hint">Write a short message so the clinic knows how to help.</span></label></div>
+  </div></div>
+  <dl class="spec"><div><dt>Text area</dt><dd>radius 16, padding 12 / 16, at least 96px high, 14 / 20. Same borders and states as the text field</dd></div></dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>New.</strong> The text area is not in Figma yet.</span></p>
 </section>
 
 <section class="ds-section" id="steps">
@@ -481,6 +504,17 @@
   <p>The row above search results: dropdowns for place, insurance, specialty and day, then switches for yes or no filters.</p>
   <div class="demo"><div class="h-filters"><div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:briefcase-medical}}<span data-value>All specialties</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:briefcase-medical}}All specialties{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Orthopedics{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Dermatology{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:briefcase-medical}}Dentistry{{i:check}}</li></ul></div><div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:map-pin}}<span data-value>Brooklyn, NY</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:locate-fixed}}Use current location{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:map-pin}}Brooklyn, NY{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:map-pin}}Queens, NY{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:map-pin}}Manhattan, NY{{i:check}}</li></ul></div><div class="h-dropdown" data-dropdown><button class="h-dropdown__trigger" aria-expanded="false" aria-haspopup="listbox">{{i:shield}}<span data-value>All insurance</span>{{i:chevron-down}}</button><ul class="h-menu h-menu--pop" role="listbox" hidden><li class="h-menu__item" role="option" tabindex="-1" aria-selected="true">{{i:shield}}All insurance{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}Aetna{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}Cigna{{i:check}}</li><li class="h-menu__item" role="option" tabindex="-1" aria-selected="false">{{i:shield}}UnitedHealthcare{{i:check}}</li></ul></div><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="false" aria-label="New patients"><i></i></button>New patients</span><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="true" aria-label="Video visits"><i></i></button>Video visits</span></div></div>
   <dl class="spec"><div><dt>Row</dt><dd>12px gap, wraps on small screens</dd></div><div><dt>Reuses</dt><dd>dropdown, switch</dd></div></dl>
+</section>
+
+<section class="ds-section" id="datepicker">
+  <h2>Date and time picker</h2>
+  <p>A month to pick a day from, then the times for that day. Days with no free time cannot be chosen. Click to try it.</p>
+  <div class="demo"><div class="row row--top" style="gap:32px">
+    <div><span class="cap">Month</span><div class="h-cal" data-cal></div></div>
+    <div><span class="cap">Times for the chosen day</span><div class="h-cal__times" data-cal-times></div></div>
+  </div></div>
+  <dl class="spec"><div><dt>Panel</dt><dd>328 wide, padding 16, radius 20, 1px <code>--color-border-subtle</code></dd></div><div><dt>Day</dt><dd>40px circle, 14 / 20. Today has a <code>--blue-600</code> ring, the chosen day is filled <code>--blue-600</code>, unavailable days are <code>--navy-300</code></dd></div><div><dt>Times</dt><dd>the time slot from <a class="h-link" href="#cards">Cards</a>, three in a row</dd></div></dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>New.</strong> Figma has no calendar; the "Any day" filter and "More" on the provider card need one. This is my proposal, built from the date slot colours.</span></p>
 </section>
 
 <section class="ds-section" id="accordion">
@@ -617,8 +651,13 @@
     <div><span class="cap">Upload area. Default</span><div class="h-drop" style="width:320px"><strong>Drop your photo here</strong><span>JPG or PNG · Maximum 5 MB</span><button class="h-btn h-btn--primary" type="button">Choose photo</button></div></div>
     <div><span class="cap">A file is dragged over it</span><div class="h-drop is-over" style="width:320px"><strong>Drop your photo here</strong><span>JPG or PNG · Maximum 5 MB</span><button class="h-btn h-btn--primary" type="button">Choose photo</button></div></div>
   </div></div>
-  <dl class="spec"><div><dt>Dialog</dt><dd>560 wide (960 for settings), radius 24, padding 32, 24px gap, title 24 / 24 weight 500, 32px close button</dd></div><div><dt>Behind it</dt><dd>the page is dimmed</dd></div><div><dt>Upload area</dt><dd>radius 16, padding 40, <code>--blue-50</code> fill, <code>--navy-100</code> border; <code>--blue-600</code> dashed border while a file is over it</dd></div><div><dt>Close</dt><dd>the cross, Cancel, the Esc key, or a click outside</dd></div></dl>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>States not drawn in Figma yet.</strong> The dimmed background, the dragged-over state, upload progress, an uploaded file and an upload error are not on the approved screens. The first two here are my proposal.</span></p>
+  <div class="demo"><div class="row row--top" style="gap:24px">
+    <div><span class="cap">Uploading</span><div class="h-file"><i>{{i:upload}}</i><span><strong>profile-photo.jpg</strong><small>1.2 MB of 2.4 MB</small><span class="h-file__bar"><b style="width:50%"></b></span></span><button type="button" aria-label="Cancel upload">{{i:x}}</button></div></div>
+    <div><span class="cap">Uploaded</span><div class="h-file h-file--done"><i>{{i:check}}</i><span><strong>profile-photo.jpg</strong><small>2.4 MB</small></span><button type="button" aria-label="Remove file">{{i:x}}</button></div></div>
+    <div><span class="cap">Error</span><div class="h-file h-file--error"><i>{{i:circle-alert}}</i><span><strong>scan.tiff</strong><small>This file type is not supported. Use JPG or PNG</small></span><button type="button" aria-label="Remove file">{{i:x}}</button></div></div>
+  </div></div>
+  <dl class="spec"><div><dt>Dialog</dt><dd>560 wide (960 for settings), radius 24, padding 32, 24px gap, title 24 / 24 weight 500, 32px close button</dd></div><div><dt>Behind it</dt><dd>the page is dimmed</dd></div><div><dt>Upload area</dt><dd>radius 16, padding 40, <code>--blue-50</code> fill, <code>--navy-100</code> border; <code>--blue-600</code> dashed border while a file is over it</dd></div><div><dt>File row</dt><dd>320 wide, radius 12, padding 12, 32px icon circle, name 14 / 20, detail 12 / 16, 4px progress bar</dd></div><div><dt>Close</dt><dd>the cross, Cancel, the Esc key, or a click outside</dd></div></dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>States not drawn in Figma yet.</strong> The dimmed background, the dragged-over state, upload progress, an uploaded file and an upload error are not on the approved screens. All of them here are my proposal.</span></p>
 </section>
 
 <section class="ds-section" id="chat">
@@ -718,17 +757,28 @@
     <div class="frame frame--white"><span class="cap">Mobile, 350 wide. Signed out</span>
       <div class="h-header h-header--mobile"><a href="#header"><img class="h-header__mark" src="assets/logo/hospital-mark.svg" alt="Hospital.com" width="32" height="32"></a><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button><button class="h-header__menu" type="button" aria-label="Open menu"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div>
     </div>
+    <div class="frame"><div class="row row--top" style="gap:32px">
+      <div><span class="cap">Menu open, signed out. Try the cross and "More"</span><div class="h-mmenu" data-mmenu>
+        <div class="h-header h-header--mobile"><a href="#header"><img class="h-header__mark" src="assets/logo/hospital-mark.svg" alt="Hospital.com" width="32" height="32"></a><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button><button class="h-header__menu" type="button" aria-label="Close menu" aria-expanded="true" data-mmenu-toggle>{{i:x}}</button></div></div>
+        <div class="h-mmenu__panel"><nav aria-label="Example: mobile menu"><a href="#header">Find care</a><a href="#header">Global care</a><a href="#header">For providers</a><button type="button" aria-expanded="false" data-mmenu-more>More{{i:chevron-down}}</button><div class="h-mmenu__sub"><div><a href="#header">About</a><a href="#header">Blog</a><a href="#header">Careers</a><a href="#header">Contact</a></div></div></nav><a class="h-btn h-btn--secondary" href="#header">Sign in</a></div>
+      </div></div>
+      <div><span class="cap">Menu open, signed in</span><div class="h-mmenu" data-mmenu>
+        <div class="h-header h-header--mobile"><a href="#header"><img class="h-header__mark" src="assets/logo/hospital-mark.svg" alt="Hospital.com" width="32" height="32"></a><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button><button class="h-header__menu" type="button" aria-label="Close menu" aria-expanded="true" data-mmenu-toggle>{{i:x}}</button></div></div>
+        <div class="h-mmenu__panel"><nav aria-label="Example: mobile menu"><a href="#header">Find care</a><a href="#header">Global care</a><a href="#header">For providers</a><button type="button" aria-expanded="false" data-mmenu-more>More{{i:chevron-down}}</button><div class="h-mmenu__sub"><div><a href="#header">About</a><a href="#header">Blog</a><a href="#header">Careers</a><a href="#header">Contact</a></div></div></nav><div class="h-mmenu__acct"><div class="h-mmenu__id"><span class="h-av h-av--40" aria-hidden="true">{{i:user}}</span><span><strong>Alex Morgan</strong><small>Personal account</small></span></div><a href="#header">{{i:bookmark}}Saved providers</a><a href="#header">{{i:calendar}}My appointments</a><a href="#header">{{i:log-out}}Sign out</a></div></div>
+      </div></div>
+    </div></div>
   </div>
   </div>
   <dl class="spec">
     <div><dt>Desktop bar</dt><dd>76px high, padding 16 / 24, radius full, <code>--color-surface-subtle</code> (white on a grey page)</dd></div>
     <div><dt>Tablet bar</dt><dd>944 x 64, padding 0 / 24, no "More"</dd></div>
     <div><dt>Mobile bar</dt><dd>350 x 64, padding 0 / 16 / 0 / 24, 32px mark, 44px menu button</dd></div>
+    <div><dt>Mobile menu</dt><dd>opens under the bar: 350 wide, padding 24, radius 20. Links 20 / 28. Signed in it adds the account, Saved providers, My appointments and Sign out; signed out a Sign in button. "More" opens in place</dd></div>
     <div><dt>Logo</dt><dd>28px high</dd></div>
     <div><dt>Links</dt><dd>14 / 20, 32px gap, hover <code>--color-text-brand</code></dd></div>
     <div><dt>Account controls</dt><dd>outside the bar, 24px to its right. Padding 8, 8px gap, 40px buttons, always three items</dd></div>
   </dl>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Header details.</strong> The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: how the account controls show on tablet and mobile when signed in (the Figma tablet and mobile headers only exist signed out), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).</span></p>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Header details.</strong> The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: how the account controls show on tablet when signed in (on mobile they live in the menu), whether "More" in the mobile menu opens in place as shown here (my proposal), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).</span></p>
 </section>
 
 <section class="ds-section" id="footer">

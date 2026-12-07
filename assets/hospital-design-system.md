@@ -339,6 +339,17 @@ Status pills describe the state of a profile, an appointment or a request. Use t
 
 > **To decide: Status names.** The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.
 
+### Tooltip and toast
+
+A tooltip names an icon-only control when someone points at it or reaches it with the keyboard. A toast confirms something that just happened and goes away by itself.
+
+- **Tooltip:** --navy-900, white 12 / 16, padding 6 / 10, radius 8, 8px above the control. Appears after 0.3s
+- **Toast:** white, radius 16, padding 12 / 16, --shadow-default, 14 / 20, 24px icon circle. Bottom right on desktop, bottom centre on mobile
+- **Kinds:** success green, neutral blue, error red
+- **Timing:** stays 4 seconds, or until dismissed. Errors stay until dismissed
+
+> **To decide: New.** Neither is in Figma yet. Both are my proposal from our colours and radii.
+
 ### Avatar
 
 A person or a clinic, as a photo or as initials when there is no photo.
@@ -388,6 +399,9 @@ Label above, fully rounded field. Helper or error text sits under the field.
 - **Label:** 14 / 18, --color-text-heading
 - **Border:** --color-border-subtle, focus --color-border-focus
 - **Code cell:** 52 × 60px, radius 16
+- **Text area:** radius 16, padding 12 / 16, at least 96px high, 14 / 20. Same borders and states as the text field
+
+> **To decide: New.** The text area is not in Figma yet.
 
 ### Steps
 
@@ -418,6 +432,16 @@ Filter triggers above search results: specialty, location, insurance.
 - **Item:** 44px high, padding 12, radius 8, 4px gap between items
 - **Row:** 12px gap, wraps on small screens
 - **Reuses:** dropdown, switch
+
+### Date and time picker
+
+A month to pick a day from, then the times for that day. Days with no free time cannot be chosen. Click to try it.
+
+- **Panel:** 328 wide, padding 16, radius 20, 1px --color-border-subtle
+- **Day:** 40px circle, 14 / 20. Today has a --blue-600 ring, the chosen day is filled --blue-600, unavailable days are --navy-300
+- **Times:** the time slot from Cards, three in a row
+
+> **To decide: New.** Figma has no calendar; the "Any day" filter and "More" on the provider card need one. This is my proposal, built from the date slot colours.
 
 ### Accordion
 
@@ -464,9 +488,10 @@ A dialog sits over the page for one focused task. This one changes the profile p
 - **Dialog:** 560 wide (960 for settings), radius 24, padding 32, 24px gap, title 24 / 24 weight 500, 32px close button
 - **Behind it:** the page is dimmed
 - **Upload area:** radius 16, padding 40, --blue-50 fill, --navy-100 border; --blue-600 dashed border while a file is over it
+- **File row:** 320 wide, radius 12, padding 12, 32px icon circle, name 14 / 20, detail 12 / 16, 4px progress bar
 - **Close:** the cross, Cancel, the Esc key, or a click outside
 
-> **To decide: States not drawn in Figma yet.** The dimmed background, the dragged-over state, upload progress, an uploaded file and an upload error are not on the approved screens. The first two here are my proposal.
+> **To decide: States not drawn in Figma yet.** The dimmed background, the dragged-over state, upload progress, an uploaded file and an upload error are not on the approved screens. All of them here are my proposal.
 
 ### AI chat
 
@@ -501,11 +526,12 @@ A floating pill at the top of every page. Signed out it holds Sign in and Search
 - **Desktop bar:** 76px high, padding 16 / 24, radius full, --color-surface-subtle (white on a grey page)
 - **Tablet bar:** 944 x 64, padding 0 / 24, no "More"
 - **Mobile bar:** 350 x 64, padding 0 / 16 / 0 / 24, 32px mark, 44px menu button
+- **Mobile menu:** opens under the bar: 350 wide, padding 24, radius 20. Links 20 / 28. Signed in it adds the account, Saved providers, My appointments and Sign out; signed out a Sign in button. "More" opens in place
 - **Logo:** 28px high
 - **Links:** 14 / 20, 32px gap, hover --color-text-brand
 - **Account controls:** outside the bar, 24px to its right. Padding 8, 8px gap, 40px buttons, always three items
 
-> **To decide: Header details.** The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: how the account controls show on tablet and mobile when signed in (the Figma tablet and mobile headers only exist signed out), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).
+> **To decide: Header details.** The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: how the account controls show on tablet when signed in (on mobile they live in the menu), whether "More" in the mobile menu opens in place as shown here (my proposal), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).
 
 ### Footer
 
