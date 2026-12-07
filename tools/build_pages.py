@@ -86,11 +86,11 @@ md += ["## Files", "", "- `assets/tokens.css`: all tokens as CSS custom properti
 # ---- Assets page: galleries are built from whatever is in assets/photos/<group>/
 GROUPS = [("patients", "Patients", "Licensed stock portraits of everyday people for patient cards, reviews and call-to-action sections."),
           ("doctors", "Doctors", "Licensed stock portraits of doctors for provider cards and profiles."),
-          ("cities", "Cities and destinations", "City photos already used on the Global care pages in Figma: Cancún, Mexico City, Guadalajara and Puerto Vallarta."),
+          ("cities", "Cities and destinations", "Mexican city and coast photos for the Global care pages: Mexico City, Cancún, Puerto Vallarta, Guadalajara, Tulum and Baja California."),
           ("logos-insurers", "Insurer logos", "Example logos used in the design.")]
 import zipfile
 GROUP_NOTES = {
-  "cities": '<p class="note">{{i:triangle-alert}}<span><span class="note__tag">To check</span><strong>Source and size.</strong> These four are taken from the Figma file as they are. Cancún is 2400 px wide; Mexico City, Guadalajara and Puerto Vallarta are 626 px previews. I could not confirm the stock licence for any of them, so the originals still need to be found and downloaded from the stock account. The older Tijuana, Los Algodones and wireframe hero images are left out because they look AI-generated.</span></p>',
+  "cities": '<p class="note">{{i:triangle-alert}}<span><span class="note__tag">To check</span><strong>Source and size.</strong> Photos 05 to 12 are licensed stock, not AI-generated, at full size (3000 px). Photos 01 to 04 are taken from the Figma file as they are: Cancún is 2400 px wide, the other three are 626 px previews, and their stock licence is not confirmed, so replace them or find the originals before launch.</span></p>',
   "logos-insurers": '<p class="note note--fix">{{i:triangle-alert}}<span><span class="note__tag">From the client</span><strong>Placeholder logos.</strong> These logos were copied from zocdoc.com as examples. The client needs to send the real insurer list, the official logo files and confirm permission to show them.</span></p>'}
 parts, everything = [], []
 for key, title, lead in GROUPS:
