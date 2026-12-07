@@ -44,7 +44,7 @@ op = (root / "tools/open-items.src.html").read_text().replace("{{head}}", HEAD)
 op = re.sub(r"\{\{topbar:([\w-]+)\}\}", lambda m: topbar(m.group(1)), op)
 op = op.replace("{{jump:fix}}", "\n".join(found["fix"])).replace("{{jump:decide}}", "\n".join(found["decide"]))
 (root / "open-items.html").write_text(re.sub(r"\{\{i:([\w-]+)\}\}", icon, op))
-for name in ("index", "gradient", "illustrations"):
+for name in ("index", "gradient"):
     p = root / f"{name}.html"; s = p.read_text()
     s = re.sub(r'<header class="topbar">.*?</header>', lambda m: topbar(name), s, flags=re.S)
     s = re.sub(r'<link rel="icon".*?<meta name="twitter:card"[^>]*>\n', "", s, flags=re.S)
@@ -83,18 +83,21 @@ md += ["## Files", "", "- `assets/tokens.css`: all tokens as CSS custom properti
 # ---- Assets page: galleries are built from whatever is in assets/photos/<group>/
 GROUPS = [("patients", "Patients", "Licensed stock portraits of everyday people for patient cards, reviews and call-to-action sections."),
           ("doctors", "Doctors", "Licensed stock portraits of doctors for provider cards and profiles."),
-          ("cities", "Cities and destinations", "City and destination photos for the Global care pages.")]
+          ("cities", "Cities and destinations", "City and destination photos for the Global care pages. Only licensed stock will be added here."),
+          ("logos-insurers", "Insurer logos", "Example logos used in the design. The final list and permission to use them come from the client.")]
 import zipfile
 parts, everything = [], []
 for key, title, lead in GROUPS:
-    files = sorted(f for f in (root / "assets/photos" / key).iterdir() if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
-    everything += [(key, f) for f in files]
+    base = "assets" if key.startswith("logos") else "assets/photos"
+    files = sorted(f for f in (root / base / key).iterdir() if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
+    if not key.startswith('logos'): everything += [(key, f) for f in files]
     if files:
-        with zipfile.ZipFile(root / f"assets/photos/hospital-{key}.zip", "w", zipfile.ZIP_STORED) as z:
+        files = [f for f in files if not f.name.startswith('hospital-')]
+        with zipfile.ZipFile(root / f"{base}/hospital-{key}.zip", "w", zipfile.ZIP_STORED) as z:
             for f in files: z.write(f, f"{key}/{f.name}")
-        cells = "".join(f'<figure><a href="assets/photos/{key}/{f.name}" download><img src="assets/photos/{key}/{f.name}" alt="" loading="lazy"></a><figcaption>{f.stem.replace("-", " ")}</figcaption></figure>' for f in files)
-        head = f'<div class="ds-section__head"><div><h2>{title}</h2><p>{lead} {len(files)} photos.</p></div><a class="h-btn h-btn--secondary" href="assets/photos/hospital-{key}.zip" download>{icon_html("download")}Download {title.lower()}</a></div>'
-        body = f'<div class="demo"><div class="gallery">{cells}</div></div>'
+        cells = "".join(f'<figure><a href="{base}/{key}/{f.name}" download><img src="{base}/{key}/{f.name}" alt="" loading="lazy"></a><figcaption>{f.stem.replace("-", " ")}</figcaption></figure>' for f in files)
+        head = f'<div class="ds-section__head"><div><h2>{title}</h2><p>{lead} {len(files)} photos.</p></div><a class="h-btn h-btn--secondary" href="{base}/hospital-{key}.zip" download>{icon_html("download")}Download {title.lower()}</a></div>'
+        body = f'<div class="demo"><div class="gallery{" gallery--logos" if key.startswith("logos") else ""}">{cells}</div></div>'
     else:
         head = f'<h2>{title}</h2><p>{lead}</p>'
         body = '<div class="demo empty"><p><b>No files here yet.</b> Photos placed in <code>assets/photos/' + key + '/</code> appear on this page after the next build.</p></div>'
@@ -107,4 +110,15 @@ if everything:
 ap = (root / "tools/assets.src.html").read_text().replace("{{head}}", HEAD).replace("{{groups}}", "\n".join(parts)).replace("{{download_all}}", all_btn)
 ap = re.sub(r"\{\{topbar:([\w-]+)\}\}", lambda m: topbar(m.group(1)), ap)
 (root / "assets.html").write_text(re.sub(r"\{\{i:([\w-]+)\}\}", icon, ap))
+
+# ---- Illustrations page
+def gal(folder):
+    fs = sorted((root / folder).glob("*.png"))
+    return "".join(f'<figure><a href="{folder}/{f.name}" download><img src="{folder}/{f.name}" alt="{f.stem.replace("-", " ")}" loading="lazy" width="800" height="600"></a><figcaption>{f.stem.replace("-", " ").capitalize()}</figcaption></figure>' for f in fs), fs
+ok, okf = gal("assets/illustrations"); rv, rvf = gal("assets/illustrations/review")
+with zipfile.ZipFile(root / "assets/illustrations/hospital-illustrations.zip", "w", zipfile.ZIP_STORED) as z:
+    for f in okf + rvf: z.write(f, f"illustrations/{f.name}")
+il = (root / "tools/illustrations.src.html").read_text().replace("{{head}}", HEAD).replace("{{approved}}", ok).replace("{{review}}", rv)
+il = re.sub(r"\{\{topbar:([\w-]+)\}\}", lambda m: topbar(m.group(1)), il)
+(root / "illustrations.html").write_text(re.sub(r"\{\{i:([\w-]+)\}\}", icon, il))
 print("built")
