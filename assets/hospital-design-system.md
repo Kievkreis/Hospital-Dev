@@ -275,8 +275,6 @@ Aspekta carries all reading text and headings. Space Mono is only for short uppe
 
 - **Button and link label:** Aspekta 400, 14 / 20
 
-> **Fix in Figma: The typography board shows a different scale than the screens.** Where: page "Typography", frame "DS / Typography System". A developer who reads the board gets other sizes than the ones applied on the screens. This page follows the text styles applied on the screens.
-
 ### Spacing, radius, elevation
 
 Spacing runs on a 4px base. Controls are fully rounded, menus and cards use 16 to 24.
