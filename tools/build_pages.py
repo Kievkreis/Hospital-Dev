@@ -95,7 +95,7 @@ for key, title, lead in GROUPS:
         files = [f for f in files if not f.name.startswith('hospital-')]
         with zipfile.ZipFile(root / f"{base}/hospital-{key}.zip", "w", zipfile.ZIP_STORED) as z:
             for f in files: z.write(f, f"{key}/{f.name}")
-        cells = "".join(f'<figure><a href="{base}/{key}/{f.name}" download><img src="{base}/{key}/{f.name}" alt="" loading="lazy"></a><figcaption>{f.stem.replace("-", " ")}</figcaption></figure>' for f in files)
+        cells = "".join(f'<figure><a href="{base}/{key}/{f.name}" download><img src="{(base + "/thumbs") if base.endswith("photos") else base}/{key}/{f.name}" alt="" loading="lazy"></a><figcaption>{f.stem.replace("-", " ")}</figcaption></figure>' for f in files)
         head = f'<div class="ds-section__head"><div><h2>{title}</h2><p>{lead} {len(files)} photos.</p></div><a class="h-btn h-btn--secondary" href="{base}/hospital-{key}.zip" download>{icon_html("download")}Download {title.lower()}</a></div>'
         body = f'<div class="demo"><div class="gallery{" gallery--logos" if key.startswith("logos") else ""}">{cells}</div></div>'
     else:
