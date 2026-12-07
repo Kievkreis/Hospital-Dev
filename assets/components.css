@@ -345,3 +345,9 @@
 .h-review__when { display: block; font: 400 13px/18px var(--font-sans); color: var(--color-text-muted); }
 .h-review__who .h-verified { margin-left: auto; }
 .h-provider__head .h-provider__save, .h-clinic__media .h-clinic__save { position: absolute; }
+.h-seg[data-m-seg] { position: relative; }
+.h-seg__pill { position: absolute; left: 0; top: 4px; height: 36px; border-radius: var(--radius-full); background: #fff; box-shadow: var(--shadow-light); pointer-events: none; will-change: transform, width; }
+.h-seg[data-m-seg] button { position: relative; }
+.h-seg[data-m-seg] button[aria-pressed="true"] { background: none; box-shadow: none; }
+.h-seg--light { background: #fff; }
+.h-seg--light .h-seg__pill { background: var(--navy-50); box-shadow: none; }

@@ -362,6 +362,8 @@ Checkbox for several choices, radio for one of a set, switch for a setting that 
 - **Checkbox, radio:** 20 × 20px, checkbox radius 6
 - **Switch:** 36 × 20px, 12px knob
 - **Label:** 14 / 20, 8px gap
+- **Track:** 44 high, 4px padding, radius full, --navy-50
+- **Option:** 36 high, 14 / 20; selected sits on a white pill with --shadow-light
 
 ### Tags and labels
 

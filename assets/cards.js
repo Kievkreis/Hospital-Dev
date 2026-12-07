@@ -6,7 +6,6 @@ document.querySelectorAll("[data-provider]").forEach(card => {
   const sync = () => { times.hidden = !day; foot.hidden = !(day && time); if (day && time) book.textContent = `Book ${day}, ${time}`; };
   days.addEventListener("click", e => { const b = e.target.closest(".h-slot"); if (!b || b.disabled) return; press(days, b); day = b.dataset.day; time = null; press(times, null); sync(); });
   times.addEventListener("click", e => { const b = e.target.closest(".h-slot"); if (!b) return; press(times, b); time = b.textContent.trim(); sync(); });
-  card.querySelectorAll(".h-seg").forEach(seg => seg.addEventListener("click", e => { const b = e.target.closest("button"); if (b) seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }));
   card.querySelectorAll(".h-slot[aria-pressed='true']").forEach(b => { if (b.dataset.day) day = b.dataset.day; else time = b.textContent.trim(); });
   sync();
 });

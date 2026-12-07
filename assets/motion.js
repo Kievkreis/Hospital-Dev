@@ -231,4 +231,15 @@
     });
   });
   document.querySelectorAll("[data-m-bell-ring]").forEach(b => b.addEventListener("click", () => { const t = document.querySelector(b.dataset.mBellRing); if (t && t.ring) t.ring(); }));
+  /* Segmented control (In person / Video visit): the white pill slides to the chosen option; its leading edge is stiff and the trailing edge lags, so it stretches on the way. */
+  document.querySelectorAll("[data-m-seg]").forEach(el => {
+    const pill = el.querySelector(".h-seg__pill"), btns = [...el.querySelectorAll("button")];
+    let sel = Math.max(0, btns.findIndex(b => b.getAttribute("aria-pressed") === "true"));
+    const L = S(0), R = S(0); let ready = false;
+    const box = i => [btns[i].offsetLeft, btns[i].offsetLeft + btns[i].offsetWidth];
+    const go = (i, jump) => { const [l, r] = box(i), dir = Math.sign(l - L.t); if (dir > 0) { tune(L, 170, 17); tune(R, 640, 38); } else if (dir < 0) { tune(L, 640, 38); tune(R, 170, 17); } L.t = l; R.t = r; if (jump) { L.x = l; R.x = r; L.v = R.v = 0; } };
+    btns.forEach((b, i) => b.addEventListener("click", () => { sel = i; btns.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); go(i); }));
+    new ResizeObserver(() => { if (el.offsetWidth) { go(sel, true); ready = true; } }).observe(el);
+    comps.push({ frame: dt => { step(L, dt); step(R, dt); }, render() { if (!ready) return; const l = Math.min(L.x, R.x), w = Math.max(Math.abs(R.x - L.x), 24); pill.style.width = w + "px"; pill.style.transform = `translateX(${l}px)`; } });
+  });
 })();
