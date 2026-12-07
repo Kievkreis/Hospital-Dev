@@ -83,3 +83,7 @@ document.querySelectorAll("[data-cal]").forEach(cal => { const times = document.
     if (times) { const label = sel ? new Date(d.getFullYear(), d.getMonth(), sel).toLocaleString("en-US", { weekday: "long", month: "long", day: "numeric" }) : "Choose a day"; times.innerHTML = "<p>" + label + "</p>" + (sel ? ["08:00 AM", "08:30 AM", "09:00 AM", "10:30 AM", "11:00 AM", "12:30 PM"].map(t => '<button class="h-slot h-slot--time" type="button" aria-pressed="false">' + t + "</button>").join("") : ""); } };
   cal.addEventListener("click", e => { const st = e.target.closest("[data-step]"), dy = e.target.closest("[data-day]"); if (st && !st.disabled) { off += +st.dataset.step; sel = 0; draw(); } else if (dy && !dy.disabled) { sel = +dy.dataset.day; draw(); } });
   if (times) times.addEventListener("click", e => { const b = e.target.closest(".h-slot"); if (b) times.querySelectorAll(".h-slot").forEach(x => x.setAttribute("aria-pressed", x === b)); }); draw(); });
+
+/* Review: arrows step through the quotes and wrap around; the counter follows. */
+document.querySelectorAll("[data-review]").forEach(r => { const slides = [...r.querySelectorAll(".h-review__slide")], count = r.querySelector(".h-review__count"); let i = 0; const pad = n => String(n).padStart(2, "0");
+  r.addEventListener("click", e => { const b = e.target.closest("button[data-dir]"); if (!b) return; i = (i + +b.dataset.dir + slides.length) % slides.length; slides.forEach((s, k) => { s.hidden = k !== i; }); count.textContent = pad(i + 1) + " / " + pad(slides.length); }); });

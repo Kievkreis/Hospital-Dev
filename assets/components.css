@@ -720,3 +720,28 @@ textarea.h-input--area { display: block; height: auto; min-height: 96px; padding
 .h-header .m-island.m-island--solo { padding: 0; margin-right: -8px; background: none; }
 .h-header .m-island.m-island--solo button { width: 44px; height: 44px; }
 .h-seg button:disabled { color: var(--navy-300); cursor: not-allowed; }
+
+/* Review: one provider quote at a time, with a counter and arrows (For providers page) */
+.h-review { max-width: 800px; }
+.h-review__card { display: grid; padding: 40px; background: color-mix(in srgb, var(--blue-50) 50%, #fff); }
+.h-review__slide { grid-area: 1 / 1; display: grid; gap: 32px; align-content: start; margin: 0; animation: h-review-in .45s var(--ease-out, ease-out) both; }
+.h-review__slide[hidden] { display: none; }
+@keyframes h-review-in { from { opacity: 0; transform: translateY(8px); } }
+.h-review__mark { height: 40px; font: 250 64px/83px var(--font-sans); color: var(--blue-500, #3c74f7); }
+.h-review blockquote { margin: 0; font: 250 32px/36px var(--font-sans); color: var(--navy-700); text-wrap: pretty; }
+.h-review figcaption { display: flex; align-items: center; gap: 16px; }
+.h-review figcaption img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.h-review figcaption strong { display: block; font: 500 16px/21px var(--font-sans); color: var(--navy-700); }
+.h-review figcaption small { display: block; margin-top: 4px; font: 400 14px/18px var(--font-sans); color: var(--color-text-muted); }
+.h-review__nav { display: flex; align-items: center; justify-content: space-between; margin-top: 32px; }
+.h-review__count { font: 400 12px/16px var(--font-mono, "Space Mono", monospace); letter-spacing: .08em; color: var(--navy-600); }
+.h-review__arrows { display: flex; gap: 16px; }
+.h-review__arrows button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #f5f5f5; color: var(--navy-900); cursor: pointer; transition: background .2s ease-out, transform .45s var(--ease-spring, ease-out); }
+.h-review__arrows button:hover { background: var(--navy-100); }
+.h-review__arrows button.is-next { background: var(--navy-900); color: #fff; }
+.h-review__arrows button.is-next:hover { background: var(--navy-700); }
+.h-review__arrows button:active { transform: scale(.94); }
+.h-review__arrows button:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.h-review__arrows .h-icon { width: 16px; height: 16px; }
+@media (max-width: 700px) { .h-review__card { padding: 24px; } .h-review blockquote { font-size: 24px; line-height: 32px; } }
+@media (prefers-reduced-motion: reduce) { .h-review__slide { animation: none; } }

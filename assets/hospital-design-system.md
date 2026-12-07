@@ -482,12 +482,18 @@ Cards, from the smallest up to the full provider card. The parts they share, the
 - **Text:** Name 16 / 24. Every detail row is 12 / 16 with a 12px icon and a 6px gap, so the rating star sits in the same column as the other icons
 - **Slots:** Date slot 44 high, time slot 36 high, 12px gap, six in a row, five on tablet. On mobile the days are one row that scrolls sideways
 - **Reuses:** date slot, rating, tag, link, verified, save button, segmented control, primary button
+- **Card:** 800 wide, padding 40, 32px gap, --blue-50 at 50%, square corners
+- **Quote:** 32 / 36, weight 250, --navy-700. Quote mark 64px, --blue-500
+- **Author:** 48px round photo, name 16 / 21 weight 500, role 14 / 18 --color-text-muted
+- **Controls:** counter in Space Mono 12; 48px round arrows, previous light grey, next --navy-900
 - **Card:** 384 wide, radius 32, padding 24, 24px gap. Cards in a row are the same height; the button sits at the bottom
 - **Price:** 40 / 52, --blue-600 on the highlighted plan
 - **Features:** 16 / 24, 20px mark: tick on --blue-50 when included, dash on grey when not
 - **Label:** Space Mono 12, --navy-900 fill, radius 4
 
-> **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the review card (its design is coming separately), the wide card on the provider profile and the map card. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
+> **To decide: Sample content.** The first review is the one on the Figma screen; the other two are placeholders until the client sends real reviews. The fade between reviews is my proposal.
+
+> **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the wide card on the provider profile and the map card. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
 
 ### Breadcrumb
 
