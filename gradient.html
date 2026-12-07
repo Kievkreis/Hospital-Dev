@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated gradient · Hospital.com dev handoff</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; margin-top: 40px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  .stage { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; display: grid; place-items: center; }
+  .panel-controls { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; display: grid; gap: 20px; position: sticky; top: 88px; }
+  .panel-controls label { display: grid; gap: 6px; font-size: 14px; }
+  .panel-controls .row { display: flex; justify-content: space-between; }
+  .panel-controls output { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .panel-controls input[type=range] { width: 100%; accent-color: var(--blue-600); }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .swatches label { font-size: 11px; color: var(--muted); text-align: center; }
+  .swatches input { width: 100%; height: 36px; border: 1px solid var(--border); border-radius: 8px; padding: 2px; background: #fff; cursor: pointer; }
+  .check { display: flex !important; grid-template-columns: none; align-items: center; gap: 8px; }
+  .actions { display: grid; gap: 8px; }
+  .status { font-size: 13px; color: var(--muted); min-height: 1.4em; margin: 0; }
+  pre { background: var(--navy-900); color: #e6ebff; border-radius: 16px; padding: 20px; overflow: auto; font: 12px/1.6 var(--mono); max-height: 420px; margin: 16px 0 0; }
+  details { margin-top: 32px; }
+  summary { cursor: pointer; font-size: 15px; color: var(--blue-700); }
+</style>
+<style id="gradient-css"></style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./">hospital<span>.com</span> · dev handoff</a>
+  <nav aria-label="Sections">
+    <a href="./">Overview</a>
+    <a href="gradient.html" aria-current="page">Gradient</a>
+    <a href="design-system.html">Design system</a>
+    <a href="illustrations.html">Illustrations</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow">Login · slider background</div>
+  <h1>Animated gradient in code</h1>
+  <p class="lead">Seven blurred shapes drift slowly over a light blue base. Only <code>transform</code> is animated, so it runs on the GPU and loads instantly, unlike a video. Adjust it, then download the exact code you see.</p>
+
+  <div class="layout">
+    <div class="stage">
+      <div class="gradient-panel" id="panel">
+        <span class="blob pink"></span><span class="blob orange"></span><span class="blob cyan"></span>
+        <span class="blob blue"></span><span class="blob peri"></span><span class="blob coral"></span><span class="blob yellow"></span>
+        <div class="gp-content">
+          <div class="gp-glass">
+            <div class="gp-field">Orthopedics near me</div>
+            <div class="gp-chips"><span>Brooklyn, NY</span><span>Orthopedics</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="panel-controls" id="controls" aria-label="Gradient settings">
+      <label><span class="row">Speed <output id="o-speed"></output></span>
+        <input type="range" id="speed" min="6" max="40" step="1" value="18"></label>
+      <label><span class="row">Blur <output id="o-blur"></output></span>
+        <input type="range" id="blur" min="15" max="90" step="1" value="38"></label>
+      <label><span class="row">Movement <output id="o-move"></output></span>
+        <input type="range" id="move" min="0" max="20" step="1" value="10"></label>
+      <div>
+        <div style="font-size:14px;margin-bottom:8px">Colours</div>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="grain" checked> Grain overlay</label>
+      <label class="check"><input type="checkbox" id="pause"> Pause</label>
+      <div class="actions">
+        <button class="btn primary" type="button" id="download">Download HTML</button>
+        <button class="btn secondary" type="button" id="copy">Copy CSS</button>
+        <button class="btn secondary" type="button" id="reset">Reset</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <details>
+    <summary>Show the CSS</summary>
+    <pre id="code"></pre>
+  </details>
+</main>
+
+<script>
+(function () {
+  var DEFAULTS = {
+    speed: 18, blur: 38, move: 10, grain: true,
+    colors: { base: '#a9d1fb', orange: '#f6ae3c', pink: '#f7cfcf', cyan: '#7fd4fa',
+              blue: '#3d84f5', peri: '#6a93ff', coral: '#f29a86', yellow: '#f9d58a' }
+  };
+  var state = JSON.parse(JSON.stringify(DEFAULTS));
+  var $ = function (id) { return document.getElementById(id); };
+
+  function css(s) {
+    var m = s.move, c = s.colors;
+    return [
+'/* Hospital.com animated gradient. Generated on the dev handoff page. */',
+'.gradient-panel {',
+'  --g-base: ' + c.base + '; --g-orange: ' + c.orange + '; --g-pink: ' + c.pink + '; --g-cyan: ' + c.cyan + ';',
+'  --g-blue: ' + c.blue + '; --g-peri: ' + c.peri + '; --g-coral: ' + c.coral + '; --g-yellow: ' + c.yellow + ';',
+'  --g-speed: ' + s.speed + 's; --g-blur: ' + s.blur + 'px;',
+'  position: relative; overflow: hidden; isolation: isolate;',
+'  width: min(696px, 100%); aspect-ratio: 696 / 860; border-radius: 40px; background: var(--g-base);',
+'}',
+'.gradient-panel .blob {',
+'  position: absolute; border-radius: 50%; filter: blur(var(--g-blur));',
+'  will-change: transform; animation: g-sway var(--g-speed) ease-in-out infinite alternate;',
+'}',
+'.gradient-panel .orange { width: 34%; height: 46%; left: -14%; top: 22%; background: var(--g-orange); }',
+'.gradient-panel .pink   { width: 30%; height: 22%; left: -8%; top: -6%; background: var(--g-pink); animation-name: g-sway-b; animation-duration: calc(var(--g-speed) * 1.4); }',
+'.gradient-panel .cyan   { width: 52%; height: 42%; left: 22%; top: 14%; background: var(--g-cyan); animation-name: g-sway-b; animation-duration: calc(var(--g-speed) * 1.2); }',
+'.gradient-panel .blue   { width: 62%; height: 44%; left: 26%; top: 62%; background: var(--g-blue); animation-name: g-sway-c; }',
+'.gradient-panel .peri   { width: 36%; height: 30%; right: -10%; top: -10%; background: var(--g-peri); animation-name: g-sway-c; animation-duration: calc(var(--g-speed) * 1.5); }',
+'.gradient-panel .coral  { width: 22%; height: 34%; right: -14%; top: 54%; background: var(--g-coral); animation-duration: calc(var(--g-speed) * 1.3); }',
+'.gradient-panel .yellow { width: 26%; height: 22%; right: -8%; bottom: -8%; background: var(--g-yellow); animation-name: g-sway-b; }',
+'@keyframes g-sway   { from { transform: translate3d(0,0,0) scale(1); }    to { transform: translate3d(' + m + '%, ' + (m * 0.8) + '%, 0) scale(1.12); } }',
+'@keyframes g-sway-b { from { transform: translate3d(0,0,0) scale(1.06); } to { transform: translate3d(-' + (m * 0.8) + '%, ' + m + '%, 0) scale(.96); } }',
+'@keyframes g-sway-c { from { transform: translate3d(0,0,0) scale(1); }    to { transform: translate3d(-' + (m * 0.9) + '%, -' + (m * 0.8) + '%, 0) scale(1.14); } }',
+s.grain ? [
+'.gradient-panel::after {',
+'  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .10; mix-blend-mode: soft-light;',
+'  background-image: url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'160\' height=\'160\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'.9\' numOctaves=\'2\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\' opacity=\'.5\'/%3E%3C/svg%3E");',
+'}'].join('\n') : '',
+'@media (prefers-reduced-motion: reduce) { .gradient-panel .blob { animation: none; } }',
+'',
+'/* Example content on top of the gradient (optional) */',
+'.gradient-panel .gp-content { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; }',
+'.gp-glass { width: 70%; padding: 22px; border-radius: 22px; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }',
+'.gp-field { background: #fff; border-radius: 999px; padding: 16px 22px; color: #2b47cc; font-size: 15px; }',
+'.gp-chips { display: flex; gap: 10px; margin-top: 12px; }',
+'.gp-chips span { background: #fff; border-radius: 999px; padding: 9px 16px; color: #1f3fc4; font-size: 13px; }'
+    ].filter(Boolean).join('\n');
+  }
+
+  var MARKUP = '<div class="gradient-panel">\n  <span class="blob pink"></span><span class="blob orange"></span><span class="blob cyan"></span>\n  <span class="blob blue"></span><span class="blob peri"></span><span class="blob coral"></span><span class="blob yellow"></span>\n  <div class="gp-content">\n    <div class="gp-glass">\n      <div class="gp-field">Orthopedics near me</div>\n      <div class="gp-chips"><span>Brooklyn, NY</span><span>Orthopedics</span></div>\n    </div>\n  </div>\n</div>';
+
+  function render() {
+    var out = css(state);
+    $('gradient-css').textContent = out;
+    $('code').textContent = out + '\n\n/* HTML */\n' + MARKUP;
+    $('o-speed').textContent = state.speed + 's';
+    $('o-blur').textContent = state.blur + 'px';
+    $('o-move').textContent = state.move + '%';
+  }
+
+  function buildSwatches() {
+    var box = $('swatches'); box.innerHTML = '';
+    Object.keys(state.colors).forEach(function (k) {
+      var l = document.createElement('label');
+      var i = document.createElement('input'); i.type = 'color'; i.value = state.colors[k];
+      i.addEventListener('input', function () { state.colors[k] = i.value; render(); });
+      l.appendChild(i); l.appendChild(document.createTextNode(k)); box.appendChild(l);
+    });
+  }
+
+  function say(t) { $('status').textContent = t; }
+
+  ['speed', 'blur', 'move'].forEach(function (k) {
+    $(k).addEventListener('input', function (e) { state[k] = Number(e.target.value); render(); });
+  });
+  $('grain').addEventListener('change', function (e) { state.grain = e.target.checked; render(); });
+  $('pause').addEventListener('change', function (e) {
+    document.querySelectorAll('#panel .blob').forEach(function (b) { b.style.animationPlayState = e.target.checked ? 'paused' : 'running'; });
+  });
+  $('reset').addEventListener('click', function () {
+    state = JSON.parse(JSON.stringify(DEFAULTS));
+    $('speed').value = state.speed; $('blur').value = state.blur; $('move').value = state.move; $('grain').checked = true;
+    buildSwatches(); render(); say('Reset to the design values.');
+  });
+  $('copy').addEventListener('click', function () {
+    var text = css(state);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { say('CSS copied.'); }, function () { say('Copy failed. Open “Show the CSS” and copy it from there.'); });
+    } else { say('Copy isn’t available here. Open “Show the CSS” and copy it from there.'); }
+  });
+  $('download').addEventListener('click', function () {
+    var html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Hospital.com animated gradient</title>\n<style>\nbody { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f3f4f6; font-family: system-ui, sans-serif; padding: 24px; }\n' + css(state) + '\n</style>\n</head>\n<body>\n' + MARKUP + '\n</body>\n</html>\n';
+    var url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    var a = document.createElement('a'); a.href = url; a.download = 'hospital-gradient.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    say('Downloaded hospital-gradient.html with the current settings.');
+  });
+
+  buildSwatches(); render();
+})();
+</script>
+</body>
+</html>
