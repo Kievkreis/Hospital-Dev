@@ -22,6 +22,7 @@ def topbar(current):
   <nav aria-label="Sections">
 {links}
   </nav>
+  <a class="signout" href="/api/logout">Sign out</a>
 </header>'''
 icon = lambda m: f'<svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#{m.group(1)}"/></svg>'
 src = (root / "tools/design-system.src.html").read_text()
@@ -35,4 +36,10 @@ for name in ("index", "gradient", "illustrations"):
     s = re.sub(r'<link rel="icon".*?<meta name="twitter:card"[^>]*>\n', "", s, flags=re.S)
     s = s.replace('<link rel="stylesheet" href="assets/site.css">', HEAD + '\n<link rel="stylesheet" href="assets/site.css">', 1)
     p.write_text(s)
+def inline_svg(m):
+    raw = (root / f"assets/icons/{m.group(1)}.svg").read_text()
+    body = re.search(r"<svg[^>]*>(.*)</svg>", re.sub(r"<!--.*?-->", "", raw, flags=re.S), re.S).group(1)
+    return f'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">{" ".join(body.split())}</svg>'
+login = (root / "tools/login.src.html").read_text().replace("{{head}}", HEAD)
+(root / "login.html").write_text(re.sub(r"\{\{svg:([\w-]+)\}\}", inline_svg, login))
 print("built")

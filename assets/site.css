@@ -29,6 +29,8 @@ code, kbd { font: 400 13px/20px ui-monospace, "SFMono-Regular", Menlo, Consolas,
 .topbar nav a { padding: 8px 14px; border-radius: var(--radius-full); text-decoration: none; color: var(--color-text-secondary); font-size: 14px; line-height: 20px; }
 .topbar nav a:hover { background: var(--navy-50); }
 .topbar nav a[aria-current="page"] { background: var(--color-surface-tinted); color: var(--blue-700); }
+.topbar .signout { margin-left: auto; padding: 8px 14px; border-radius: var(--radius-full); font-size: 14px; line-height: 20px; color: var(--color-text-muted); text-decoration: none; }
+.topbar .signout:hover { background: var(--navy-50); color: var(--color-text-primary); }
 .topbar a:focus-visible, .ds a:focus-visible, .ds button:focus-visible, .wrap a:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
 
 .wrap { max-width: 1200px; margin: 0 auto; padding: 48px 32px 96px; }
