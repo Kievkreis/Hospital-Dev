@@ -493,7 +493,31 @@ Cards, from the smallest up to the full provider card. The parts they share, the
 
 > **To decide: Sample content.** The first review is the one on the Figma screen; the other two are placeholders until the client sends real reviews. The fade between reviews is my proposal.
 
-> **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the wide card on the provider profile and the map card. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
+> **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the wide card on the provider profile. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
+
+### Map
+
+The map beside search results and saved lists, and the smaller one on a profile. Click a pin to choose it; the card shows who it is.
+
+- **Map:** radius 20, 1px --color-border-subtle. 584 x 566 beside results
+- **Pin:** 28 x 36, --blue-600 with a white dot. Hover: a little larger. Selected: --navy-900, larger, on top of the others
+- **Controls:** white, --shadow-default; zoom is one 40px-wide pill, the full-map button a 40px circle. 12px from the edge
+- **Map card:** appears for the selected pin, bottom left, 12px from the edges. Radius 16, padding 12. Reuses avatar, verified, rating, link
+- **Location row:** radius 12, padding 12 / 16, 1px --color-border-subtle, name 14 / 20, address 12 / 16. Selected: --blue-600 border, --blue-50 fill
+- **Default:** the first location. One location: no list, only the address under the map
+- **Get directions:** opens Google Maps for the chosen location in a new tab
+
+> **To decide: New.** The map picture here is a drawn placeholder, not the real map tiles. The selected pin, the map card, the round controls and the list of locations are my proposal; they answer the developer comments about pin clicks and doctors with several locations, and are not in the approved Figma screens yet.
+
+### Empty state
+
+Shown where a list has nothing in it yet. It says what belongs here and gives one way to start.
+
+- **Layout:** centred, 16px gap, padding 64 / 40, text up to 440 wide
+- **Icon:** 24px in a 64px --blue-50 circle, --blue-600
+- **Text:** title H3 24 / 32, body 16 / 24 --color-text-muted
+- **Action:** one primary button
+- **In Figma:** UI Screens, 07 · Bookmarks: "Saved doctors · empty" and "Saved clinics · empty"
 
 ### Breadcrumb
 

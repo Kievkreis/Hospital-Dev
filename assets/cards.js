@@ -87,3 +87,12 @@ document.querySelectorAll("[data-cal]").forEach(cal => { const times = document.
 /* Review: arrows step through the quotes and wrap around; the counter follows. */
 document.querySelectorAll("[data-review]").forEach(r => { const slides = [...r.querySelectorAll(".h-review__slide")], count = r.querySelector(".h-review__count"); let i = 0; const pad = n => String(n).padStart(2, "0");
   r.addEventListener("click", e => { const b = e.target.closest("button[data-dir]"); if (!b) return; i = (i + +b.dataset.dir + slides.length) % slides.length; slides.forEach((s, k) => { s.hidden = k !== i; }); count.textContent = pad(i + 1) + " / " + pad(slides.length); }); });
+
+/* Map: choosing a pin fills the map card; zoom has three steps. */
+document.querySelectorAll("[data-map]").forEach(map => { const card = map.querySelector(".h-mapcard"), layer = map.querySelector(".h-map__layer"), pins = [...map.querySelectorAll("button.h-pin")], zin = map.querySelector('[data-zoom="1"]'), zout = map.querySelector('[data-zoom="-1"]'); let z = 0;
+  const set = (k, v) => { const el = card.querySelector('[data-f="' + k + '"]'); if (el) el.textContent = v; };
+  pins.forEach(p => p.addEventListener("click", () => { pins.forEach(x => x.setAttribute("aria-pressed", x === p)); set("name", p.dataset.name); set("spec", p.dataset.spec); set("rate", p.dataset.rate); set("dist", p.dataset.dist); set("initials", p.dataset.name.split(" ").map(w => w[0]).join("")); card.classList.remove("is-swap"); void card.offsetWidth; card.classList.add("is-swap"); }));
+  const zoom = () => { layer.style.transform = "scale(" + (1 + z * .25) + ")"; pins.forEach(p => { p.style.scale = String(1 / (1 + z * .25)); }); zin.disabled = z === 2; zout.disabled = z === 0; };
+  map.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => { z = Math.max(0, Math.min(2, z + +b.dataset.zoom)); zoom(); })); zoom(); });
+/* Several locations: the chosen row moves the pin. */
+document.querySelectorAll("[data-loc]").forEach(loc => { const pin = loc.querySelector(".h-pin"), rows = [...loc.querySelectorAll('[role="radio"]')]; rows.forEach(r => r.addEventListener("click", () => { rows.forEach(x => x.setAttribute("aria-checked", x === r)); pin.style.left = r.dataset.x + "%"; pin.style.top = r.dataset.y + "%"; })); });
