@@ -394,6 +394,7 @@ Cards, from the small parts they share up to the full provider card. They are as
 - **Text:** caption 12 / 16
 - **Rating input:** 24 px stars. Chosen stars fill one after another, the clicked one bursts
 - **Card:** 288 wide, padding 8, photo 16 : 10, radius 16
+- **Rating chip:** filled star, --orange-500
 - **No photo:** the last card: --blue-50 panel with the building icon. Rating and save stay in place
 - **Card:** Desktop 584 wide, tablet 468, mobile 350. Radius 20 (16 on mobile), padding 12, 1px --color-border-subtle
 - **Photo:** 125 x 125, radius 16. Mobile 64, radius 12. Tile 72, radius 16, or initials on --blue-50

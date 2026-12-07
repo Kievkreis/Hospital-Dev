@@ -490,3 +490,5 @@
 .h-skel { display: block; border-radius: var(--radius-8); background: linear-gradient(90deg, var(--navy-100) 0%, var(--navy-50) 45%, var(--navy-100) 90%) 0 0 / 200% 100%; animation: h-skel 1.4s linear infinite; }
 @keyframes h-skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) { .h-skel { animation: none; } }
+/* Clinic card: the star in the rating chip on the photo is filled. Small inline ratings stay outline. */
+.h-rating.h-clinic__rating .h-icon { fill: var(--orange-500); }
