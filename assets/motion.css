@@ -29,3 +29,17 @@
 .m-steps__act .h-btn { flex: 1; justify-content: center; }
 .m-island--light { background: #fff; }
 .m-island--light .m-island__pill { background: var(--blue-50); box-shadow: none; }
+.m-save { position: relative; }
+.m-save svg { width: 20px; height: 20px; overflow: visible; will-change: transform; }
+.m-save path { fill: transparent; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.m-save__burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.h-btn .m-save__burst { left: 26px; }
+.m-save__burst i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; opacity: 0; will-change: transform, opacity; }
+.m-switch { position: relative; flex: none; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 10px; background: var(--navy-200); cursor: pointer; }
+.m-switch i { position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgb(16 21 31 / .2); will-change: transform, width; }
+.m-switch:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.m-switch:disabled { background: var(--color-action-disabled-bg); cursor: not-allowed; }
+.m-switchrow { display: inline-flex; align-items: center; gap: 8px; font: 400 14px/20px var(--font-sans); color: var(--color-text-primary); }
+.m-bell svg { overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.m-bell__wl, .m-bell__wr { opacity: 0; }
+.m-bell .h-count { will-change: transform; }

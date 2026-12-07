@@ -268,12 +268,12 @@
 .h-search.is-listening input, .h-search.is-listening .h-search__mic, .h-search.is-listening .h-search__send { display: none; }
 .h-search.is-listening { border-color: var(--color-border-focus); }
 .h-search.is-listening .h-search__wave { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: flex-end; gap: 4px; height: 32px; overflow: hidden; animation: h-fade .3s ease-out both; }
-.h-search__wave i { flex: none; width: 3px; height: 3px; border-radius: 2px; background: var(--color-text-secondary); }
-.h-search__wave i.is-loud { height: calc(var(--h) * 1px); animation: h-wave 1s ease-in-out infinite; animation-delay: calc(var(--i) * -.13s); }
+.h-search.is-listening .h-search__wave { -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 18%, #000 94%, transparent); }
+.h-search__bars { display: flex; align-items: center; gap: 3px; height: 28px; will-change: transform; }
+.h-search__bars i { flex: none; width: 3px; height: 100%; border-radius: 2px; background: var(--color-text-secondary); transform: scaleY(.1); will-change: transform; }
 .h-search.is-listening .h-search__time { display: block; margin: 0 8px 0 12px; font: 400 14px/18px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
 .h-search.is-listening .h-search__cancel, .h-search.is-listening .h-search__done { display: inline-flex; animation: h-pop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
 .h-search.is-listening .h-search__done { animation-delay: .06s; }
-@keyframes h-wave { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
 @keyframes h-fade { from { opacity: 0; transform: translateX(12px); } }
 @keyframes h-pop { from { opacity: 0; transform: scale(.5); } }
-@media (prefers-reduced-motion: reduce) { .h-search__wave i.is-loud, .h-search.is-listening .h-search__wave, .h-search.is-listening .h-search__cancel, .h-search.is-listening .h-search__done { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .h-search.is-listening .h-search__wave, .h-search.is-listening .h-search__cancel, .h-search.is-listening .h-search__done { animation: none; } }

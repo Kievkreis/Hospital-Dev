@@ -425,7 +425,7 @@ Components that move on springs instead of fixed timings, so they follow the poi
 - **Pop on select:** stiffness 520, damping 16
 - **CSS easing:** --ease-out for fades and slides, --ease-spring for a small bounce
 
-> **To decide: Motion references.** The ideas come from the DesignBookmark motion examples and the Kokonut UI bell button; the code here is written for Hospital.com. Check the DesignBookmark licence before anyone copies their files as they are. Hold button, jelly slider, roll links and the bell are not built yet.
+> **To decide: Motion references.** The ideas come from the DesignBookmark motion examples and the Kokonut UI bell button; the code here is written for Hospital.com. Check the DesignBookmark licence before anyone copies their files as they are. Also built from these ideas: the save button (Icon buttons), the animated switch (Checkbox, radio, switch), the live voice waveform (Search) and the ringing bell (Header). Hold button, jelly slider and roll links are not built.
 
 ## Files
 

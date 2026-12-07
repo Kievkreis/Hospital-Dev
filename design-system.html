@@ -261,6 +261,8 @@
     <div><dt>Icon</dt><dd>20px</dd></div>
     <div><dt>Radius</dt><dd>full</dd></div>
   </dl>
+  <h3>Save a provider</h3>
+  <div class="demo"><div class="row" style="gap:24px"><div><span class="cap">Icon button. Click to save</span><button class="h-iconbtn h-iconbtn--neutral m-save" data-m-save aria-pressed="false" aria-label="Save provider"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div><div><span class="cap">With a label</span><button class="h-btn h-btn--secondary m-save" data-m-save aria-pressed="false"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="m-save__label">Save provider</span></button></div></div></div>
 </section>
 
 <section class="ds-section" id="links">
@@ -390,6 +392,8 @@
     <div><dt>Switch</dt><dd>36 × 20px, 12px knob</dd></div>
     <div><dt>Label</dt><dd>14 / 20, 8px gap</dd></div>
   </dl>
+  <h3>Switch, animated</h3>
+  <div class="demo"><div class="row" style="gap:32px"><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="false" aria-label="Email reminders"><i></i></button>Email reminders</span><span class="m-switchrow"><button class="m-switch" data-m-switch role="switch" aria-checked="true" aria-label="Text reminders"><i></i></button>Text reminders</span></div></div>
 </section>
 
 <section class="ds-section" id="tags">
@@ -506,10 +510,11 @@
   <h3>Account controls</h3>
   <div class="demo demo--subtle">
     <div class="row row--top" style="gap:48px">
-      <div><span class="cap">Appointments, notifications, account. Point or click</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#calendar"/></svg></button><button aria-label="Notifications, 2 new" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
+      <div><span class="cap">Appointments, notifications, account. Point or click</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#calendar"/></svg></button><button id="demo-bell" class="m-bell" data-m-bell aria-label="Notifications, 2 new" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m-bell__wr" d="M21.5 4.5c1.2 1.6 1.8 3.4 1.8 5.5"/><path class="m-bell__wl" d="M2.5 4.5C1.3 6.1.7 7.9.7 10"/><path class="m-bell__clapper" d="M10.268 21a2 2 0 0 0 3.464 0"/><g class="m-bell__body"><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></g></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
       <div><span class="cap">Notifications, account</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="Notifications" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg></button><button aria-label="Account" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
       <div><span class="cap">Account only</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="Account" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
     </div>
+    <p style="margin-top:20px"><button class="h-btn h-btn--secondary" type="button" data-m-bell-ring="#demo-bell"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg>Simulate a new message</button></p>
   </div>
   <h3>Account menu</h3>
   <div class="demo demo--subtle">
@@ -602,7 +607,7 @@
     <div><dt>CSS easing</dt><dd><code>--ease-out</code> for fades and slides, <code>--ease-spring</code> for a small bounce</dd></div>
   </dl>
   <p style="margin-top:16px" class="row"><a class="h-btn h-btn--secondary" href="assets/motion.js" download><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#download"/></svg>motion.js</a><a class="h-btn h-btn--secondary" href="assets/motion.css" download><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#download"/></svg>motion.css</a></p>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Motion references.</strong> The ideas come from the DesignBookmark motion examples and the Kokonut UI bell button; the code here is written for Hospital.com. Check the DesignBookmark licence before anyone copies their files as they are. Hold button, jelly slider, roll links and the bell are not built yet.</span></p>
+  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Motion references.</strong> The ideas come from the DesignBookmark motion examples and the Kokonut UI bell button; the code here is written for Hospital.com. Check the DesignBookmark licence before anyone copies their files as they are. Also built from these ideas: the save button (Icon buttons), the animated switch (Checkbox, radio, switch), the live voice waveform (Search) and the ringing bell (Header). Hold button, jelly slider and roll links are not built.</span></p>
 </section>
 </div>
 

@@ -142,16 +142,93 @@
       },
     });
   });
-  /* Search voice input: the microphone turns the field into a live waveform; cancel returns, confirm fills the field. */
+  /* Search voice input: the microphone turns the field into a live waveform. New sound enters on the right and
+     scrolls left; levels come from a speech-like simulator (syllables grouped into words with pauses).
+     Pass real microphone levels by setting el.voiceLevel to a number from 0 to 1. */
   document.querySelectorAll("[data-voice]").forEach(el => {
     const wave = el.querySelector(".h-search__wave"), time = el.querySelector(".h-search__time"), input = el.querySelector("input");
-    const fixed = el.classList.contains("is-listening"); let tick = null;
-    for (let i = 0; i < 56; i++) { const b = document.createElement("i"); const loud = i > 14 && Math.sin(i * 1.7) + Math.sin(i * .6) > -.2; if (loud) { b.className = "is-loud"; b.style.setProperty("--h", 8 + Math.round(Math.abs(Math.sin(i * 2.3)) * 18)); b.style.setProperty("--i", i); } wave.appendChild(b); }
-    const stop = () => { clearInterval(tick); if (!fixed) el.classList.remove("is-listening"); };
-    const start = () => { let s = 0; time.textContent = "0:00"; el.classList.add("is-listening"); clearInterval(tick); tick = setInterval(() => { s++; time.textContent = "0:" + String(s % 60).padStart(2, "0"); }, 1000); el.querySelector(".h-search__done").focus({ preventScroll: true }); };
+    const fixed = el.classList.contains("is-listening"), N = 64, PITCH = 6, SAMPLE = .07, REST = .1;
+    const row = document.createElement("div"); row.className = "h-search__bars"; wave.appendChild(row);
+    const bars = [...Array(N + 1)].map(() => row.appendChild(document.createElement("i")));
+    let samples = bars.map(() => REST), phase = 0, on = fixed, secs = 0, speaking = false, sw = 0, gate = 0, t = 0;
+    const level = () => {
+      if (typeof el.voiceLevel === "number") return clamp(el.voiceLevel, REST, 1);
+      if (t >= sw) { speaking = !speaking; sw = t + (speaking ? .7 + Math.random() * 1.6 : .18 + Math.random() * .5); }
+      gate += ((speaking ? 1 : 0) - gate) * .35;
+      return REST + gate * Math.abs(Math.sin(t * Math.PI * 4.4 + Math.sin(t * 1.7) * 2)) * (.65 + Math.random() * .35) * (1 - REST);
+    };
+    const paint = () => bars.forEach((b, i) => { b.style.transform = `scaleY(${samples[i].toFixed(3)})`; });
+    if (reduce) { samples = bars.map((_, i) => .25 + .5 * Math.abs(Math.sin(i * .55) * Math.cos(i * .21))); paint(); }
+    comps.push({
+      frame(dt) { if (!on || reduce) return; t += dt; secs += dt; phase += dt / SAMPLE; while (phase >= 1) { phase -= 1; samples.shift(); samples.push(level()); } },
+      render() { if (!on) return; if (!reduce) { row.style.transform = `translateX(${(-phase * PITCH).toFixed(2)}px)`; paint(); } const s = Math.floor(secs); time.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); },
+    });
+    const stop = () => { if (!fixed) { on = false; el.classList.remove("is-listening"); } };
+    const start = () => { secs = 0; t = 0; samples = bars.map(() => REST); on = true; el.classList.add("is-listening"); el.querySelector(".h-search__done").focus({ preventScroll: true }); };
     el.querySelector(".h-search__mic").addEventListener("click", start);
     el.querySelector(".h-search__cancel").addEventListener("click", () => { stop(); if (!fixed) el.querySelector(".h-search__mic").focus({ preventScroll: true }); });
     el.querySelector(".h-search__done").addEventListener("click", () => { stop(); if (!fixed) { input.value = "Dentist near me"; input.focus({ preventScroll: true }); } });
-    if (fixed) time.textContent = "0:04";
   });
+
+  /* Save (bookmark): the icon squashes and bounces, fills blue and throws out a ring of small dots. */
+  document.querySelectorAll("[data-m-save]").forEach(el => {
+    const icon = el.querySelector("svg"), path = el.querySelector("path"), burst = el.querySelector(".m-save__burst"), label = el.querySelector(".m-save__label");
+    const COL = ["var(--blue-600)", "var(--blue-400)", "var(--green-500)", "var(--blue-300)", "var(--orange-500)", "var(--blue-600)", "var(--blue-200)", "var(--blue-400)"];
+    const dots = COL.map((c, i) => { const d = document.createElement("i"); d.style.background = c; burst.appendChild(d); return { d, a: i / COL.length * Math.PI * 2 - Math.PI / 2 + .2 }; });
+    const H = S(1, 520, 13), F = S(0, 300, 26); let on = el.getAttribute("aria-pressed") === "true", bt = 9;
+    if (on) { F.x = F.t = 1; }
+    el.addEventListener("click", () => {
+      on = !on; el.setAttribute("aria-pressed", on); if (label) label.textContent = on ? "Saved" : "Save provider";
+      if (on) { H.x = .6; H.v = 9; F.t = 1; bt = 0; } else { H.x = .85; H.v = 3; F.t = 0; }
+    });
+    comps.push({
+      frame(dt) { bt += dt; step(H, dt); step(F, dt); },
+      render() {
+        const sq = H.x, f = clamp(F.x, 0, 1), k = reduce ? 1 : clamp(bt / .55, 0, 1), e = 1 - Math.pow(1 - k, 3);
+        icon.style.transform = `scale(${(sq * (2 - Math.min(sq, 1.15))).toFixed(4)},${sq.toFixed(4)})`;
+        path.style.fill = `color-mix(in srgb, var(--blue-600) ${(f * 100).toFixed(1)}%, transparent)`;
+        path.style.stroke = f > .5 ? "var(--blue-600)" : "";
+        dots.forEach((o, i) => { const r = 10 + e * (16 + (i % 2) * 6); o.d.style.opacity = k >= 1 ? 0 : 1 - k * k; o.d.style.transform = `translate(${Math.cos(o.a) * r}px,${Math.sin(o.a) * r}px) scale(${1 - .7 * k})`; });
+      },
+    });
+  });
+
+  /* Switch: a position spring and a stretch spring. Flipping kicks the stretch, so the knob grows long toward where it is going, then lands with a small bounce. */
+  document.querySelectorAll("[data-m-switch]").forEach(el => {
+    const knob = el.querySelector("i"), TRAVEL = 16, KNOB = 16; let on = el.getAttribute("aria-checked") === "true";
+    const P = S(on ? 1 : 0, 320, 18), Wd = S(0, 300, 20);
+    el.addEventListener("click", () => { if (el.disabled) return; on = !on; el.setAttribute("aria-checked", on); P.t = on ? 1 : 0; Wd.t = 0; Wd.v = reduce ? 0 : 55; });
+    comps.push({
+      frame(dt) { step(P, dt); step(Wd, dt); },
+      render() {
+        const grow = clamp(Wd.x, 0, 1) * 7, x = P.x * TRAVEL, p = clamp(P.x, 0, 1);
+        knob.style.width = KNOB + grow + "px";
+        knob.style.transform = `translateX(${on ? x - grow * p : x}px)`;
+        if (!el.disabled) el.style.background = `color-mix(in srgb, var(--blue-600) ${(p * 100).toFixed(1)}%, var(--navy-200))`;
+      },
+    });
+  });
+
+  /* Notification bell: the bell and its clapper are two pendulums on one pivot, coupled only by collisions.
+     A new message swings the bell so the clapper strikes, small arcs flare on the struck side and the count pops. */
+  document.querySelectorAll("[data-m-bell]").forEach(el => {
+    const bell = el.querySelector(".m-bell__body"), clap = el.querySelector(".m-bell__clapper"), waves = [el.querySelector(".m-bell__wl"), el.querySelector(".m-bell__wr")], count = el.querySelector(".h-count");
+    const s = { b: 0, bv: 0, c: 0, cv: 0 }, C = S(1, 520, 14), LIP = 13; let n = count ? +count.textContent : 0, lastNudge = -9, clock = 0;
+    const flare = side => { const w = waves[side > 0 ? 1 : 0]; if (w && w.animate) w.animate([{ opacity: .9, transform: "translateX(0)" }, { opacity: 0, transform: `translateX(${side * 3}px)` }], { duration: 420, easing: "cubic-bezier(.23,1,.32,1)" }); };
+    const sub = dt => {
+      s.bv += (-s.b * 380 - s.bv * 5) * dt; s.b += s.bv * dt;
+      s.cv += (-s.c * 150 - s.cv * 4) * dt; s.c += s.cv * dt;
+      const rel = s.c - s.b; if (Math.abs(rel) <= LIP) return;
+      const side = rel > 0 ? 1 : -1, hit = (s.cv - s.bv) * side; s.c = s.b + side * LIP; if (hit <= 0) return;
+      s.cv -= side * hit * 1.45; s.bv += side * hit * .18; if (hit > 260) flare(side);
+    };
+    const kick = v => { if (!reduce) s.bv += s.bv >= 0 ? v : -v; };
+    el.ring = () => { kick(600); if (reduce) { flare(1); flare(-1); } if (count) { n++; count.textContent = n; count.hidden = false; C.x = .4; C.v = 8; el.setAttribute("aria-label", `Notifications, ${n} new`); } };
+    el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && clock - lastNudge > .7) { lastNudge = clock; kick(160); } });
+    comps.push({
+      frame(dt) { clock += dt / 1; for (let i = 0; i < 2; i++) sub(dt / 2); step(C, dt); },
+      render() { bell.setAttribute("transform", `rotate(${s.b.toFixed(2)} 12 2.5)`); clap.setAttribute("transform", `rotate(${s.c.toFixed(2)} 12 2.5)`); if (count) count.style.transform = `scale(${C.x})`; },
+    });
+  });
+  document.querySelectorAll("[data-m-bell-ring]").forEach(b => b.addEventListener("click", () => { const t = document.querySelector(b.dataset.mBellRing); if (t && t.ring) t.ring(); }));
 })();
