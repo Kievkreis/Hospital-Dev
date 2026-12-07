@@ -356,3 +356,8 @@
 .h-slot__date { font-size: 14px; line-height: 18px; }
 .h-slot[aria-pressed="true"] .h-slot__day { color: rgb(255 255 255 / .8); }
 .h-slot:disabled .h-slot__day { color: inherit; }
+.h-rating { gap: 6px; font-size: 12px; line-height: 16px; }
+.h-rating .h-icon { width: 12px; height: 12px; }
+.h-meta .h-rating + a { font-size: 12px; line-height: 16px; }
+.h-clinic__rating { font-size: 12px; }
+.h-review__stars .h-icon { width: 12px; height: 12px; }
