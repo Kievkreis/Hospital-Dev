@@ -48,3 +48,9 @@
 .m-switch:disabled[aria-checked="true"] { background: var(--navy-300, #98adc2); }
 .m-switch:disabled i { box-shadow: none; }
 .m-switchrow:has(:disabled) { color: var(--color-action-disabled-content); }
+/* micro animations when an account control is chosen: the calendar drops and swings like a page being hung, the person nods and grows */
+.m-island button svg { transform-origin: 50% 20%; }
+.m-island button.is-picked[aria-label^="My appointments"] svg { animation: m-cal .7s cubic-bezier(.3, 1.4, .5, 1); }
+.m-island button.is-picked[aria-label^="Account"] svg { transform-origin: 50% 100%; animation: m-user .7s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes m-cal { 0% { transform: translateY(-7px) rotate(-14deg) scale(.9); } 35% { transform: translateY(1px) rotate(10deg) scale(1.12); } 60% { transform: rotate(-5deg) scale(1.04); } 80% { transform: rotate(2deg); } 100% { transform: none; } }
+@keyframes m-user { 0% { transform: scale(.7, .6); } 30% { transform: scale(1.28, 1.34) translateY(-2px); } 50% { transform: scale(1.1) rotate(-9deg); } 70% { transform: scale(1.1) rotate(7deg); } 100% { transform: none; } }

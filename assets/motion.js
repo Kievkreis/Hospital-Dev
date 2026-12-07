@@ -35,7 +35,7 @@
     btns.forEach((b, i) => {
       b.addEventListener("pointerenter", () => go(i));
       b.addEventListener("focus", () => go(i));
-      b.addEventListener("click", () => { sel = i; btns.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); pops[i].v -= 3; go(i); });
+      b.addEventListener("click", () => { sel = i; btns.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); pops[i].v -= 3; go(i); if (!reduce) { b.classList.remove("is-picked"); void b.offsetWidth; b.classList.add("is-picked"); } });
     });
     el.addEventListener("pointerleave", () => go(sel));
     el.addEventListener("focusout", e => { if (!el.contains(e.relatedTarget)) go(sel); });
