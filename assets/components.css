@@ -867,3 +867,10 @@ textarea.h-input--area { display: block; height: auto; min-height: 96px; padding
 .h-apptmore__menu button:hover { background: var(--navy-50); }
 .h-apptmore__menu button.is-danger { color: var(--red-700); }
 .h-apptmore__menu button.is-danger:hover { background: var(--red-50); }
+/* appointments: actions sit at the bottom of the row; the list leaves room for the Reschedule menu */
+.h-appt { align-items: stretch; }
+.h-appt__date, .h-appt__photo { align-self: flex-start; }
+.h-appt__side { align-self: flex-end; }
+.h-apptpage { min-height: 620px; align-content: start; padding-bottom: 120px; }
+.h-apptmore__menu { z-index: 20; }
+.h-apptlist .h-appt:has(.h-apptmore[open]) { position: relative; z-index: 2; }
