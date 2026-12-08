@@ -119,7 +119,7 @@ for (x,y) in [(107+106*i,99) for i in range(5)]+[(161,205),(479,205),(108,311),(
     b+=f'<rect x="{x}" y="{y}" width="94" height="94" rx="24" fill="url(#hatch)" stroke="{N2}" stroke-dasharray="3 3" opacity="{.45 if y in (99,523) else .9}"/>'
 for x,y,src,k in P: b+=f'<g class="tile {k}"><rect class="glowr" x="{x-4}" y="{y-4}" width="102" height="102" rx="28" fill="none" stroke="{B2}" stroke-width="3"/><rect class="sh2" x="{x}" y="{y}" width="94" height="94" rx="24" fill="#fff"/><g transform="translate({x} {y})" clip-path="url(#tile)"><image href="assets/photos/thumbs/{src}.jpg" width="94" height="94" preserveAspectRatio="xMidYMid slice"/></g></g>'
 b+=f'<rect class="sh2" x="320" y="311" width="94" height="94" rx="24" fill="#fff"/><svg x="345.300" y="334" width="48" height="48" viewBox="0 0 417 420">{MARK}</svg>'
-b+=f'<g class="tag tp"><path d="M228 238l-8 5 12 3 2 9z" fill="{B6}"/>{pill("Patient",178,278,N0,N1,N9)}</g><g class="tag td"><path d="M466 514l5 14 3-8 8-2z" fill="{N7}"/>{pill("Doctor",540,544,N0,N1,N9)}</g>'
+b+=f'<g class="tag tp"><path d="M256 240l-5 14-3-8-8-2z" fill="{B6}"/>{pill("Patient",178,278,N0,N1,N9)}</g><g class="tag td"><path d="M466 514l5 14 3-8 8-2z" fill="{N7}"/>{pill("Doctor",540,544,N0,N1,N9)}</g>'
 out['patient-and-provider']=wrap('pp',b,vb='-65 36 861 646')
 
 # ---- helpers for the profile, conversation and schedule set
@@ -135,8 +135,8 @@ b+=f'<g class="srch"><rect class="sh2" x="150" y="96" width="300" height="48" rx
 out['get-discovered']=wrap('disc',b)
 # ---- start a conversation
 b=glow(400,300,270)+f'<path d="M236 292C300 180 420 150 520 196" fill="none" stroke="{B3}" stroke-width="1.5" stroke-dasharray="2 6"/><path class="go" d="M236 292C300 180 420 150 520 196" fill="none" stroke="{B6}" stroke-width="2" pathLength="1"/>'
-b+=f'<g class="pa"><rect class="sh1" x="150" y="210" width="172" height="196" rx="28" fill="#fff"/>{photo(170,224,132,"patients/patient-07-woman-denim-jacket-smiling",idn="pc")}{tx("Patient",236,384,14,N7)}</g>'
-b+=f'<g class="pr"><rect class="ring" x="444" y="104" width="184" height="208" rx="34" fill="none" stroke="{B2}" stroke-width="3"/><rect class="sh1" x="450" y="110" width="172" height="196" rx="28" fill="#fff"/>{photo(470,124,132,"doctors/doctor-07-mature-male-doctor-at-desk",idn="rc")}<g class="bdg">{badge(596,250,14)}</g>{tx("Your practice",536,284,14,N7)}</g>'
+b+=f'<g class="pa"><rect class="sh1" x="150" y="210" width="172" height="196" rx="28" fill="#fff"/>{photo(170,224,132,"patients/patient-07-woman-denim-jacket-smiling",rx=14,idn="pc")}{tx("Patient",236,384,14,N7)}</g>'
+b+=f'<g class="pr"><rect class="ring" x="444" y="104" width="184" height="208" rx="34" fill="none" stroke="{B2}" stroke-width="3"/><rect class="sh1" x="450" y="110" width="172" height="196" rx="28" fill="#fff"/>{photo(470,124,132,"doctors/doctor-07-mature-male-doctor-at-desk",rx=14,idn="rc")}<g class="bdg">{badge(596,250,14)}</g>{tx("Your practice",536,284,14,N7)}</g>'
 b+=f'<g class="bub"><path d="M356 452l-22 26 46-26z" fill="{B6}"/><rect x="330" y="352" width="318" height="104" rx="24" fill="{B6}"/>{tx("Let’s find the right care.",358,396,19,"#fff",500,"start")}{tx("A conversation starts here.",358,424,14,"#dbe6ff",400,"start")}</g>'
 b+=f'<g class="dots"><rect class="sh2" x="150" y="430" width="92" height="48" rx="24" fill="#fff" stroke="{N1}"/>'+''.join(f'<circle class="d{i}" cx="{178+i*18}" cy="454" r="4" fill="{B4}"/>' for i in range(3))+f'</g>{pill("New connection",226,170,"#fff",N1,N9)}'
 out['start-a-conversation']=wrap('chat',b)
