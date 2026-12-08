@@ -501,7 +501,7 @@
 .h-headerrow--tablet { width: 944px; gap: 12px; }
 .h-headerrow--tablet .h-header--tablet { width: auto; }
 .h-header--tablet .h-btn { padding: 12px 16px; }
-.h-header--mobile { width: 350px; height: 64px; padding: 0 8px 0 16px; gap: 8px; }
+.h-header--mobile { width: 350px; height: 64px; padding: 0 8px 0 24px; gap: 8px; }
 .h-header--mobile .h-header__actions { gap: 4px; }
 .h-header__mark { display: block; width: 32px; height: 32px; }
 .h-header__menu { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--color-text-secondary); cursor: pointer; }
