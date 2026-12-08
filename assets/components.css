@@ -874,3 +874,19 @@ textarea.h-input--area { display: block; height: auto; min-height: 96px; padding
 .h-apptpage { min-height: 620px; align-content: start; padding-bottom: 120px; }
 .h-apptmore__menu { z-index: 20; }
 .h-apptlist .h-appt:has(.h-apptmore[open]) { position: relative; z-index: 2; }
+
+/* ---- Search bar, three fields (classic search on results) */
+.h-searchbar { display: flex; align-items: center; height: 60px; padding: 8px 8px 8px 24px; width: 100%; margin: 0;
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-full); background: var(--color-surface-page);
+  box-shadow: var(--shadow-default); }
+.h-searchbar:focus-within { border-color: var(--color-border-focus); }
+.h-searchbar__field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 16px;
+  border-left: 1px solid var(--color-border-default); color: var(--color-text-secondary); cursor: text; }
+.h-searchbar__field:first-child { flex: 1.4; border-left: 0; padding-left: 0; }
+.h-searchbar__field .h-icon { flex: none; width: 16px; height: 16px; }
+.h-searchbar__field input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 0; background: transparent;
+  font: 400 16px/24px var(--font-sans); color: var(--color-text-primary); caret-color: var(--color-text-brand); }
+.h-searchbar__field input::placeholder { color: var(--color-text-muted); }
+.h-searchbar__field input::-webkit-search-cancel-button { display: none; }
+.h-searchbar .h-iconbtn { flex: none; margin-left: 8px; }
+@media (max-width: 640px) { .h-searchbar { height: 56px; } .h-searchbar__field:not(:first-child) { display: none; } }

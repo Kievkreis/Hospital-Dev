@@ -457,6 +457,10 @@ Filter triggers above search results: specialty, location, insurance.
 - **Trigger:** 36px high, padding 8 / 16, radius full
 - **Menu:** 300px wide, padding 8, radius 16
 - **Item:** 44px high, padding 12, radius 8, 4px gap between items
+- **Bar:** 60px high, radius full, padding 8 / 8 / 8 / 24, 1px --color-border-default, default shadow
+- **Fields:** equal width, 16px icon, 16 / 24 text, 1px divider between them
+- **Button:** primary icon button, 44px
+- **Phones:** only the first field shows; location and insurance move into the Filters sheet
 - **Row:** 12px gap, wraps on small screens
 - **Reuses:** dropdown, switch
 
