@@ -329,7 +329,7 @@ Classes: `.h-btn`, `.h-btn--secondary`
 
 ### Account controls and menus
 
-The small parts the header is built from. Desktop shows three items. On tablet the control is compact, only the account icon, and the rest is in the account menu. On mobile everything is in the menu behind the burger.
+The small parts the header is built from. Desktop and tablet show three items: my appointments, notifications, account. My appointments opens from the calendar, so it is not repeated in the account menu. On mobile everything is in the menu behind the burger.
 
 Live example: `design-system.html#account`
 

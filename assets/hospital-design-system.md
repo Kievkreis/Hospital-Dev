@@ -299,7 +299,7 @@ The interface uses Lucide icons, drawn at 24px with a 1.5px round stroke and sho
 
 ### Account controls and menus
 
-The small parts the header is built from. Desktop shows three items. On tablet the control is compact, only the account icon, and the rest is in the account menu. On mobile everything is in the menu behind the burger.
+The small parts the header is built from. Desktop and tablet show three items: my appointments, notifications, account. My appointments opens from the calendar, so it is not repeated in the account menu. On mobile everything is in the menu behind the burger.
 
 - **Menu:** 300px wide, padding 12, 4px gap, radius 20, --shadow-default
 - **Item:** 48px high, padding 12, radius 12, 16 / 24, 20px icon, hover --color-surface-tinted
