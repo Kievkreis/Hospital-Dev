@@ -297,6 +297,40 @@ The interface uses Lucide icons, drawn at 24px with a 1.5px round stroke and sho
 
 > **Fix in Figma: Specialty icons are not finished.** Only six specialty icons exist, they have no names in Figma (the names here are placeholders), and two of them use a different blue. The full set still has to be drawn.
 
+### Account controls and menus
+
+The small parts the header is built from. Desktop shows three items. On tablet the control is compact, only the account icon, and the rest is in the account menu. On mobile everything is in the menu behind the burger.
+
+- **Menu:** 300px wide, padding 12, 4px gap, radius 20, --shadow-default
+- **Item:** 48px high, padding 12, radius 12, 16 / 24, 20px icon, hover --color-surface-tinted
+- **Switch:** the arrows change between accounts (personal, clinic) without signing out
+
+### Header
+
+A floating pill at the top of every page. Signed out it holds Sign in and Search with AI. Signed in, the bar keeps only Search with AI, and the account controls stand outside the bar, on the right.
+
+- **Desktop bar:** 76px high, padding 16 / 24, radius full, --color-surface-subtle (white on a grey page)
+- **Tablet bar:** 944 x 64, padding 0 / 24, no "More". Signed in: bar 776 wide, then the three account controls, 12px gap
+- **Mobile bar:** 350 x 64, padding 0 / 8 / 0 / 16, 32px mark, 44px menu button
+- **Mobile menu:** opens under the bar: 350 wide, padding 24, radius 20. Links 20 / 28. Signed in it adds the account, Saved providers, My appointments and Sign out; signed out a Sign in button. "More" opens in place
+- **Logo:** 28px high
+- **Links:** 14 / 20, 32px gap, hover --color-text-brand
+- **Account controls:** desktop: three items, outside the bar, 24px to its right. Tablet: compact, the account icon only. Mobile: everything is in the menu
+
+> **To decide: Header details.** The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: whether "More" in the mobile menu opens in place as shown here (my proposal), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).
+
+### Footer
+
+Brand Blue, full width. Four link columns on desktop and tablet, two by two on mobile. The desktop and tablet previews are scaled down to fit.
+
+- **Padding:** desktop 72 / 120, tablet 48 / 40, mobile 32 / 20
+- **Columns:** desktop: brand plus four. Tablet: brand and socials on top, four below. Mobile: two by two
+- **Text:** 14 / 20, white at 70%, headings white
+- **Social button:** 40px, white at 20%, 18px icon
+- **Divider:** white at 20%
+
+> **Fix in Figma: Footer links.** Insurance plans (For patients) and Blog (Company) were added here for the new pages. The Figma footer still has the old lists.
+
 ### Buttons
 
 One size. Primary for the main action of a view, Secondary next to it, Ghost for low-emphasis actions, Inverse on Brand Blue. Leading and trailing icons are optional.
@@ -474,14 +508,24 @@ A month to pick a day from, then the times for that day. Days with no free time 
 
 > **To decide: New.** Figma has no calendar; the "Any day" filter and "More" on the provider card need one. This is my proposal, built from the date slot colours.
 
+### Map
+
+The map beside search results and saved lists, and the smaller one on a profile. Click a pin to choose it; the card shows who it is.
+
+- **Map:** radius 20, 1px --color-border-subtle. 584 x 566 beside results
+- **Pin:** 28 x 36, --blue-600 with a white dot. Hover: a little larger. Selected: --navy-900, larger, on top of the others
+- **Controls:** white, --shadow-default; zoom is one 40px-wide pill, the full-map button a 40px circle. 12px from the edge
+- **Map card:** appears for the selected pin, bottom left, 12px from the edges. 320 wide, radius 20, padding 12, 12px gap. Photo 56, radius 12. Close button top right. Reuses verified, rating, secondary and primary buttons
+- **Photo crop:** square, taken from the top of the picture so the face is never cut. This is the rule for every provider photo
+- **Location row:** radius 12, padding 12 / 16, 1px --color-border-subtle, name 14 / 20, address 12 / 16. Selected: --blue-600 border, --blue-50 fill
+- **Default:** the first location. One location: no list, only the address under the map
+- **More than three:** the first three show; "Show N more locations" opens the rest in place
+- **Get directions:** opens Google Maps for the chosen location in a new tab
+
 ### Cards
 
 Cards, from the smallest up to the full provider card. The parts they share, the date slot and the rating, are higher on the page. They are assembled from parts already on this page: tags, links, the verified mark, the save button with its burst, buttons and the rating.
 
-- **Question:** 24 / 32, weight 350, padding 24 above and below, 24px plus icon
-- **Answer:** body 16 / 24, --color-text-muted
-- **Line:** 1px --navy-100; the open item has a --blue-600 line
-- **Open:** the plus turns into a cross and the answer slides open
 - **Card:** 288 wide, padding 8, photo 16 : 10, radius 16
 - **Rating chip:** filled star, --orange-500
 - **No photo:** the last card: --blue-50 panel with the building icon. Rating and save stay in place
@@ -507,23 +551,14 @@ Cards, from the smallest up to the full provider card. The parts they share, the
 - **Price:** 40 / 52, --blue-600 on the highlighted plan
 - **Features:** 16 / 24, 20px mark: tick on --blue-50 when included, dash on grey when not
 - **Label:** Space Mono 12, --navy-900 fill, radius 4
+- **Question:** 24 / 32, weight 350, padding 24 above and below, 24px plus icon
+- **Answer:** body 16 / 24, --color-text-muted
+- **Line:** 1px --navy-100; the open item has a --blue-600 line
+- **Open:** the plus turns into a cross and the answer slides open
 
 > **To decide: Sample content.** The first review is the one on the Figma screen; the other two are placeholders until the client sends real reviews. The fade between reviews is my proposal.
 
 > **To decide: Insurer logos.** These logos are examples. The final list and permission to use each logo come from the client.
-
-### Map
-
-The map beside search results and saved lists, and the smaller one on a profile. Click a pin to choose it; the card shows who it is.
-
-- **Map:** radius 20, 1px --color-border-subtle. 584 x 566 beside results
-- **Pin:** 28 x 36, --blue-600 with a white dot. Hover: a little larger. Selected: --navy-900, larger, on top of the others
-- **Controls:** white, --shadow-default; zoom is one 40px-wide pill, the full-map button a 40px circle. 12px from the edge
-- **Map card:** appears for the selected pin, bottom left, 12px from the edges. 320 wide, radius 20, padding 12, 12px gap. Photo 56, radius 12. Close button top right. Reuses verified, rating, secondary and primary buttons
-- **Photo crop:** square, taken from the top of the picture so the face is never cut. This is the rule for every provider photo
-- **Location row:** radius 12, padding 12 / 16, 1px --color-border-subtle, name 14 / 20, address 12 / 16. Selected: --blue-600 border, --blue-50 fill
-- **Default:** the first location. One location: no list, only the address under the map
-- **Get directions:** opens Google Maps for the chosen location in a new tab
 
 ### Empty state
 
@@ -535,40 +570,6 @@ Shown where a list has nothing in it yet. It says what belongs here and gives on
 - **Action:** one primary button; a second, secondary one only when there is a real alternative
 - **Where:** saved doctors and clinics, search with no results (the map stays), recent chats
 - **In Figma:** UI Screens, 07 · Bookmarks: "Saved doctors · empty" and "Saved clinics · empty"
-
-### Account controls and menus
-
-The small parts the header is built from. Desktop shows three items. On tablet the control is compact, only the account icon, and the rest is in the account menu. On mobile everything is in the menu behind the burger.
-
-- **Menu:** 300px wide, padding 12, 4px gap, radius 20, --shadow-default
-- **Item:** 48px high, padding 12, radius 12, 16 / 24, 20px icon, hover --color-surface-tinted
-- **Switch:** the arrows change between accounts (personal, clinic) without signing out
-
-### Header
-
-A floating pill at the top of every page. Signed out it holds Sign in and Search with AI. Signed in, the bar keeps only Search with AI, and the account controls stand outside the bar, on the right.
-
-- **Desktop bar:** 76px high, padding 16 / 24, radius full, --color-surface-subtle (white on a grey page)
-- **Tablet bar:** 944 x 64, padding 0 / 24, no "More". Signed in: bar 776 wide, then the three account controls, 12px gap
-- **Mobile bar:** 350 x 64, padding 0 / 8 / 0 / 16, 32px mark, 44px menu button
-- **Mobile menu:** opens under the bar: 350 wide, padding 24, radius 20. Links 20 / 28. Signed in it adds the account, Saved providers, My appointments and Sign out; signed out a Sign in button. "More" opens in place
-- **Logo:** 28px high
-- **Links:** 14 / 20, 32px gap, hover --color-text-brand
-- **Account controls:** desktop: three items, outside the bar, 24px to its right. Tablet: compact, the account icon only. Mobile: everything is in the menu
-
-> **To decide: Header details.** The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: whether "More" in the mobile menu opens in place as shown here (my proposal), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).
-
-### Footer
-
-Brand Blue, full width. Four link columns on desktop and tablet, two by two on mobile. The desktop and tablet previews are scaled down to fit.
-
-- **Padding:** desktop 72 / 120, tablet 48 / 40, mobile 32 / 20
-- **Columns:** desktop: brand plus four. Tablet: brand and socials on top, four below. Mobile: two by two
-- **Text:** 14 / 20, white at 70%, headings white
-- **Social button:** 40px, white at 20%, 18px icon
-- **Divider:** white at 20%
-
-> **Fix in Figma: Footer links.** Insurance plans (For patients) and Blog (Company) were added here for the new pages. The Figma footer still has the old lists.
 
 ### My appointments
 

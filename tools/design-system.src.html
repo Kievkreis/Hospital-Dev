@@ -22,6 +22,12 @@
     <li><a href="#logo">Logo</a></li>
     <li><a href="#icons">Icons</a></li>
   </ul>
+  <h2>Navigation</h2>
+  <ul>
+    <li><a href="#account">Account controls and menus</a></li>
+    <li><a href="#header">Header</a></li>
+    <li><a href="#footer">Footer</a></li>
+  </ul>
   <h2>Components</h2>
   <ul>
     <li><a href="#buttons">Buttons</a></li>
@@ -43,15 +49,9 @@
     <li><a href="#search">Search</a></li>
     <li><a href="#dropdown">Dropdown</a></li>
     <li><a href="#datepicker">Date and time picker</a></li>
+    <li><a href="#map">Map and locations</a></li>
     <li><a href="#cards">Cards</a></li>
-    <li><a href="#map">Map</a></li>
     <li><a href="#empty">Empty state</a></li>
-  </ul>
-  <h2>Navigation</h2>
-  <ul>
-    <li><a href="#account">Account controls and menus</a></li>
-    <li><a href="#header">Header</a></li>
-    <li><a href="#footer">Footer</a></li>
   </ul>
   <h2>Pages</h2>
   <ul>
@@ -204,6 +204,180 @@
 
 <div class="ds-groupwrap"><h2 class="ds-group">Components</h2>
 
+<section class="ds-section" id="account">
+  <h2>Account controls and menus</h2>
+  <p>The small parts the header is built from. Desktop shows three items. On tablet the control is compact, only the account icon, and the rest is in the account menu. On mobile everything is in the menu behind the burger.</p>
+  <h3>Account controls</h3>
+  <div class="demo demo--subtle">
+    <div class="row row--top" style="gap:48px">
+      <div><span class="cap">Desktop. Three items: my appointments, notifications, account. Point or click</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false">{{i:calendar}}</button><button id="demo-bell" class="m-bell" data-m-bell aria-label="Notifications, 2 new" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m-bell__wr" d="M21.5 4.5c1.2 1.6 1.8 3.4 1.8 5.5"/><path class="m-bell__wl" d="M2.5 4.5C1.3 6.1.7 7.9.7 10"/><path class="m-bell__clapper" d="M10.268 21a2 2 0 0 0 3.464 0"/><g class="m-bell__body"><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></g></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
+      <div><span class="cap">Tablet. The same three items, to the right of the bar</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="true">{{i:calendar}}</button><button aria-label="Notifications, 2 new" aria-pressed="false">{{i:bell}}<span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="false">{{i:user}}</button></div></div>
+    </div>
+    <p style="margin-top:20px"><button class="h-btn h-btn--secondary" type="button" data-m-bell-ring="#demo-bell">{{i:bell}}Simulate a new message</button></p>
+  </div>
+  <h3>Account menu</h3>
+  <div class="demo demo--subtle">
+    <div class="row row--top" style="gap:48px">
+      <div><span class="cap">Opens from the account button</span>
+        <div class="h-accountmenu">
+          <div class="h-accountmenu__id"><span class="h-avatar" style="width:40px;height:40px">{{i:user}}</span><div><b>Alex Morgan</b><span>Personal account</span></div></div>
+          <a class="h-accountmenu__item is-hover" href="#account">{{i:settings-2}}Account settings</a>
+          <a class="h-accountmenu__item" href="#account">{{i:calendar}}My appointments</a>
+          <a class="h-accountmenu__item" href="#account">{{i:bookmark}}Saved providers</a>
+          <a class="h-accountmenu__item" href="#account">{{i:history}}Recent chats</a>
+          <hr>
+          <a class="h-accountmenu__item" href="#account">{{i:log-out}}Sign out</a>
+          <button class="h-accountmenu__switch" aria-label="Switch account, alex.morgan@example.com">alex.morgan@example.com{{i:arrow-right-left}}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Menu</dt><dd>300px wide, padding 12, 4px gap, radius 20, <code>--shadow-default</code></dd></div>
+    <div><dt>Item</dt><dd>48px high, padding 12, radius 12, 16 / 24, 20px icon, hover <code>--color-surface-tinted</code></dd></div>
+    <div><dt>Switch</dt><dd>the arrows change between accounts (personal, clinic) without signing out</dd></div>
+  </dl>
+  <h3>"More" menu</h3>
+  <div class="demo">
+    <div class="row row--top" style="gap:48px">
+      <div><span class="cap">Open</span>
+        <ul class="h-navmenu"><li><a href="#account">About</a></li><li><a class="is-hover" href="#account">Blog</a></li><li><a href="#account">Careers</a></li><li><a href="#account">Contact</a></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ds-section" id="header">
+  <h2>Header</h2>
+  <p>A floating pill at the top of every page. Signed out it holds Sign in and Search with AI. Signed in, the bar keeps only Search with AI, and the account controls stand outside the bar, on the right.</p>
+  <div data-tabs>
+  <div class="h-seg h-seg--light ds-tabs" data-m-seg role="group" aria-label="Screen size"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Tablet</button><button type="button" aria-pressed="false">Mobile</button></div>
+  <div class="demo demo--flush" data-tab-panel>
+    <div class="frame frame--white"><div class="canvas-1200">
+      <span class="cap">Signed out</span>
+      <div class="h-header"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a><button class="h-navlink" aria-expanded="false">More{{i:chevron-down}}</button></nav><div class="h-header__actions"><a class="h-navlink" href="#header">Sign in</a><button class="h-btn h-btn--primary">Search with AI</button></div></div>
+    </div></div>
+    <div class="frame"><div class="canvas-1200">
+      <span class="cap">Signed in. The account controls are a separate piece, outside the bar</span>
+      <div class="h-headerrow"><div class="h-header h-header--on-white"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, signed in"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a><button class="h-navlink" aria-expanded="false">More{{i:chevron-down}}</button></nav><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button></div></div><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false">{{i:calendar}}</button><button aria-label="Notifications, 2 new" aria-pressed="false">{{i:bell}}<span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
+    </div></div>
+    <div class="frame frame--white"><div class="canvas-1200">
+      <span class="cap">Search</span>
+      <div class="h-header" style="gap:12px">
+        <input aria-label="Search" placeholder="Search here" style="flex:1;border:0;outline:0;background:transparent;font:400 16px/24px var(--font-sans);color:var(--color-text-secondary)">
+        <button class="h-iconbtn h-iconbtn--ghost" style="background:var(--white)" aria-label="Voice input">{{i:mic}}</button><button class="h-iconbtn h-iconbtn--primary" aria-label="Close search">{{i:x}}</button>
+      </div>
+    </div></div>
+  </div>
+  <div class="demo demo--flush" data-tab-panel hidden>
+    <div class="frame frame--white"><span class="cap">Tablet, 944 wide. Signed out</span>
+      <div class="h-header h-header--tablet"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, tablet"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a></nav><div class="h-header__actions"><a class="h-navlink" href="#header">Sign in</a><button class="h-btn h-btn--primary">Search with AI</button></div></div>
+    </div>
+    <div class="frame"><span class="cap">Signed in. The bar is 776 wide; the three account controls stand outside it, 12px to the right</span>
+      <div class="h-headerrow h-headerrow--tablet"><div class="h-header h-header--tablet h-header--on-white"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, tablet, signed in"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a></nav><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button></div></div><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false">{{i:calendar}}</button><button aria-label="Notifications, 2 new" aria-pressed="false">{{i:bell}}<span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
+    </div>
+  </div>
+  <div class="demo demo--flush" data-tab-panel hidden>
+    <div class="frame frame--white"><span class="cap">Mobile, 350 wide. Signed out</span>
+      <div class="h-header h-header--mobile"><a href="#header"><img class="h-header__mark" src="assets/logo/hospital-mark.svg" alt="Hospital.com" width="32" height="32"></a><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button><button class="h-header__menu" type="button" aria-label="Open menu"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div>
+    </div>
+    <div class="frame"><div class="row row--top" style="gap:32px">
+      <div><span class="cap">Menu open, signed out. Try the cross and "More"</span><div class="h-mmenu" data-mmenu>
+        <div class="h-header h-header--mobile"><a href="#header"><img class="h-header__mark" src="assets/logo/hospital-mark.svg" alt="Hospital.com" width="32" height="32"></a><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button><button class="h-header__menu" type="button" aria-label="Close menu" aria-expanded="true" data-mmenu-toggle>{{i:x}}</button></div></div>
+        <div class="h-mmenu__panel"><nav aria-label="Example: mobile menu"><a href="#header">Find care</a><a href="#header">Global care</a><a href="#header">For providers</a><button type="button" aria-expanded="false" data-mmenu-more>More{{i:chevron-down}}</button><div class="h-mmenu__sub"><div><a href="#header">About</a><a href="#header">Blog</a><a href="#header">Careers</a><a href="#header">Contact</a></div></div></nav><a class="h-btn h-btn--secondary" href="#header">Sign in</a></div>
+      </div></div>
+      <div><span class="cap">Menu open, signed in</span><div class="h-mmenu" data-mmenu>
+        <div class="h-header h-header--mobile"><a href="#header"><img class="h-header__mark" src="assets/logo/hospital-mark.svg" alt="Hospital.com" width="32" height="32"></a><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button><button class="h-header__menu" type="button" aria-label="Close menu" aria-expanded="true" data-mmenu-toggle>{{i:x}}</button></div></div>
+        <div class="h-mmenu__panel"><nav aria-label="Example: mobile menu"><a href="#header">Find care</a><a href="#header">Global care</a><a href="#header">For providers</a><button type="button" aria-expanded="false" data-mmenu-more>More{{i:chevron-down}}</button><div class="h-mmenu__sub"><div><a href="#header">About</a><a href="#header">Blog</a><a href="#header">Careers</a><a href="#header">Contact</a></div></div></nav><div class="h-mmenu__acct"><div class="h-mmenu__id"><span class="h-av h-av--40" aria-hidden="true">{{i:user}}</span><span><strong>Alex Morgan</strong><small>Personal account</small></span></div><a href="#header">{{i:bookmark}}Saved providers</a><a href="#header">{{i:calendar}}My appointments</a><a href="#header">{{i:log-out}}Sign out</a></div></div>
+      </div></div>
+    </div></div>
+  </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Desktop bar</dt><dd>76px high, padding 16 / 24, radius full, <code>--color-surface-subtle</code> (white on a grey page)</dd></div>
+    <div><dt>Tablet bar</dt><dd>944 x 64, padding 0 / 24, no "More". Signed in: bar 776 wide, then the three account controls, 12px gap</dd></div>
+    <div><dt>Mobile bar</dt><dd>350 x 64, padding 0 / 8 / 0 / 16, 32px mark, 44px menu button</dd></div>
+    <div><dt>Mobile menu</dt><dd>opens under the bar: 350 wide, padding 24, radius 20. Links 20 / 28. Signed in it adds the account, Saved providers, My appointments and Sign out; signed out a Sign in button. "More" opens in place</dd></div>
+    <div><dt>Logo</dt><dd>28px high</dd></div>
+    <div><dt>Links</dt><dd>14 / 20, 32px gap, hover <code>--color-text-brand</code></dd></div>
+    <div><dt>Account controls</dt><dd>desktop: three items, outside the bar, 24px to its right. Tablet: compact, the account icon only. Mobile: everything is in the menu</dd></div>
+  </dl>
+  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Header details.</strong> The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: whether "More" in the mobile menu opens in place as shown here (my proposal), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).</span></p>
+</section>
+
+<section class="ds-section" id="footer">
+  <h2>Footer</h2>
+  <p>Brand Blue, full width. Four link columns on desktop and tablet, two by two on mobile. The desktop and tablet previews are scaled down to fit.</p>
+  <div data-tabs>
+  <div class="h-seg h-seg--light ds-tabs" data-m-seg role="group" aria-label="Screen size"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Tablet</button><button type="button" aria-pressed="false">Mobile</button></div>
+  <div class="demo demo--flush" data-tab-panel><div class="scaled" data-width="1440">
+    <footer class="h-footer" style="width:1440px">
+      <div class="h-footer__top">
+        <div class="h-footer__brand">
+          <img src="assets/logo/hospital-logo-horizontal-white.svg" alt="Hospital.com" width="197" height="42">
+          <p>Smarter search for better care. A single place to understand your options, find providers, and take the next step, locally or globally.</p>
+          <div class="h-footer__socials"><a href="#footer" aria-label="Facebook">{{i:facebook}}</a><a href="#footer" aria-label="YouTube">{{i:youtube}}</a><a href="#footer" aria-label="Instagram">{{i:instagram}}</a><a href="#footer" aria-label="TikTok">{{i:tiktok}}</a></div>
+        </div>
+        <div><h3>For patients</h3><ul><li><a href="#footer">AI Health Assistant</a></li><li><a href="#footer">Find local care</a></li><li><a href="#footer">Find global care</a></li><li><a href="#footer">Insurance plans</a></li><li><a href="#footer">Patient login</a></li><li><a href="#footer">Patient sign up</a></li></ul></div>
+        <div><h3>For providers</h3><ul><li><a href="#footer">Claim your profile</a></li><li><a href="#footer">Pricing</a></li><li><a href="#footer">Register as a provider</a></li><li><a href="#footer">Login as a provider</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="#footer">About</a></li><li><a href="#footer">Blog</a></li><li><a href="#footer">Careers</a></li><li><a href="#footer">Contact</a></li></ul></div>
+        <div><h3>Legal</h3><ul><li><a href="#footer">Terms</a></li><li><a href="#footer">Privacy</a></li><li><a href="#footer">AI &amp; medical disclaimer</a></li><li><a href="#footer">Safety information</a></li></ul></div>
+      </div>
+      <div class="h-footer__bottom">
+        <p>Hospital.com provides health information and navigation. It is not a substitute for professional medical advice, diagnosis, or treatment. If this is an emergency, contact your local emergency services.</p>
+        <span>© 2026 Hospital.com</span>
+      </div>
+    </footer>
+  </div></div>
+  <div class="demo demo--flush" data-tab-panel hidden><div class="scaled" data-width="1024">
+    <footer class="h-footer h-footer--tablet" style="width:1024px">
+      <div class="h-footer__top">
+        <div class="h-footer__brand">
+          <img src="assets/logo/hospital-logo-horizontal-white.svg" alt="Hospital.com" width="197" height="42">
+          <p>Smarter search for better care. A single place to understand your options, find providers, and take the next step, locally or globally.</p>
+          <div class="h-footer__socials"><a href="#footer" aria-label="Facebook">{{i:facebook}}</a><a href="#footer" aria-label="YouTube">{{i:youtube}}</a><a href="#footer" aria-label="Instagram">{{i:instagram}}</a><a href="#footer" aria-label="TikTok">{{i:tiktok}}</a></div>
+        </div>
+        <div><h3>For patients</h3><ul><li><a href="#footer">AI Health Assistant</a></li><li><a href="#footer">Find local care</a></li><li><a href="#footer">Find global care</a></li><li><a href="#footer">Insurance plans</a></li><li><a href="#footer">Patient login</a></li><li><a href="#footer">Patient sign up</a></li></ul></div>
+        <div><h3>For providers</h3><ul><li><a href="#footer">Claim your profile</a></li><li><a href="#footer">Pricing</a></li><li><a href="#footer">Register as a provider</a></li><li><a href="#footer">Login as a provider</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="#footer">About</a></li><li><a href="#footer">Blog</a></li><li><a href="#footer">Careers</a></li><li><a href="#footer">Contact</a></li></ul></div>
+        <div><h3>Legal</h3><ul><li><a href="#footer">Terms</a></li><li><a href="#footer">Privacy</a></li><li><a href="#footer">AI &amp; medical disclaimer</a></li><li><a href="#footer">Safety information</a></li></ul></div>
+      </div>
+      <div class="h-footer__bottom">
+        <p>Hospital.com provides health information and navigation. It is not a substitute for professional medical advice, diagnosis, or treatment. If this is an emergency, contact your local emergency services.</p>
+        <span>© 2026 Hospital.com</span>
+      </div>
+    </footer>
+  </div></div>
+  <div class="demo demo--subtle" data-tab-panel hidden>
+    <footer class="h-footer h-footer--mobile" style="width:390px">
+      <div class="h-footer__top">
+        <div class="h-footer__brand">
+          <img src="assets/logo/hospital-logo-horizontal-white.svg" alt="Hospital.com" width="197" height="42">
+          <p>Smarter search for better care. A single place to understand your options, find providers, and take the next step, locally or globally.</p>
+          <div class="h-footer__socials"><a href="#footer" aria-label="Facebook">{{i:facebook}}</a><a href="#footer" aria-label="YouTube">{{i:youtube}}</a><a href="#footer" aria-label="Instagram">{{i:instagram}}</a><a href="#footer" aria-label="TikTok">{{i:tiktok}}</a></div>
+        </div>
+        <div><h3>For patients</h3><ul><li><a href="#footer">AI Health Assistant</a></li><li><a href="#footer">Find local care</a></li><li><a href="#footer">Find global care</a></li><li><a href="#footer">Insurance plans</a></li><li><a href="#footer">Patient login</a></li><li><a href="#footer">Patient sign up</a></li></ul></div>
+        <div><h3>For providers</h3><ul><li><a href="#footer">Claim your profile</a></li><li><a href="#footer">Pricing</a></li><li><a href="#footer">Register as a provider</a></li><li><a href="#footer">Login as a provider</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="#footer">About</a></li><li><a href="#footer">Blog</a></li><li><a href="#footer">Careers</a></li><li><a href="#footer">Contact</a></li></ul></div>
+        <div><h3>Legal</h3><ul><li><a href="#footer">Terms</a></li><li><a href="#footer">Privacy</a></li><li><a href="#footer">AI &amp; medical disclaimer</a></li><li><a href="#footer">Safety information</a></li></ul></div>
+      </div>
+      <div class="h-footer__bottom">
+        <p>Hospital.com provides health information and navigation. It is not a substitute for professional medical advice, diagnosis, or treatment. If this is an emergency, contact your local emergency services.</p>
+        <span>© 2026 Hospital.com</span>
+      </div>
+    </footer>
+  </div>
+  </div>
+  <dl class="spec">
+    <div><dt>Padding</dt><dd>desktop 72 / 120, tablet 48 / 40, mobile 32 / 20</dd></div>
+    <div><dt>Columns</dt><dd>desktop: brand plus four. Tablet: brand and socials on top, four below. Mobile: two by two</dd></div>
+    <div><dt>Text</dt><dd>14 / 20, white at 70%, headings white</dd></div>
+    <div><dt>Social button</dt><dd>40px, white at 20%, 18px icon</dd></div>
+    <div><dt>Divider</dt><dd>white at 20%</dd></div>
+  </dl>
+  <p class="note note--fix">{{i:circle-alert}}<span><span class="note__tag">Fix in Figma</span><strong>Footer links.</strong> Insurance plans (For patients) and Blog (Company) were added here for the new pages. The Figma footer still has the old lists.</span></p>
+</section>
+
 <section class="ds-section" id="buttons">
   <h2>Buttons</h2>
   <p>One size. Primary for the main action of a view, Secondary next to it, Ghost for low-emphasis actions, Inverse on Brand Blue. Leading and trailing icons are optional.</p>
@@ -346,7 +520,7 @@
   <h2>Tooltip and toast</h2>
   <p>A tooltip names an icon-only control when someone points at it or reaches it with the keyboard. A toast confirms something that just happened and goes away by itself.</p>
   <div class="demo"><div class="row row--top" style="gap:48px">
-    <div><span class="cap">Tooltip. Point at a button</span><div class="row" style="gap:16px;padding-top:36px"><span class="h-tip" data-tip="Save provider"><button class="h-iconbtn h-iconbtn--neutral" type="button" aria-label="Save provider">{{i:bookmark}}</button></span><span class="h-tip is-shown" data-tip="Notifications"><button class="h-iconbtn h-iconbtn--neutral" type="button" aria-label="Notifications">{{i:bell}}</button></span></div></div>
+    <div><span class="cap">Tooltip. Point at a button, then click: the bookmark fills, the bell rings</span><div class="row" style="gap:16px;padding-top:36px"><span class="h-tip" data-tip="Save provider"><button class="h-iconbtn h-iconbtn--neutral m-save" data-m-save aria-pressed="false" aria-label="Save provider"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></span><span class="h-tip" data-tip="Notifications"><button class="h-iconbtn h-iconbtn--neutral m-bell" onclick="this.ring&&this.ring()" data-m-bell aria-label="Notifications" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m-bell__wr" d="M21.5 4.5c1.2 1.6 1.8 3.4 1.8 5.5"/><path class="m-bell__wl" d="M2.5 4.5C1.3 6.1.7 7.9.7 10"/><path class="m-bell__clapper" d="M10.268 21a2 2 0 0 0 3.464 0"/><g class="m-bell__body"><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></g></svg></button></span></div></div>
     <div><span class="cap">Toast</span><div class="h-toasts h-toasts--static"><div class="h-toast h-toast--success" role="status"><i>{{i:check}}</i><span>Provider saved</span><button type="button" aria-label="Dismiss">{{i:x}}</button></div><div class="h-toast" role="status"><i>{{i:bell}}</i><span>We sent a new code to your email</span><button type="button" aria-label="Dismiss">{{i:x}}</button></div><div class="h-toast h-toast--error" role="alert"><i>{{i:circle-alert}}</i><span>Could not save. Check your connection and try again</span><button type="button" aria-label="Dismiss">{{i:x}}</button></div></div>
       <p style="margin-top:16px"><button class="h-btn h-btn--secondary" type="button" data-toast="Provider saved">Show a toast</button></p></div>
   </div></div>
@@ -537,8 +711,8 @@
   <h3 id="searchbar">Search bar, three fields</h3>
   <p>The classic search on the results page: what, where and insurance in one bar. Type in any of the three, then search. The row under it only holds what the bar does not cover.</p>
   <div class="demo demo--subtle"><div class="stack">
-    <div><span class="cap">Empty</span><form class="h-searchbar" role="search" onsubmit="return false"><label class="h-searchbar__field">{{i:briefcase-medical}}<input type="search" aria-label="Doctor, condition or procedure" placeholder="Doctor, condition or procedure"></label><label class="h-searchbar__field">{{i:map-pin}}<input type="text" aria-label="Location" placeholder="Near me"></label><label class="h-searchbar__field">{{i:shield}}<input type="text" aria-label="Insurance" placeholder="Add insurance"></label><button class="h-iconbtn h-iconbtn--primary" type="submit" aria-label="Search">{{i:search}}</button></form></div>
-    <div><span class="cap">Filled</span><form class="h-searchbar" role="search" onsubmit="return false"><label class="h-searchbar__field">{{i:briefcase-medical}}<input type="search" aria-label="Doctor, condition or procedure" value="Physiotherapist"></label><label class="h-searchbar__field">{{i:map-pin}}<input type="text" aria-label="Location" value="Toronto, ON"></label><label class="h-searchbar__field">{{i:shield}}<input type="text" aria-label="Insurance" placeholder="Add insurance"></label><button class="h-iconbtn h-iconbtn--primary" type="submit" aria-label="Search">{{i:search}}</button></form></div>
+    <div><span class="cap">Desktop and tablet</span><form class="h-searchbar" role="search" onsubmit="return false"><label class="h-searchbar__field">{{i:briefcase-medical}}<input type="search" aria-label="Doctor, condition or procedure" placeholder="Doctor, condition or procedure"></label><label class="h-searchbar__field">{{i:map-pin}}<input type="text" aria-label="Location" placeholder="Near me"></label><label class="h-searchbar__field">{{i:shield}}<input type="text" aria-label="Insurance" placeholder="Add insurance"></label><button class="h-iconbtn h-iconbtn--primary" type="submit" aria-label="Search">{{i:search}}</button></form></div>
+    <div><span class="cap">Phone, 350 wide. Only the first field; place and insurance are in the Filters sheet</span><form class="h-searchbar h-searchbar--mobile" role="search" onsubmit="return false"><label class="h-searchbar__field">{{i:briefcase-medical}}<input type="search" aria-label="Doctor, condition or procedure" placeholder="Doctor, condition or procedure"></label><label class="h-searchbar__field">{{i:map-pin}}<input type="text" aria-label="Location" placeholder="Near me"></label><label class="h-searchbar__field">{{i:shield}}<input type="text" aria-label="Insurance" placeholder="Add insurance"></label><button class="h-iconbtn h-iconbtn--primary" type="submit" aria-label="Search">{{i:search}}</button></form></div>
   </div></div>
   <dl class="spec"><div><dt>Bar</dt><dd>60px high, radius full, padding 8 / 8 / 8 / 24, 1px <code>--color-border-default</code>, default shadow</dd></div><div><dt>Fields</dt><dd>equal width, 16px icon, 16 / 24 text, 1px divider between them</dd></div><div><dt>Button</dt><dd>primary icon button, 44px</dd></div><div><dt>Phones</dt><dd>only the first field shows; location and insurance move into the Filters sheet</dd></div></dl>
   <h3>Filter bar</h3>
@@ -558,15 +732,53 @@
   <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>New.</strong> Figma has no calendar; the "Any day" filter and "More" on the provider card need one. This is my proposal, built from the date slot colours.</span></p>
 </section>
 
+<section class="ds-section" id="map">
+  <h2>Map</h2>
+  <p>The map beside search results and saved lists, and the smaller one on a profile. Click a pin to choose it; the card shows who it is.</p>
+  <div class="demo"><div class="h-map" data-map>
+    <div class="h-map__layer"><svg class="h-map__bg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="520" fill="#f1efe9"/><path d="M430 0h170l40 150-60 120-110-30-70-120z" fill="#d5e6c3"/><path d="M0 300h70l30 40h60v36H90l-30 44H0z" fill="#bfdcf0"/><path d="M620 380h90v60h-90z" fill="#d5e6c3"/><g stroke="#fff" stroke-width="6" fill="none"><path d="M-10 90 820 60M-10 210 820 250M-10 420 820 390M-10 500 820 470M120-10 150 530M300-10 280 530M520 250 500 530M700-10 720 530"/></g><g stroke="#fff" stroke-width="3" fill="none"><path d="M-10 150 420 140M-10 330 820 320M200-10 220 530M380 240 370 530M600 260 610 530M40-10 60 530M-10 30 430 20M640 120 820 130"/></g><path d="M-10 250C120 200 200 80 330-10" stroke="#c9c9c9" stroke-width="9" fill="none"/><path d="M430 0c60 110 70 200 190 250l200 20" stroke="#d6d6d6" stroke-width="7" fill="none"/><g font-family="Aspekta, sans-serif" font-size="11" fill="#7b8794" letter-spacing=".08em"><text x="330" y="372">BUSHWICK</text><text x="560" y="190">HIGHLAND PARK</text><text x="70" y="470">WILLIAMSBURG</text><text x="640" y="300">EAST NEW YORK</text></g></svg><button class="h-pin" type="button" style="left:52%;top:58%" aria-pressed="true" aria-label="Emily Carter, Orthopedist" data-name="Emily Carter" data-spec="Orthopedist" data-rate="4.9" data-dist="1.2 km"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></button><button class="h-pin" type="button" style="left:40%;top:72%" aria-pressed="false" aria-label="Solomia Freid, Physiotherapist" data-name="Solomia Freid" data-spec="Physiotherapist" data-rate="4.8" data-dist="2.1 km"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></button><button class="h-pin" type="button" style="left:66%;top:74%" aria-pressed="false" aria-label="Daniel Okafor, Family medicine" data-name="Daniel Okafor" data-spec="Family medicine" data-rate="4.7" data-dist="2.6 km"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></button><button class="h-pin" type="button" style="left:72%;top:84%" aria-pressed="false" aria-label="Maya Lindqvist, Dermatologist" data-name="Maya Lindqvist" data-spec="Dermatologist" data-rate="4.9" data-dist="3.0 km"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></button><button class="h-pin" type="button" style="left:57%;top:88%" aria-pressed="false" aria-label="Jonas Weber, Dentist" data-name="Jonas Weber" data-spec="Dentist" data-rate="4.6" data-dist="3.4 km"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></button></div>
+    <div class="h-map__zoom" role="group" aria-label="Zoom"><button type="button" aria-label="Zoom in" data-zoom="1">{{i:plus}}</button><button type="button" aria-label="Zoom out" data-zoom="-1">{{i:minus}}</button></div>
+    <button class="h-map__expand" type="button" aria-label="Open the full map"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+    <article class="h-mapcard" aria-live="polite"><div class="h-mapcard__top"><img class="h-mapcard__photo" src="assets/photos/thumbs/doctors/doctor-12-female-doctor-arms-crossed-clinic.jpg" alt="" width="56" height="56"><div><p class="h-provider__name"><span data-f="name">Emily Carter</span><span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></p><p class="h-meta"><span data-f="spec">Orthopedist</span></p><p class="h-meta"><span class="h-rating">{{i:star}}<span data-f="rate">4.9</span></span><a href="#map">128 reviews</a><span><span data-f="dist">1.2 km</span> away</span></p></div><button class="h-mapcard__close" type="button" aria-label="Close" data-mapcard-close>{{i:x}}</button></div><div class="h-mapcard__actions"><a class="h-btn h-btn--secondary" href="#map">View profile</a><a class="h-btn h-btn--primary" href="#map">Request</a></div></article>
+  </div></div>
+  <div class="demo"><div class="row" style="gap:40px"><div><span class="cap">Pin</span><span class="h-pin h-pin--static"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></span></div><div><span class="cap">Hover</span><span class="h-pin h-pin--static is-hover"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></span></div><div><span class="cap">Selected</span><span class="h-pin h-pin--static" aria-pressed="true"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></span></div><div><span class="cap">Zoom</span><div class="h-map__zoom h-map__zoom--static"><button type="button" aria-label="Zoom in">{{i:plus}}</button><button type="button" aria-label="Zoom out">{{i:minus}}</button></div></div><div><span class="cap">Full map</span><button class="h-map__expand h-map__expand--static" type="button" aria-label="Open the full map"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div></div></div>
+  <dl class="spec"><div><dt>Map</dt><dd>radius 20, 1px <code>--color-border-subtle</code>. 584 x 566 beside results</dd></div><div><dt>Pin</dt><dd>28 x 36, <code>--blue-600</code> with a white dot. Hover: a little larger. Selected: <code>--navy-900</code>, larger, on top of the others</dd></div><div><dt>Controls</dt><dd>white, <code>--shadow-default</code>; zoom is one 40px-wide pill, the full-map button a 40px circle. 12px from the edge</dd></div><div><dt>Map card</dt><dd>appears for the selected pin, bottom left, 12px from the edges. 320 wide, radius 20, padding 12, 12px gap. Photo 56, radius 12. Close button top right. Reuses verified, rating, secondary and primary buttons</dd></div><div><dt>Photo crop</dt><dd>square, taken from the top of the picture so the face is never cut. This is the rule for every provider photo</dd></div></dl>
+  <h3 id="locations">Several locations</h3>
+  <p>When a doctor or clinic works at more than one address. The first location is chosen by default; choosing another moves the pin, and the booking card uses the chosen location.</p>
+  <div data-tabs>
+  <div class="h-seg h-seg--light ds-tabs" data-m-seg role="group" aria-label="Number of locations"><span class="h-seg__pill"></span><button type="button" aria-pressed="false">One</button><button type="button" aria-pressed="true">Three</button><button type="button" aria-pressed="false">More than three</button></div>
+  <div class="demo" data-tab-panel hidden><div class="h-loc" data-loc>
+    <div class="h-map h-map--small"><div class="h-map__layer"><svg class="h-map__bg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="520" fill="#f1efe9"/><path d="M430 0h170l40 150-60 120-110-30-70-120z" fill="#d5e6c3"/><path d="M0 300h70l30 40h60v36H90l-30 44H0z" fill="#bfdcf0"/><path d="M620 380h90v60h-90z" fill="#d5e6c3"/><g stroke="#fff" stroke-width="6" fill="none"><path d="M-10 90 820 60M-10 210 820 250M-10 420 820 390M-10 500 820 470M120-10 150 530M300-10 280 530M520 250 500 530M700-10 720 530"/></g><g stroke="#fff" stroke-width="3" fill="none"><path d="M-10 150 420 140M-10 330 820 320M200-10 220 530M380 240 370 530M600 260 610 530M40-10 60 530M-10 30 430 20M640 120 820 130"/></g><path d="M-10 250C120 200 200 80 330-10" stroke="#c9c9c9" stroke-width="9" fill="none"/><path d="M430 0c60 110 70 200 190 250l200 20" stroke="#d6d6d6" stroke-width="7" fill="none"/><g font-family="Aspekta, sans-serif" font-size="11" fill="#7b8794" letter-spacing=".08em"><text x="330" y="372">BUSHWICK</text><text x="560" y="190">HIGHLAND PARK</text><text x="70" y="470">WILLIAMSBURG</text><text x="640" y="300">EAST NEW YORK</text></g></svg><span class="h-pin h-pin--static" aria-pressed="true" style="left:44%;top:60%"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></span></div></div>
+    <p class="h-loc__addr"><strong>Clinica IMED Toronto</strong><small>123 Maple Street, Toronto, ON, Canada</small></p>
+    <a class="h-btn h-btn--secondary" href="#map">Get directions{{i:arrow-right}}</a>
+  </div></div>
+  <div class="demo" data-tab-panel><div class="h-loc" data-loc>
+    <div class="h-map h-map--small"><div class="h-map__layer"><svg class="h-map__bg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="520" fill="#f1efe9"/><path d="M430 0h170l40 150-60 120-110-30-70-120z" fill="#d5e6c3"/><path d="M0 300h70l30 40h60v36H90l-30 44H0z" fill="#bfdcf0"/><path d="M620 380h90v60h-90z" fill="#d5e6c3"/><g stroke="#fff" stroke-width="6" fill="none"><path d="M-10 90 820 60M-10 210 820 250M-10 420 820 390M-10 500 820 470M120-10 150 530M300-10 280 530M520 250 500 530M700-10 720 530"/></g><g stroke="#fff" stroke-width="3" fill="none"><path d="M-10 150 420 140M-10 330 820 320M200-10 220 530M380 240 370 530M600 260 610 530M40-10 60 530M-10 30 430 20M640 120 820 130"/></g><path d="M-10 250C120 200 200 80 330-10" stroke="#c9c9c9" stroke-width="9" fill="none"/><path d="M430 0c60 110 70 200 190 250l200 20" stroke="#d6d6d6" stroke-width="7" fill="none"/><g font-family="Aspekta, sans-serif" font-size="11" fill="#7b8794" letter-spacing=".08em"><text x="330" y="372">BUSHWICK</text><text x="560" y="190">HIGHLAND PARK</text><text x="70" y="470">WILLIAMSBURG</text><text x="640" y="300">EAST NEW YORK</text></g></svg><span class="h-pin h-pin--static" aria-pressed="true" style="left:44%;top:60%"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></span></div></div>
+    <div class="h-loc__list" role="radiogroup" aria-label="Location">
+      <button type="button" role="radio" aria-checked="true" data-x="44" data-y="60"><i></i><span><strong>Clinica IMED Toronto</strong><small>123 Maple Street, Toronto, ON, Canada</small></span></button>
+      <button type="button" role="radio" aria-checked="false" data-x="68" data-y="38"><i></i><span><strong>Lakeshore Medical Centre</strong><small>48 Harbour Road, Toronto, ON, Canada</small></span></button>
+      <button type="button" role="radio" aria-checked="false" data-x="28" data-y="78"><i></i><span><strong>Riverside Family Health</strong><small>910 Queen Street West, Toronto, ON, Canada</small></span></button>
+    </div>
+    <a class="h-btn h-btn--secondary" href="#map">Get directions{{i:arrow-right}}</a>
+  </div></div>
+  <div class="demo" data-tab-panel hidden><div class="h-loc" data-loc>
+    <div class="h-map h-map--small"><div class="h-map__layer"><svg class="h-map__bg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="520" fill="#f1efe9"/><path d="M430 0h170l40 150-60 120-110-30-70-120z" fill="#d5e6c3"/><path d="M0 300h70l30 40h60v36H90l-30 44H0z" fill="#bfdcf0"/><path d="M620 380h90v60h-90z" fill="#d5e6c3"/><g stroke="#fff" stroke-width="6" fill="none"><path d="M-10 90 820 60M-10 210 820 250M-10 420 820 390M-10 500 820 470M120-10 150 530M300-10 280 530M520 250 500 530M700-10 720 530"/></g><g stroke="#fff" stroke-width="3" fill="none"><path d="M-10 150 420 140M-10 330 820 320M200-10 220 530M380 240 370 530M600 260 610 530M40-10 60 530M-10 30 430 20M640 120 820 130"/></g><path d="M-10 250C120 200 200 80 330-10" stroke="#c9c9c9" stroke-width="9" fill="none"/><path d="M430 0c60 110 70 200 190 250l200 20" stroke="#d6d6d6" stroke-width="7" fill="none"/><g font-family="Aspekta, sans-serif" font-size="11" fill="#7b8794" letter-spacing=".08em"><text x="330" y="372">BUSHWICK</text><text x="560" y="190">HIGHLAND PARK</text><text x="70" y="470">WILLIAMSBURG</text><text x="640" y="300">EAST NEW YORK</text></g></svg><span class="h-pin h-pin--static" aria-pressed="true" style="left:44%;top:60%"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></span></div></div>
+    <div class="h-loc__list" role="radiogroup" aria-label="Location">
+      <button type="button" role="radio" aria-checked="true" data-x="44" data-y="60"><i></i><span><strong>Clinica IMED Toronto</strong><small>123 Maple Street, Toronto, ON, Canada</small></span></button>
+      <button type="button" role="radio" aria-checked="false" data-x="68" data-y="38"><i></i><span><strong>Lakeshore Medical Centre</strong><small>48 Harbour Road, Toronto, ON, Canada</small></span></button>
+      <button type="button" role="radio" aria-checked="false" data-x="28" data-y="78"><i></i><span><strong>Riverside Family Health</strong><small>910 Queen Street West, Toronto, ON, Canada</small></span></button>
+    <details class="h-loc__more"><summary class="h-link">Show 2 more locations{{i:chevron-down}}</summary><button type="button" role="radio" aria-checked="false" data-x="58" data-y="72"><i></i><span><strong>Don Valley Clinic</strong><small>15 Overlea Boulevard, Toronto, ON, Canada</small></span></button><button type="button" role="radio" aria-checked="false" data-x="20" data-y="34"><i></i><span><strong>High Park Health Centre</strong><small>270 Roncesvalles Avenue, Toronto, ON, Canada</small></span></button></details></div>
+    <a class="h-btn h-btn--secondary" href="#map">Get directions{{i:arrow-right}}</a>
+  </div></div>
+  </div>
+  <dl class="spec"><div><dt>Location row</dt><dd>radius 12, padding 12 / 16, 1px <code>--color-border-subtle</code>, name 14 / 20, address 12 / 16. Selected: <code>--blue-600</code> border, <code>--blue-50</code> fill</dd></div><div><dt>Default</dt><dd>the first location. One location: no list, only the address under the map</dd></div><div><dt>More than three</dt><dd>the first three show; "Show N more locations" opens the rest in place</dd></div><div><dt>Get directions</dt><dd>opens Google Maps for the chosen location in a new tab</dd></div></dl>
+</section>
+
 <section class="ds-section" id="cards">
   <h2>Cards</h2>
   <p>Cards, from the smallest up to the full provider card. The parts they share, the date slot and the rating, are higher on the page. They are assembled from parts already on this page: tags, links, the verified mark, the save button with its burst, buttons and the rating.</p>
   <h3>Treatment</h3>
   <div class="demo demo--subtle"><div class="row row--top" style="gap:16px" data-treat-group><div><span class="cap">Default</span><button class="h-treat" type="button" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#specialty-drop"/></svg><span class="h-treat__title">Weight loss &amp; bariatric medicine</span><span class="h-treat__text">Medical and surgical options, with follow-up care.</span></button></div><div><span class="cap">Hover</span><button class="h-treat is-hover" type="button" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#specialty-drop"/></svg><span class="h-treat__title">Weight loss &amp; bariatric medicine</span><span class="h-treat__text">Medical and surgical options, with follow-up care.</span></button></div><div><span class="cap">Selected</span><button class="h-treat" type="button" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#specialty-drop"/></svg><span class="h-treat__title">Weight loss &amp; bariatric medicine</span><span class="h-treat__text">Medical and surgical options, with follow-up care.</span></button></div></div></div>
-  <h3 id="accordion">Accordion</h3>
-  <p>Questions that open to show an answer. One item is open at a time. Click a question to try it.</p>
-  <div class="demo"><div class="h-acc" data-acc><div class="h-acc__item is-open"><button class="h-acc__q" type="button" aria-expanded="true"><span>Is claiming really free?</span>{{i:plus}}</button><div class="h-acc__a"><div><p>Yes, free forever, and you are never charged just for claiming your profile.</p></div></div></div><div class="h-acc__item"><button class="h-acc__q" type="button" aria-expanded="false"><span>How long does verification take?</span>{{i:plus}}</button><div class="h-acc__a"><div><p>Sample answer. Most profiles are checked within a few working days.</p></div></div></div><div class="h-acc__item"><button class="h-acc__q" type="button" aria-expanded="false"><span>Can I manage more than one location?</span>{{i:plus}}</button><div class="h-acc__a"><div><p>Sample answer. Yes, each location has its own profile and they share one workspace.</p></div></div></div></div></div>
-  <dl class="spec"><div><dt>Question</dt><dd>24 / 32, weight 350, padding 24 above and below, 24px plus icon</dd></div><div><dt>Answer</dt><dd>body 16 / 24, <code>--color-text-muted</code></dd></div><div><dt>Line</dt><dd>1px <code>--navy-100</code>; the open item has a <code>--blue-600</code> line</dd></div><div><dt>Open</dt><dd>the plus turns into a cross and the answer slides open</dd></div></dl>
   <h3>Clinic</h3>
   <div class="demo demo--subtle"><div class="row row--top" style="gap:16px"><article class="h-card h-clinic"><div class="h-clinic__media"><img src="assets/photos/thumbs/cities/city-10-cancun-punta-cancun-aerial.jpg" alt="" loading="lazy"><span class="h-rating h-clinic__rating">{{i:star}}4.9</span><button class="h-iconbtn m-save h-clinic__save" data-m-save aria-pressed="false" aria-label="Save Costa Smile Clinic"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
       <div class="h-clinic__body"><h4 class="h-clinic__name">Costa Smile Clinic<span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></h4><p class="h-meta">{{i:map-pin}}Cancún, Mexico</p><p class="h-meta"><a href="#cards">Implants from $790</a></p></div></article><article class="h-card h-clinic"><div class="h-clinic__media"><img src="assets/photos/thumbs/cities/city-05-mexico-city-reforma-financial-centre.jpg" alt="" loading="lazy"><span class="h-rating h-clinic__rating">{{i:star}}4.8</span><button class="h-iconbtn m-save h-clinic__save" data-m-save aria-pressed="false" aria-label="Save Zona Río Dental"><span class="m-save__burst"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button></div>
@@ -684,32 +896,13 @@
   <p>The plan card on the For providers page. The highlighted plan has a blue price and a filled button.</p>
   <div class="demo demo--subtle"><div class="row" style="gap:24px;align-items:stretch"><article class="h-card h-plan"><header><h4>Free listing</h4></header><p class="h-plan__price"><strong>$0</strong><span>forever</span></p><p class="h-plan__desc">Claim and manage your profile at no cost.</p><ul><li><i class="h-plan__mark">{{i:check}}</i><span>Claim and manage your profile</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>"Claimed" badge on your listing</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Limited profile editing</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Standard search visibility</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>1 staff / doctor profile</span></li><li class="is-off"><i class="h-plan__mark">{{i:minus}}</i><span>No Verified badge</span></li><li class="is-off"><i class="h-plan__mark">{{i:minus}}</i><span>No photos, video or gallery</span></li><li class="is-off"><i class="h-plan__mark">{{i:minus}}</i><span>No lead tracking or pay-per-lead</span></li></ul><button class="h-btn h-btn--secondary" type="button">Get listed for free</button></article><article class="h-card h-plan h-plan--popular"><header><h4>Enhanced listing</h4><span class="h-plan__badge">Most popular</span></header><p class="h-plan__price"><strong>$99</strong><span>/ year</span><s>$299/yr</s></p><p class="h-plan__desc">Renews at $299/year. Cancel anytime. No contracts.</p><ul><li class="is-head"><i class="h-plan__mark">{{i:check}}</i><span>Everything in Free, plus:</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Verified provider badge for your site &amp; ads</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Patient leads from high-intent searches</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Priority placement in AI recommendations</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Photos, video &amp; clinic tour</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Up to 10 staff / doctor profiles</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Booking &amp; inquiry form</span></li><li><i class="h-plan__mark">{{i:check}}</i><span>Performance analytics dashboard</span></li></ul><button class="h-btn h-btn--primary" type="button">Get started for $99/year</button></article></div></div>
   <dl class="spec"><div><dt>Card</dt><dd>384 wide, radius 32, padding 24, 24px gap. Cards in a row are the same height; the button sits at the bottom</dd></div><div><dt>Price</dt><dd>40 / 52, <code>--blue-600</code> on the highlighted plan</dd></div><div><dt>Features</dt><dd>16 / 24, 20px mark: tick on <code>--blue-50</code> when included, dash on grey when not</dd></div><div><dt>Label</dt><dd>Space Mono 12, <code>--navy-900</code> fill, radius 4</dd></div></dl>
-</section>
+<h3 id="accordion">Accordion</h3>
+  <p>Questions that open to show an answer. One item is open at a time. Click a question to try it.</p>
+  <div class="demo"><div class="h-acc" data-acc><div class="h-acc__item is-open"><button class="h-acc__q" type="button" aria-expanded="true"><span>Is claiming really free?</span>{{i:plus}}</button><div class="h-acc__a"><div><p>Yes, free forever, and you are never charged just for claiming your profile.</p></div></div></div><div class="h-acc__item"><button class="h-acc__q" type="button" aria-expanded="false"><span>How long does verification take?</span>{{i:plus}}</button><div class="h-acc__a"><div><p>Sample answer. Most profiles are checked within a few working days.</p></div></div></div><div class="h-acc__item"><button class="h-acc__q" type="button" aria-expanded="false"><span>Can I manage more than one location?</span>{{i:plus}}</button><div class="h-acc__a"><div><p>Sample answer. Yes, each location has its own profile and they share one workspace.</p></div></div></div></div></div>
+  <dl class="spec"><div><dt>Question</dt><dd>24 / 32, weight 350, padding 24 above and below, 24px plus icon</dd></div><div><dt>Answer</dt><dd>body 16 / 24, <code>--color-text-muted</code></dd></div><div><dt>Line</dt><dd>1px <code>--navy-100</code>; the open item has a <code>--blue-600</code> line</dd></div><div><dt>Open</dt><dd>the plus turns into a cross and the answer slides open</dd></div></dl>
+  </section>
 
-<section class="ds-section" id="map">
-  <h2>Map</h2>
-  <p>The map beside search results and saved lists, and the smaller one on a profile. Click a pin to choose it; the card shows who it is.</p>
-  <div class="demo"><div class="h-map" data-map>
-    <div class="h-map__layer"><svg class="h-map__bg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="520" fill="#f1efe9"/><path d="M430 0h170l40 150-60 120-110-30-70-120z" fill="#d5e6c3"/><path d="M0 300h70l30 40h60v36H90l-30 44H0z" fill="#bfdcf0"/><path d="M620 380h90v60h-90z" fill="#d5e6c3"/><g stroke="#fff" stroke-width="6" fill="none"><path d="M-10 90 820 60M-10 210 820 250M-10 420 820 390M-10 500 820 470M120-10 150 530M300-10 280 530M520 250 500 530M700-10 720 530"/></g><g stroke="#fff" stroke-width="3" fill="none"><path d="M-10 150 420 140M-10 330 820 320M200-10 220 530M380 240 370 530M600 260 610 530M40-10 60 530M-10 30 430 20M640 120 820 130"/></g><path d="M-10 250C120 200 200 80 330-10" stroke="#c9c9c9" stroke-width="9" fill="none"/><path d="M430 0c60 110 70 200 190 250l200 20" stroke="#d6d6d6" stroke-width="7" fill="none"/><g font-family="Aspekta, sans-serif" font-size="11" fill="#7b8794" letter-spacing=".08em"><text x="330" y="372">BUSHWICK</text><text x="560" y="190">HIGHLAND PARK</text><text x="70" y="470">WILLIAMSBURG</text><text x="640" y="300">EAST NEW YORK</text></g></svg><button class="h-pin" type="button" style="left:52%;top:58%" aria-pressed="true" aria-label="Emily Carter, Orthopedist" data-name="Emily Carter" data-spec="Orthopedist" data-rate="4.9" data-dist="1.2 km"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></button><button class="h-pin" type="button" style="left:40%;top:72%" aria-pressed="false" aria-label="Solomia Freid, Physiotherapist" data-name="Solomia Freid" data-spec="Physiotherapist" data-rate="4.8" data-dist="2.1 km"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></button><button class="h-pin" type="button" style="left:66%;top:74%" aria-pressed="false" aria-label="Daniel Okafor, Family medicine" data-name="Daniel Okafor" data-spec="Family medicine" data-rate="4.7" data-dist="2.6 km"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></button><button class="h-pin" type="button" style="left:72%;top:84%" aria-pressed="false" aria-label="Maya Lindqvist, Dermatologist" data-name="Maya Lindqvist" data-spec="Dermatologist" data-rate="4.9" data-dist="3.0 km"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></button><button class="h-pin" type="button" style="left:57%;top:88%" aria-pressed="false" aria-label="Jonas Weber, Dentist" data-name="Jonas Weber" data-spec="Dentist" data-rate="4.6" data-dist="3.4 km"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></button></div>
-    <div class="h-map__zoom" role="group" aria-label="Zoom"><button type="button" aria-label="Zoom in" data-zoom="1">{{i:plus}}</button><button type="button" aria-label="Zoom out" data-zoom="-1">{{i:minus}}</button></div>
-    <button class="h-map__expand" type="button" aria-label="Open the full map"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-    <article class="h-mapcard" aria-live="polite"><div class="h-mapcard__top"><img class="h-mapcard__photo" src="assets/photos/thumbs/doctors/doctor-12-female-doctor-arms-crossed-clinic.jpg" alt="" width="56" height="56"><div><p class="h-provider__name"><span data-f="name">Emily Carter</span><span class="h-verified" role="img" aria-label="Verified"><svg class="h-icon h-verified__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="h-verified__b" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="h-verified__c" d="m9 12 2 2 4-4"/></svg></span></p><p class="h-meta"><span data-f="spec">Orthopedist</span></p><p class="h-meta"><span class="h-rating">{{i:star}}<span data-f="rate">4.9</span></span><a href="#map">128 reviews</a><span><span data-f="dist">1.2 km</span> away</span></p></div><button class="h-mapcard__close" type="button" aria-label="Close" data-mapcard-close>{{i:x}}</button></div><div class="h-mapcard__actions"><a class="h-btn h-btn--secondary" href="#map">View profile</a><a class="h-btn h-btn--primary" href="#map">Request</a></div></article>
-  </div></div>
-  <div class="demo"><div class="row" style="gap:40px"><div><span class="cap">Pin</span><span class="h-pin h-pin--static"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></span></div><div><span class="cap">Hover</span><span class="h-pin h-pin--static is-hover"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></span></div><div><span class="cap">Selected</span><span class="h-pin h-pin--static" aria-pressed="true"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></span></div><div><span class="cap">Zoom</span><div class="h-map__zoom h-map__zoom--static"><button type="button" aria-label="Zoom in">{{i:plus}}</button><button type="button" aria-label="Zoom out">{{i:minus}}</button></div></div><div><span class="cap">Full map</span><button class="h-map__expand h-map__expand--static" type="button" aria-label="Open the full map"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div></div></div>
-  <dl class="spec"><div><dt>Map</dt><dd>radius 20, 1px <code>--color-border-subtle</code>. 584 x 566 beside results</dd></div><div><dt>Pin</dt><dd>28 x 36, <code>--blue-600</code> with a white dot. Hover: a little larger. Selected: <code>--navy-900</code>, larger, on top of the others</dd></div><div><dt>Controls</dt><dd>white, <code>--shadow-default</code>; zoom is one 40px-wide pill, the full-map button a 40px circle. 12px from the edge</dd></div><div><dt>Map card</dt><dd>appears for the selected pin, bottom left, 12px from the edges. 320 wide, radius 20, padding 12, 12px gap. Photo 56, radius 12. Close button top right. Reuses verified, rating, secondary and primary buttons</dd></div><div><dt>Photo crop</dt><dd>square, taken from the top of the picture so the face is never cut. This is the rule for every provider photo</dd></div></dl>
-  <h3 id="locations">Several locations</h3>
-  <p>When a doctor or clinic works at more than one address. The first location is chosen by default; choosing another moves the pin, and the booking card uses the chosen location.</p>
-  <div class="demo"><div class="h-loc" data-loc>
-    <div class="h-map h-map--small"><div class="h-map__layer"><svg class="h-map__bg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="520" fill="#f1efe9"/><path d="M430 0h170l40 150-60 120-110-30-70-120z" fill="#d5e6c3"/><path d="M0 300h70l30 40h60v36H90l-30 44H0z" fill="#bfdcf0"/><path d="M620 380h90v60h-90z" fill="#d5e6c3"/><g stroke="#fff" stroke-width="6" fill="none"><path d="M-10 90 820 60M-10 210 820 250M-10 420 820 390M-10 500 820 470M120-10 150 530M300-10 280 530M520 250 500 530M700-10 720 530"/></g><g stroke="#fff" stroke-width="3" fill="none"><path d="M-10 150 420 140M-10 330 820 320M200-10 220 530M380 240 370 530M600 260 610 530M40-10 60 530M-10 30 430 20M640 120 820 130"/></g><path d="M-10 250C120 200 200 80 330-10" stroke="#c9c9c9" stroke-width="9" fill="none"/><path d="M430 0c60 110 70 200 190 250l200 20" stroke="#d6d6d6" stroke-width="7" fill="none"/><g font-family="Aspekta, sans-serif" font-size="11" fill="#7b8794" letter-spacing=".08em"><text x="330" y="372">BUSHWICK</text><text x="560" y="190">HIGHLAND PARK</text><text x="70" y="470">WILLIAMSBURG</text><text x="640" y="300">EAST NEW YORK</text></g></svg><span class="h-pin h-pin--static" aria-pressed="true" style="left:44%;top:60%"><svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34.5S2 22 2 13.5a12 12 0 1 1 24 0C26 22 14 34.5 14 34.5Z"/><circle cx="14" cy="13.500" r="4"/></svg></span></div></div>
-    <div class="h-loc__list" role="radiogroup" aria-label="Location">
-      <button type="button" role="radio" aria-checked="true" data-x="44" data-y="60"><i></i><span><strong>Clinica IMED Toronto</strong><small>123 Maple Street, Toronto, ON, Canada</small></span></button>
-      <button type="button" role="radio" aria-checked="false" data-x="68" data-y="38"><i></i><span><strong>Lakeshore Medical Centre</strong><small>48 Harbour Road, Toronto, ON, Canada</small></span></button>
-      <button type="button" role="radio" aria-checked="false" data-x="28" data-y="78"><i></i><span><strong>Riverside Family Health</strong><small>910 Queen Street West, Toronto, ON, Canada</small></span></button>
-    </div>
-    <a class="h-btn h-btn--secondary" href="#map">Get directions{{i:arrow-right}}</a>
-  </div></div>
-  <dl class="spec"><div><dt>Location row</dt><dd>radius 12, padding 12 / 16, 1px <code>--color-border-subtle</code>, name 14 / 20, address 12 / 16. Selected: <code>--blue-600</code> border, <code>--blue-50</code> fill</dd></div><div><dt>Default</dt><dd>the first location. One location: no list, only the address under the map</dd></div><div><dt>Get directions</dt><dd>opens Google Maps for the chosen location in a new tab</dd></div></dl>
-</section>
+
 
 <section class="ds-section" id="empty">
   <h2>Empty state</h2>
@@ -725,179 +918,11 @@
 
 <div class="ds-groupwrap"><h2 class="ds-group">Navigation</h2>
 
-<section class="ds-section" id="account">
-  <h2>Account controls and menus</h2>
-  <p>The small parts the header is built from. Desktop shows three items. On tablet the control is compact, only the account icon, and the rest is in the account menu. On mobile everything is in the menu behind the burger.</p>
-  <h3>Account controls</h3>
-  <div class="demo demo--subtle">
-    <div class="row row--top" style="gap:48px">
-      <div><span class="cap">Desktop. Three items: my appointments, notifications, account. Point or click</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false">{{i:calendar}}</button><button id="demo-bell" class="m-bell" data-m-bell aria-label="Notifications, 2 new" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m-bell__wr" d="M21.5 4.5c1.2 1.6 1.8 3.4 1.8 5.5"/><path class="m-bell__wl" d="M2.5 4.5C1.3 6.1.7 7.9.7 10"/><path class="m-bell__clapper" d="M10.268 21a2 2 0 0 0 3.464 0"/><g class="m-bell__body"><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></g></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
-      <div><span class="cap">Tablet. The same three items, to the right of the bar</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="true">{{i:calendar}}</button><button aria-label="Notifications, 2 new" aria-pressed="false">{{i:bell}}<span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="false">{{i:user}}</button></div></div>
-    </div>
-    <p style="margin-top:20px"><button class="h-btn h-btn--secondary" type="button" data-m-bell-ring="#demo-bell">{{i:bell}}Simulate a new message</button></p>
-  </div>
-  <h3>Account menu</h3>
-  <div class="demo demo--subtle">
-    <div class="row row--top" style="gap:48px">
-      <div><span class="cap">Opens from the account button</span>
-        <div class="h-accountmenu">
-          <div class="h-accountmenu__id"><span class="h-avatar" style="width:40px;height:40px">{{i:user}}</span><div><b>Alex Morgan</b><span>Personal account</span></div></div>
-          <a class="h-accountmenu__item is-hover" href="#account">{{i:settings-2}}Account settings</a>
-          <a class="h-accountmenu__item" href="#account">{{i:calendar}}My appointments</a>
-          <a class="h-accountmenu__item" href="#account">{{i:bookmark}}Saved providers</a>
-          <a class="h-accountmenu__item" href="#account">{{i:history}}Recent chats</a>
-          <hr>
-          <a class="h-accountmenu__item" href="#account">{{i:log-out}}Sign out</a>
-          <button class="h-accountmenu__switch" aria-label="Switch account, alex.morgan@example.com">alex.morgan@example.com{{i:arrow-right-left}}</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <dl class="spec">
-    <div><dt>Menu</dt><dd>300px wide, padding 12, 4px gap, radius 20, <code>--shadow-default</code></dd></div>
-    <div><dt>Item</dt><dd>48px high, padding 12, radius 12, 16 / 24, 20px icon, hover <code>--color-surface-tinted</code></dd></div>
-    <div><dt>Switch</dt><dd>the arrows change between accounts (personal, clinic) without signing out</dd></div>
-  </dl>
-  <h3>"More" menu</h3>
-  <div class="demo">
-    <div class="row row--top" style="gap:48px">
-      <div><span class="cap">Open</span>
-        <ul class="h-navmenu"><li><a href="#account">About</a></li><li><a class="is-hover" href="#account">Blog</a></li><li><a href="#account">Careers</a></li><li><a href="#account">Contact</a></li></ul>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="ds-section" id="header">
-  <h2>Header</h2>
-  <p>A floating pill at the top of every page. Signed out it holds Sign in and Search with AI. Signed in, the bar keeps only Search with AI, and the account controls stand outside the bar, on the right.</p>
-  <div data-tabs>
-  <div class="h-seg h-seg--light ds-tabs" data-m-seg role="group" aria-label="Screen size"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Tablet</button><button type="button" aria-pressed="false">Mobile</button></div>
-  <div class="demo demo--flush" data-tab-panel>
-    <div class="frame frame--white"><div class="canvas-1200">
-      <span class="cap">Signed out</span>
-      <div class="h-header"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a><button class="h-navlink" aria-expanded="false">More{{i:chevron-down}}</button></nav><div class="h-header__actions"><a class="h-navlink" href="#header">Sign in</a><button class="h-btn h-btn--primary">Search with AI</button></div></div>
-    </div></div>
-    <div class="frame"><div class="canvas-1200">
-      <span class="cap">Signed in. The account controls are a separate piece, outside the bar</span>
-      <div class="h-headerrow"><div class="h-header h-header--on-white"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, signed in"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a><button class="h-navlink" aria-expanded="false">More{{i:chevron-down}}</button></nav><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button></div></div><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false">{{i:calendar}}</button><button aria-label="Notifications, 2 new" aria-pressed="false">{{i:bell}}<span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
-    </div></div>
-    <div class="frame frame--white"><div class="canvas-1200">
-      <span class="cap">Search</span>
-      <div class="h-header" style="gap:12px">
-        <input aria-label="Search" placeholder="Search here" style="flex:1;border:0;outline:0;background:transparent;font:400 16px/24px var(--font-sans);color:var(--color-text-secondary)">
-        <button class="h-iconbtn h-iconbtn--ghost" style="background:var(--white)" aria-label="Voice input">{{i:mic}}</button><button class="h-iconbtn h-iconbtn--primary" aria-label="Close search">{{i:x}}</button>
-      </div>
-    </div></div>
-  </div>
-  <div class="demo demo--flush" data-tab-panel hidden>
-    <div class="frame frame--white"><span class="cap">Tablet, 944 wide. Signed out</span>
-      <div class="h-header h-header--tablet"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, tablet"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a></nav><div class="h-header__actions"><a class="h-navlink" href="#header">Sign in</a><button class="h-btn h-btn--primary">Search with AI</button></div></div>
-    </div>
-    <div class="frame"><span class="cap">Signed in. The bar is 776 wide; the three account controls stand outside it, 12px to the right</span>
-      <div class="h-headerrow h-headerrow--tablet"><div class="h-header h-header--tablet h-header--on-white"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, tablet, signed in"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a></nav><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button></div></div><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false">{{i:calendar}}</button><button aria-label="Notifications, 2 new" aria-pressed="false">{{i:bell}}<span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
-    </div>
-  </div>
-  <div class="demo demo--flush" data-tab-panel hidden>
-    <div class="frame frame--white"><span class="cap">Mobile, 350 wide. Signed out</span>
-      <div class="h-header h-header--mobile"><a href="#header"><img class="h-header__mark" src="assets/logo/hospital-mark.svg" alt="Hospital.com" width="32" height="32"></a><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button><button class="h-header__menu" type="button" aria-label="Open menu"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div>
-    </div>
-    <div class="frame"><div class="row row--top" style="gap:32px">
-      <div><span class="cap">Menu open, signed out. Try the cross and "More"</span><div class="h-mmenu" data-mmenu>
-        <div class="h-header h-header--mobile"><a href="#header"><img class="h-header__mark" src="assets/logo/hospital-mark.svg" alt="Hospital.com" width="32" height="32"></a><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button><button class="h-header__menu" type="button" aria-label="Close menu" aria-expanded="true" data-mmenu-toggle>{{i:x}}</button></div></div>
-        <div class="h-mmenu__panel"><nav aria-label="Example: mobile menu"><a href="#header">Find care</a><a href="#header">Global care</a><a href="#header">For providers</a><button type="button" aria-expanded="false" data-mmenu-more>More{{i:chevron-down}}</button><div class="h-mmenu__sub"><div><a href="#header">About</a><a href="#header">Blog</a><a href="#header">Careers</a><a href="#header">Contact</a></div></div></nav><a class="h-btn h-btn--secondary" href="#header">Sign in</a></div>
-      </div></div>
-      <div><span class="cap">Menu open, signed in</span><div class="h-mmenu" data-mmenu>
-        <div class="h-header h-header--mobile"><a href="#header"><img class="h-header__mark" src="assets/logo/hospital-mark.svg" alt="Hospital.com" width="32" height="32"></a><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button><button class="h-header__menu" type="button" aria-label="Close menu" aria-expanded="true" data-mmenu-toggle>{{i:x}}</button></div></div>
-        <div class="h-mmenu__panel"><nav aria-label="Example: mobile menu"><a href="#header">Find care</a><a href="#header">Global care</a><a href="#header">For providers</a><button type="button" aria-expanded="false" data-mmenu-more>More{{i:chevron-down}}</button><div class="h-mmenu__sub"><div><a href="#header">About</a><a href="#header">Blog</a><a href="#header">Careers</a><a href="#header">Contact</a></div></div></nav><div class="h-mmenu__acct"><div class="h-mmenu__id"><span class="h-av h-av--40" aria-hidden="true">{{i:user}}</span><span><strong>Alex Morgan</strong><small>Personal account</small></span></div><a href="#header">{{i:bookmark}}Saved providers</a><a href="#header">{{i:calendar}}My appointments</a><a href="#header">{{i:log-out}}Sign out</a></div></div>
-      </div></div>
-    </div></div>
-  </div>
-  </div>
-  <dl class="spec">
-    <div><dt>Desktop bar</dt><dd>76px high, padding 16 / 24, radius full, <code>--color-surface-subtle</code> (white on a grey page)</dd></div>
-    <div><dt>Tablet bar</dt><dd>944 x 64, padding 0 / 24, no "More". Signed in: bar 776 wide, then the three account controls, 12px gap</dd></div>
-    <div><dt>Mobile bar</dt><dd>350 x 64, padding 0 / 8 / 0 / 16, 32px mark, 44px menu button</dd></div>
-    <div><dt>Mobile menu</dt><dd>opens under the bar: 350 wide, padding 24, radius 20. Links 20 / 28. Signed in it adds the account, Saved providers, My appointments and Sign out; signed out a Sign in button. "More" opens in place</dd></div>
-    <div><dt>Logo</dt><dd>28px high</dd></div>
-    <div><dt>Links</dt><dd>14 / 20, 32px gap, hover <code>--color-text-brand</code></dd></div>
-    <div><dt>Account controls</dt><dd>desktop: three items, outside the bar, 24px to its right. Tablet: compact, the account icon only. Mobile: everything is in the menu</dd></div>
-  </dl>
-  <p class="note">{{i:triangle-alert}}<span><span class="note__tag">To decide</span><strong>Header details.</strong> The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: whether "More" in the mobile menu opens in place as shown here (my proposal), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).</span></p>
-</section>
 
-<section class="ds-section" id="footer">
-  <h2>Footer</h2>
-  <p>Brand Blue, full width. Four link columns on desktop and tablet, two by two on mobile. The desktop and tablet previews are scaled down to fit.</p>
-  <div data-tabs>
-  <div class="h-seg h-seg--light ds-tabs" data-m-seg role="group" aria-label="Screen size"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Tablet</button><button type="button" aria-pressed="false">Mobile</button></div>
-  <div class="demo demo--flush" data-tab-panel><div class="scaled" data-width="1440">
-    <footer class="h-footer" style="width:1440px">
-      <div class="h-footer__top">
-        <div class="h-footer__brand">
-          <img src="assets/logo/hospital-logo-horizontal-white.svg" alt="Hospital.com" width="197" height="42">
-          <p>Smarter search for better care. A single place to understand your options, find providers, and take the next step, locally or globally.</p>
-          <div class="h-footer__socials"><a href="#footer" aria-label="Facebook">{{i:facebook}}</a><a href="#footer" aria-label="YouTube">{{i:youtube}}</a><a href="#footer" aria-label="Instagram">{{i:instagram}}</a><a href="#footer" aria-label="TikTok">{{i:tiktok}}</a></div>
-        </div>
-        <div><h3>For patients</h3><ul><li><a href="#footer">AI Health Assistant</a></li><li><a href="#footer">Find local care</a></li><li><a href="#footer">Find global care</a></li><li><a href="#footer">Insurance plans</a></li><li><a href="#footer">Patient login</a></li><li><a href="#footer">Patient sign up</a></li></ul></div>
-        <div><h3>For providers</h3><ul><li><a href="#footer">Claim your profile</a></li><li><a href="#footer">Pricing</a></li><li><a href="#footer">Register as a provider</a></li><li><a href="#footer">Login as a provider</a></li></ul></div>
-        <div><h3>Company</h3><ul><li><a href="#footer">About</a></li><li><a href="#footer">Blog</a></li><li><a href="#footer">Careers</a></li><li><a href="#footer">Contact</a></li></ul></div>
-        <div><h3>Legal</h3><ul><li><a href="#footer">Terms</a></li><li><a href="#footer">Privacy</a></li><li><a href="#footer">AI &amp; medical disclaimer</a></li><li><a href="#footer">Safety information</a></li></ul></div>
-      </div>
-      <div class="h-footer__bottom">
-        <p>Hospital.com provides health information and navigation. It is not a substitute for professional medical advice, diagnosis, or treatment. If this is an emergency, contact your local emergency services.</p>
-        <span>© 2026 Hospital.com</span>
-      </div>
-    </footer>
-  </div></div>
-  <div class="demo demo--flush" data-tab-panel hidden><div class="scaled" data-width="1024">
-    <footer class="h-footer h-footer--tablet" style="width:1024px">
-      <div class="h-footer__top">
-        <div class="h-footer__brand">
-          <img src="assets/logo/hospital-logo-horizontal-white.svg" alt="Hospital.com" width="197" height="42">
-          <p>Smarter search for better care. A single place to understand your options, find providers, and take the next step, locally or globally.</p>
-          <div class="h-footer__socials"><a href="#footer" aria-label="Facebook">{{i:facebook}}</a><a href="#footer" aria-label="YouTube">{{i:youtube}}</a><a href="#footer" aria-label="Instagram">{{i:instagram}}</a><a href="#footer" aria-label="TikTok">{{i:tiktok}}</a></div>
-        </div>
-        <div><h3>For patients</h3><ul><li><a href="#footer">AI Health Assistant</a></li><li><a href="#footer">Find local care</a></li><li><a href="#footer">Find global care</a></li><li><a href="#footer">Insurance plans</a></li><li><a href="#footer">Patient login</a></li><li><a href="#footer">Patient sign up</a></li></ul></div>
-        <div><h3>For providers</h3><ul><li><a href="#footer">Claim your profile</a></li><li><a href="#footer">Pricing</a></li><li><a href="#footer">Register as a provider</a></li><li><a href="#footer">Login as a provider</a></li></ul></div>
-        <div><h3>Company</h3><ul><li><a href="#footer">About</a></li><li><a href="#footer">Blog</a></li><li><a href="#footer">Careers</a></li><li><a href="#footer">Contact</a></li></ul></div>
-        <div><h3>Legal</h3><ul><li><a href="#footer">Terms</a></li><li><a href="#footer">Privacy</a></li><li><a href="#footer">AI &amp; medical disclaimer</a></li><li><a href="#footer">Safety information</a></li></ul></div>
-      </div>
-      <div class="h-footer__bottom">
-        <p>Hospital.com provides health information and navigation. It is not a substitute for professional medical advice, diagnosis, or treatment. If this is an emergency, contact your local emergency services.</p>
-        <span>© 2026 Hospital.com</span>
-      </div>
-    </footer>
-  </div></div>
-  <div class="demo demo--subtle" data-tab-panel hidden>
-    <footer class="h-footer h-footer--mobile" style="width:390px">
-      <div class="h-footer__top">
-        <div class="h-footer__brand">
-          <img src="assets/logo/hospital-logo-horizontal-white.svg" alt="Hospital.com" width="197" height="42">
-          <p>Smarter search for better care. A single place to understand your options, find providers, and take the next step, locally or globally.</p>
-          <div class="h-footer__socials"><a href="#footer" aria-label="Facebook">{{i:facebook}}</a><a href="#footer" aria-label="YouTube">{{i:youtube}}</a><a href="#footer" aria-label="Instagram">{{i:instagram}}</a><a href="#footer" aria-label="TikTok">{{i:tiktok}}</a></div>
-        </div>
-        <div><h3>For patients</h3><ul><li><a href="#footer">AI Health Assistant</a></li><li><a href="#footer">Find local care</a></li><li><a href="#footer">Find global care</a></li><li><a href="#footer">Insurance plans</a></li><li><a href="#footer">Patient login</a></li><li><a href="#footer">Patient sign up</a></li></ul></div>
-        <div><h3>For providers</h3><ul><li><a href="#footer">Claim your profile</a></li><li><a href="#footer">Pricing</a></li><li><a href="#footer">Register as a provider</a></li><li><a href="#footer">Login as a provider</a></li></ul></div>
-        <div><h3>Company</h3><ul><li><a href="#footer">About</a></li><li><a href="#footer">Blog</a></li><li><a href="#footer">Careers</a></li><li><a href="#footer">Contact</a></li></ul></div>
-        <div><h3>Legal</h3><ul><li><a href="#footer">Terms</a></li><li><a href="#footer">Privacy</a></li><li><a href="#footer">AI &amp; medical disclaimer</a></li><li><a href="#footer">Safety information</a></li></ul></div>
-      </div>
-      <div class="h-footer__bottom">
-        <p>Hospital.com provides health information and navigation. It is not a substitute for professional medical advice, diagnosis, or treatment. If this is an emergency, contact your local emergency services.</p>
-        <span>© 2026 Hospital.com</span>
-      </div>
-    </footer>
-  </div>
-  </div>
-  <dl class="spec">
-    <div><dt>Padding</dt><dd>desktop 72 / 120, tablet 48 / 40, mobile 32 / 20</dd></div>
-    <div><dt>Columns</dt><dd>desktop: brand plus four. Tablet: brand and socials on top, four below. Mobile: two by two</dd></div>
-    <div><dt>Text</dt><dd>14 / 20, white at 70%, headings white</dd></div>
-    <div><dt>Social button</dt><dd>40px, white at 20%, 18px icon</dd></div>
-    <div><dt>Divider</dt><dd>white at 20%</dd></div>
-  </dl>
-  <p class="note note--fix">{{i:circle-alert}}<span><span class="note__tag">Fix in Figma</span><strong>Footer links.</strong> Insurance plans (For patients) and Blog (Company) were added here for the new pages. The Figma footer still has the old lists.</span></p>
-</section>
+
+
+
 </div>
 
 <div class="ds-groupwrap"><h2 class="ds-group">Pages</h2>
