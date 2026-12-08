@@ -46,7 +46,7 @@
         const w = Math.max(r - l, 20), h = SIZE * clamp(1 / Math.sqrt(w / SIZE), .7, 1.08);
         pill.style.width = w + "px"; pill.style.height = h + "px"; pill.style.borderRadius = h / 2 + "px";
         pill.style.transform = `translate3d(${l}px,${PAD + (SIZE - h) / 2}px,0)`;
-        pops.forEach((p, i) => { btns[i].querySelector("svg").style.transform = `scale(${p.x})`; });
+        pops.forEach((p, i) => { const g = btns[i].querySelector("svg"); if (g) g.style.transform = `scale(${p.x})`; });
       },
     });
   });
