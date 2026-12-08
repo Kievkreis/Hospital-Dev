@@ -897,3 +897,12 @@ textarea.h-input--area { display: block; height: auto; min-height: 96px; padding
 .h-searchbar--mobile .h-searchbar__field:not(:first-child) { display: none; }
 .h-loc__addr { margin: 0; } .h-loc__addr strong { display: block; font: 400 14px/20px var(--font-sans); color: var(--navy-900); } .h-loc__addr small { display: block; font: 400 12px/16px var(--font-sans); color: var(--color-text-muted); }
 .h-loc__more { display: grid; gap: 8px; } .h-loc__more[open] summary { display: none; } .h-loc__more summary { list-style: none; cursor: pointer; margin: 4px 0 0; padding: 0; width: max-content; } .h-loc__more summary::-webkit-details-marker { display: none; } .h-loc__more button + button { margin-top: 8px; }
+.h-navmore { position: relative; }
+.h-navmore summary { list-style: none; cursor: pointer; } .h-navmore summary::-webkit-details-marker { display: none; }
+.h-navmore summary .h-icon { transition: transform .2s ease; } .h-navmore[open] summary .h-icon { transform: rotate(180deg); }
+.h-navmore__menu { position: absolute; z-index: 5; top: calc(100% + 12px); left: -16px; min-width: 200px; display: grid; padding: 8px 16px; border-radius: 20px; background: #fff; box-shadow: var(--shadow-default); animation: h-navmore-in .2s ease-out; }
+.h-navmore__menu a { padding: 12px 4px; font: 400 14px/20px var(--font-sans); color: var(--color-text-primary); text-decoration: none; border-top: 1px solid var(--color-border-subtle); }
+.h-navmore__menu a:first-child { border-top: 0; } .h-navmore__menu a:hover { color: var(--color-text-brand); }
+@keyframes h-navmore-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .h-navmore__menu { animation: none; } .h-navmore summary .h-icon { transition: none; } }
+.frame:has(.h-navmore[open]), .canvas-1200:has(.h-navmore[open]), .demo:has(.h-navmore[open]), [data-tab-panel]:has(.h-navmore[open]) { overflow: visible; position: relative; z-index: 4; }

@@ -348,7 +348,7 @@ A floating pill at the top of every page. Signed out it holds Sign in and Search
 
 Live example: `design-system.html#header`
 
-Classes: `.h-av`, `.h-av--40`, `.h-btn`, `.h-btn--primary`, `.h-btn--secondary`, `.h-count`, `.h-count--alert`, `.h-header`, `.h-header--mobile`, `.h-header--on-white`, `.h-header--tablet`, `.h-header__actions`, `.h-header__logo`, `.h-header__mark`, `.h-header__menu`, `.h-header__nav`, `.h-headerrow`, `.h-headerrow--tablet`, `.h-icon`, `.h-iconbtn`, `.h-iconbtn--ghost`, `.h-iconbtn--primary`, `.h-mmenu`, `.h-mmenu__acct`, `.h-mmenu__id`, `.h-mmenu__panel`, `.h-mmenu__sub`, `.h-navlink`, `.h-seg`, `.h-seg--light`, `.h-seg__pill`, `.m-island`, `.m-island--light`, `.m-island__pill`
+Classes: `.h-av`, `.h-av--40`, `.h-btn`, `.h-btn--primary`, `.h-btn--secondary`, `.h-count`, `.h-count--alert`, `.h-header`, `.h-header--mobile`, `.h-header--on-white`, `.h-header--tablet`, `.h-header__actions`, `.h-header__logo`, `.h-header__mark`, `.h-header__menu`, `.h-header__nav`, `.h-headerrow`, `.h-headerrow--tablet`, `.h-icon`, `.h-iconbtn`, `.h-iconbtn--ghost`, `.h-iconbtn--primary`, `.h-mmenu`, `.h-mmenu__acct`, `.h-mmenu__id`, `.h-mmenu__panel`, `.h-mmenu__sub`, `.h-navlink`, `.h-navmore`, `.h-navmore__menu`, `.h-seg`, `.h-seg--light`, `.h-seg__pill`, `.m-island`, `.m-island--light`, `.m-island__pill`
 
 - **Desktop bar:** 76px high, padding 16 / 24, radius full, --color-surface-subtle (white on a grey page)
 - **Tablet bar:** 944 x 64, padding 0 / 24, no "More". Signed in: bar 776 wide, then the three account controls, 12px gap
@@ -618,6 +618,7 @@ Classes: `.h-dropdown`, `.h-dropdown__trigger`, `.h-filters`, `.h-iconbtn`, `.h-
 - **Fields:** equal width, 16px icon, 16 / 24 text, 1px divider between them
 - **Button:** primary icon button, 44px
 - **Phones:** only the first field shows; location and insurance move into the Filters sheet
+- **When:** shown for "Classic search". "Search with AI" swaps it for the single free-text field with the microphone, and hides the row below
 - **Row:** 12px gap, wraps on small screens
 - **Reuses:** dropdown, switch
 

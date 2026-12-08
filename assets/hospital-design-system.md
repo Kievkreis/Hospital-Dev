@@ -483,6 +483,7 @@ Filter triggers above search results: specialty, location, insurance.
 - **Fields:** equal width, 16px icon, 16 / 24 text, 1px divider between them
 - **Button:** primary icon button, 44px
 - **Phones:** only the first field shows; location and insurance move into the Filters sheet
+- **When:** shown for "Classic search". "Search with AI" swaps it for the single free-text field with the microphone, and hides the row below
 - **Row:** 12px gap, wraps on small screens
 - **Reuses:** dropdown, switch
 
