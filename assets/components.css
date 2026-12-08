@@ -847,3 +847,23 @@ textarea.h-input--area { display: block; height: auto; min-height: 96px; padding
 .h-insurer__logo--empty { background: var(--blue-50); font: 400 12px/16px var(--font-sans); color: var(--navy-900); }
 .h-insurer__name { font: 400 16px/24px var(--font-sans); color: var(--color-text-heading); }
 .h-insurer__link { font: 400 12px/16px var(--font-sans); color: var(--blue-600); text-decoration: underline; }
+
+/* appointments: status sits by the name, actions on the right, cancel lives under Reschedule */
+.h-appt { align-items: center; }
+.h-appt__main .h-provider__name .h-status { margin-left: 8px; }
+.h-appt__side { align-self: center; }
+.h-appt__more { margin: 4px 0 0; }
+.h-appt__more .h-link { margin: 0; padding: 0; font-size: 12px; line-height: 16px; }
+.h-btn--danger { background: #fff; border: 1px solid var(--red-200); color: var(--red-700); }
+.h-btn--danger:hover { background: var(--red-50); border-color: var(--red-300); }
+.h-btn--danger:focus-visible { outline: 2px solid var(--red-500); outline-offset: 2px; }
+.h-apptmore { position: relative; }
+.h-apptmore summary { list-style: none; cursor: pointer; gap: 6px; }
+.h-apptmore summary::-webkit-details-marker { display: none; }
+.h-apptmore summary .h-icon { width: 14px; height: 14px; transition: transform .2s ease-out; }
+.h-apptmore[open] summary .h-icon { transform: rotate(180deg); }
+.h-apptmore__menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 5; display: grid; min-width: 200px; padding: 8px; border-radius: 16px; background: #fff; box-shadow: var(--shadow-default); }
+.h-apptmore__menu button { padding: 10px 12px; border: 0; border-radius: 10px; background: none; text-align: left; font: 400 14px/20px var(--font-sans); color: var(--navy-900); cursor: pointer; }
+.h-apptmore__menu button:hover { background: var(--navy-50); }
+.h-apptmore__menu button.is-danger { color: var(--red-700); }
+.h-apptmore__menu button.is-danger:hover { background: var(--red-50); }

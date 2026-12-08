@@ -508,8 +508,6 @@ Cards, from the smallest up to the full provider card. The parts they share, the
 
 > **To decide: Insurer logos.** These logos are examples. The final list and permission to use each logo come from the client.
 
-> **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the wide card on the provider profile. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
-
 ### Map
 
 The map beside search results and saved lists, and the smaller one on a profile. Click a pin to choose it; the card shows who it is.
@@ -522,8 +520,6 @@ The map beside search results and saved lists, and the smaller one on a profile.
 - **Location row:** radius 12, padding 12 / 16, 1px --color-border-subtle, name 14 / 20, address 12 / 16. Selected: --blue-600 border, --blue-50 fill
 - **Default:** the first location. One location: no list, only the address under the map
 - **Get directions:** opens Google Maps for the chosen location in a new tab
-
-> **To decide: New.** The map picture here is a drawn placeholder, not the real map tiles. The selected pin, the map card, the round controls and the list of locations are my proposal; they answer the developer comments about pin clicks and doctors with several locations, and are not in the approved Figma screens yet.
 
 ### Empty state
 
