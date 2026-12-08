@@ -348,12 +348,12 @@ A floating pill at the top of every page. Signed out it holds Sign in and Search
 
 Live example: `design-system.html#header`
 
-Classes: `.h-av`, `.h-av--40`, `.h-btn`, `.h-btn--primary`, `.h-btn--secondary`, `.h-count`, `.h-count--alert`, `.h-header`, `.h-header--mobile`, `.h-header--on-white`, `.h-header--tablet`, `.h-header__actions`, `.h-header__logo`, `.h-header__mark`, `.h-header__menu`, `.h-header__nav`, `.h-headerrow`, `.h-headerrow--tablet`, `.h-icon`, `.h-iconbtn`, `.h-iconbtn--ghost`, `.h-iconbtn--primary`, `.h-mmenu`, `.h-mmenu__acct`, `.h-mmenu__id`, `.h-mmenu__panel`, `.h-mmenu__sub`, `.h-navlink`, `.h-navmore`, `.h-navmore__menu`, `.h-seg`, `.h-seg--light`, `.h-seg__pill`, `.m-island`, `.m-island--light`, `.m-island__pill`
+Classes: `.h-av`, `.h-av--40`, `.h-btn`, `.h-btn--primary`, `.h-btn--secondary`, `.h-count`, `.h-count--alert`, `.h-header`, `.h-header--mobile`, `.h-header--on-white`, `.h-header--tablet`, `.h-header__actions`, `.h-header__logo`, `.h-header__mark`, `.h-header__menu`, `.h-header__nav`, `.h-headerrow`, `.h-headerrow--tablet`, `.h-icon`, `.h-iconbtn`, `.h-iconbtn--ghost`, `.h-iconbtn--primary`, `.h-mmenu`, `.h-mmenu__acct`, `.h-mmenu__id`, `.h-mmenu__panel`, `.h-mmenu__sub`, `.h-mmenu__switch`, `.h-navlink`, `.h-navmore`, `.h-navmore__menu`, `.h-seg`, `.h-seg--light`, `.h-seg__pill`, `.m-island`, `.m-island--light`, `.m-island__pill`
 
 - **Desktop bar:** 76px high, padding 16 / 24, radius full, --color-surface-subtle (white on a grey page)
 - **Tablet bar:** 944 x 64, padding 0 / 24, no "More". Signed in: bar 776 wide, then the three account controls, 12px gap
 - **Mobile bar:** 350 x 64, padding 0 / 8 / 0 / 24, 32px mark, 44px menu button
-- **Mobile menu:** opens under the bar: 350 wide, padding 24, radius 20. Links 20 / 28. Signed in it adds the account, Saved providers, My appointments and Sign out; signed out a Sign in button. "More" opens in place
+- **Mobile menu:** opens under the bar: 350 wide, padding 24, radius 20. Links 20 / 28. Signed in it adds the account with the switch-account button, My appointments, Notifications with the unread count, Saved providers, Recent chats, Account settings and Sign out; signed out a Sign in button. "More" opens in place
 - **Logo:** 28px high
 - **Links:** 14 / 20, 32px gap, hover --color-text-brand
 - **Account controls:** desktop: three items, outside the bar, 24px to its right. Tablet: compact, the account icon only. Mobile: everything is in the menu

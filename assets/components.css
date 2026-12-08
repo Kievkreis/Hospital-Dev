@@ -661,6 +661,11 @@ dialog.h-dialog[open] { animation: h-dialog-in .35s var(--ease-out, ease-out); }
 .h-av--40 { width: 40px; height: 40px; } .h-av .h-icon { width: 20px; height: 20px; }
 .h-mmenu__acct a { display: flex; align-items: center; gap: 12px; height: 48px; border-radius: 12px; font: 400 16px/24px var(--font-sans); color: #2c3a4a; text-decoration: none; }
 .h-mmenu__acct a:hover { color: var(--color-text-brand); }
+.h-mmenu__acct a .h-count { margin-left: auto; }
+.h-mmenu__acct hr { width: 100%; height: 1px; margin: 4px 0; border: 0; background: var(--color-border-subtle); }
+.h-mmenu__switch { display: grid; place-items: center; width: 40px; height: 40px; margin-left: auto; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--navy-500); cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.h-mmenu__switch:hover { background: var(--color-action-ghost-bg-hover); color: var(--color-text-brand); }
+.h-mmenu__switch .h-icon { width: 20px; height: 20px; }
 .h-mmenu__acct a .h-icon { width: 20px; height: 20px; }
 .h-mmenu a:focus-visible, .h-mmenu button:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; border-radius: 8px; }
 textarea.h-input--area { display: block; height: auto; min-height: 96px; padding: 12px 16px; border-radius: 16px; font: 400 14px/20px var(--font-sans); resize: vertical; }
