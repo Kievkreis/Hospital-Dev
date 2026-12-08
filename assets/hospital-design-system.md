@@ -1,6 +1,6 @@
 # Hospital.com design system
 
-Draft, generated 07 Dec 2026 from the dev handoff site. The site is the reference; this file is a snapshot for tools and offline use.
+Draft, generated 08 Dec 2026 from the dev handoff site. The site is the reference; this file is a snapshot for tools and offline use.
 
 ## Tokens
 
@@ -494,12 +494,19 @@ Cards, from the smallest up to the full provider card. The parts they share, the
 - **Quote:** 32 / 36, weight 250, --navy-700. Quote mark 64px, --blue-500
 - **Author:** 48px round photo, name 16 / 21 weight 500, role 14 / 18 --color-text-muted
 - **Controls:** counter in Space Mono 12; 48px round arrows, previous light grey, next --navy-900
+- **Card:** 288 wide, padding 20, 12px gap, radius 20, 1px --navy-200
+- **Logo area:** 64 high, logo up to 180 × 40, centred. Without a logo: --blue-50, radius 12, name 12 / 16
+- **Name:** 16 / 24
+- **Link:** 12 / 16, --blue-600, underlined
+- **Hover:** border --blue-600
 - **Card:** 384 wide, radius 32, padding 24, 24px gap. Cards in a row are the same height; the button sits at the bottom
 - **Price:** 40 / 52, --blue-600 on the highlighted plan
 - **Features:** 16 / 24, 20px mark: tick on --blue-50 when included, dash on grey when not
 - **Label:** Space Mono 12, --navy-900 fill, radius 4
 
 > **To decide: Sample content.** The first review is the one on the Figma screen; the other two are placeholders until the client sends real reviews. The fade between reviews is my proposal.
+
+> **To decide: Insurer logos.** These logos are examples. The final list and permission to use each logo come from the client.
 
 > **To decide: Card details.** The provider and treatment cards follow the Figma components. The clinic card follows the Mexico page. Still to add: the wide card on the provider profile. Clinic photos here are city placeholders, and names, prices and reviews are sample content.
 
