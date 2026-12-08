@@ -804,36 +804,19 @@ Classes: `.h-card`, `.h-clinic`, `.h-clinic__body`, `.h-provider`, `.h-provider_
 - **Shape:** same size and radius as the part it stands for
 - **Use:** search results, saved lists, profile sections. Not for buttons the user is waiting on; those use the button loading state
 
-## Open items
+## Open questions for the client
 
 - Insurance logos. Which insurance companies to show, and permission to use their logos. The logos in the design are examples.
 - Reviews. Real provider reviews for the For providers page. The current ones are placeholders.
-- FAQ. We draft the answers, the client corrects and approves them.
-- Homepage search. Does the hero field open the AI chat, and what exactly does "Search with AI" in the header do?
-- Sign-in methods. Which ways to sign in, register and reset a password are supported. Decides the "Try another method" link.
-- Unclaimed profiles. Who receives a "Request appointment" sent to a profile nobody has claimed. It also conflicts with the pricing page, where the request form is a paid feature.
-- Provider portal. Scope of the claim flow and the provider workspace.
-- My appointments. Confirm the entry in the header island, next to notifications.
-- Social links. The Facebook, YouTube, Instagram and TikTok addresses for the footer. The icons are in place; the links still have to be added.
-- Footer links in Figma. The site footer now has Insurance plans and Blog. Update the Figma footer (desktop, tablet, mobile) to match.
-- Components in Figma. Move everything from the design system page into clean Figma components, including the parts that exist only on the site so far, and replace the third-party leftovers and duplicates.
-- Specialty icons. The full named set.
-- States. Disabled states, card states and the interactive states audit promised to the developers.
-- "See phone number". A shorter label where it does not fit.
-- Login. The third slide.
-- Photos. Licensed photos inside the existing illustrations.
-- Status and badgesStatus names. The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.
-- Tooltip and toastNew. Neither is in Figma yet. Both are my proposal from our colours and radii.
-- TabsDifferent from Figma. The Figma country tab is 56px high with a 16px medium label and a blue line below. Here it follows our tags and dropdowns: smaller text, pill shape, no line. The Figma component should be updated to match once you approve this.
-- Text fieldsNew. The text area is not in Figma yet.
-- Date and time pickerNew. Figma has no calendar; the "Any day" filter and "More" on the provider card need one. This is my proposal, built from the date slot colours.
-- CardsSample content. The first review is the one on the Figma screen; the other two are placeholders until the client sends real reviews. The fade between reviews is my proposal.
-- CardsInsurer logos. These logos are examples. The final list and permission to use each logo come from the client.
-- My appointmentsNew page. Modelled on how Zocdoc shows appointments, with our two flows (request and booked slot). Not in the approved Figma screens yet; the Figma draft sits inside the chat layout. Open points: whether Requests is its own tab or mixed into Upcoming, and whether cancelling needs a reason.
-- Dialog and file uploadStates not drawn in Figma yet. The dimmed background, the dragged-over state, upload progress, an uploaded file and an upload error are not on the approved screens. All of them here are my proposal.
-- AI chatDifferences from Figma. The Figma field has a third button on the left with a gradient outline; I left it out because its purpose is not labelled. The disabled send state and the focus border are my proposal. The chat sidebar and its list items are in Figma and are not added here yet.
-- Floating assistant buttonOptional part. In Figma it appears on one screen only (the homepage with the assistant hidden). The hover and the new-reply count are my proposal.
-- SkeletonNew section. Skeletons are not in the Figma file yet. These follow the card sizes above; say if you want a different look before they go to Figma.
+- FAQ. We draft the answers; you correct and approve them.
+- Social links. The Facebook, YouTube, Instagram and TikTok addresses for the footer.
+- Sign-in methods. Which ways to sign in, register and reset a password are supported at launch: email and password, Google, Apple, a code by email or phone?
+- Provider portal. Does the existing provider portal stay as it is, with only claiming and verification added, or is the portal part of the redesign?
+- Access to the current portal. Can we see the existing provider portal, so we do not redesign what already works?
+- Verifying a provider. How is a provider checked when claiming a profile: a code by work email or phone, a licence or NPI number, a document upload, a manual review by your team?
+- Unclaimed profiles. Who receives a "Request appointment" sent to a profile nobody has claimed? On the pricing page the request form is a paid feature, so this needs one rule.
+- Plans at launch. Which features are in Free listing, Enhanced listing and Growth Partner on day one?
+- Booking at launch. Is booking a time slot with calendar sync part of the first release, or do all providers start with requests only?
 
 ## Files
 

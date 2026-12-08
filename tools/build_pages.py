@@ -14,7 +14,7 @@ HEAD = f'''<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">'''
-NAV = [("./", "Overview", "index"), ("gradient.html", "Gradient", "gradient"), ("design-system.html", "Design system", "design-system"), ("illustrations.html", "Illustrations", "illustrations"), ("assets.html", "Assets", "assets"), ("open-items.html", "Open items", "open-items")]
+NAV = [("./", "Overview", "index"), ("gradient.html", "Gradient", "gradient"), ("design-system.html", "Design system", "design-system"), ("illustrations.html", "Illustrations", "illustrations"), ("assets.html", "Assets", "assets"), ("open-items.html", "Open questions", "open-items")]
 def topbar(current):
     links = "\n".join(f'    <a href="{h}"{" aria-current=\"page\"" if k == current else ""}>{t}</a>' for h, t, k in NAV)
     return f'''<header class="topbar">
@@ -103,7 +103,7 @@ for sec in re.finditer(r'<section class="ds-section" id="([\w-]+)">\s*<h2>(.*?)<
     specs = re.findall(r"<div><dt>(.*?)</dt><dd>(.*?)</dd></div>", body, re.S)
     dm += [f"- **{text(k)}:** {text(v)}" for k, v in specs if "Download" not in v] + [""]
 opsrc = (root / "tools/open-items.src.html").read_text()
-dm += ["## Open items", ""] + [f"- {text(x)}" for x in re.findall(r"<label class=\"h-check\">(.*?)</label>", opsrc, re.S)] + [f"- {text(x)}" for x in re.findall(r"<li><a href=\"design-system.html#[^>]*>.*?</li>", opsrc, re.S)] + [""]
+dm += ["## Open questions for the client", ""] + [f"- {text(x)}" for x in re.findall(r"<label class=\"h-check\">(.*?)</label>", opsrc, re.S)] + [f"- {text(x)}" for x in re.findall(r"<li><a href=\"design-system.html#[^>]*>.*?</li>", opsrc, re.S)] + [""]
 dm += md[md.index("## Files"):]
 (root / "assets/DESIGN.md").write_text("\n".join(dm))
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open items · Hospital.com</title>
+<title>Open questions · Hospital.com</title>
 {{head}}
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/components.css">
@@ -12,63 +12,29 @@
 {{topbar:open-items}}
 <main class="ds ds--single">
 <header class="ds-intro">
-  <h1>Open items</h1>
-  <p class="lead">What we are waiting for, what still has to be fixed in Figma, and what is on the design system page only as a proposal. Updated 7 December.</p>
+  <h1>Open questions</h1>
+  <p class="lead">What we need from you to finish the design. Tick an item when it is answered. Updated 8 December.</p>
 </header>
 <section class="ds-section ds-section--first">
-  <h3>Checklist</h3>
   <div class="demo">
     <div class="checks" id="checks">
-      <h4>Needed from the client</h4>
+      <h4>Content we need</h4>
       <label class="h-check"><input type="checkbox" data-k="insurers"><span><b>Insurance logos.</b> Which insurance companies to show, and permission to use their logos. The logos in the design are examples.</span></label>
       <label class="h-check"><input type="checkbox" data-k="reviews"><span><b>Reviews.</b> Real provider reviews for the For providers page. The current ones are placeholders.</span></label>
-      <label class="h-check"><input type="checkbox" data-k="faq"><span><b>FAQ.</b> We draft the answers, the client corrects and approves them.</span></label>
-      <h4>Product decisions</h4>
-      <label class="h-check"><input type="checkbox" data-k="hero"><span><b>Homepage search.</b> Does the hero field open the AI chat, and what exactly does "Search with AI" in the header do?</span></label>
-      <label class="h-check"><input type="checkbox" data-k="login"><span><b>Sign-in methods.</b> Which ways to sign in, register and reset a password are supported. Decides the "Try another method" link.</span></label>
-      <label class="h-check"><input type="checkbox" data-k="unclaimed"><span><b>Unclaimed profiles.</b> Who receives a "Request appointment" sent to a profile nobody has claimed. It also conflicts with the pricing page, where the request form is a paid feature.</span></label>
-      <label class="h-check"><input type="checkbox" data-k="portal"><span><b>Provider portal.</b> Scope of the claim flow and the provider workspace.</span></label>
-      <label class="h-check"><input type="checkbox" data-k="appointments"><span><b>My appointments.</b> Confirm the entry in the header island, next to notifications.</span></label>
-      <h4>From design</h4>
-      <label class="h-check"><input type="checkbox" data-k="socials"><span><b>Social links.</b> The Facebook, YouTube, Instagram and TikTok addresses for the footer. The icons are in place; the links still have to be added.</span></label>
-      <label class="h-check"><input type="checkbox" data-k="footer-figma"><span><b>Footer links in Figma.</b> The site footer now has Insurance plans and Blog. Update the Figma footer (desktop, tablet, mobile) to match.</span></label>
-      <label class="h-check"><input type="checkbox" data-k="figma-page"><span><b>Components in Figma.</b> Move everything from the design system page into clean Figma components, including the parts that exist only on the site so far, and replace the third-party leftovers and duplicates.</span></label>
-      <label class="h-check"><input type="checkbox" data-k="specialty"><span><b>Specialty icons.</b> The full named set.</span></label>
-      <label class="h-check"><input type="checkbox" data-k="states"><span><b>States.</b> Disabled states, card states and the interactive states audit promised to the developers.</span></label>
-      <label class="h-check"><input type="checkbox" data-k="phone-label"><span><b>"See phone number".</b> A shorter label where it does not fit.</span></label>
-      <label class="h-check"><input type="checkbox" data-k="slide"><span><b>Login.</b> The third slide.</span></label>
-      <label class="h-check"><input type="checkbox" data-k="photos"><span><b>Photos.</b> Licensed photos inside the existing illustrations.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="faq"><span><b>FAQ.</b> We draft the answers; you correct and approve them.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="socials"><span><b>Social links.</b> The Facebook, YouTube, Instagram and TikTok addresses for the footer.</span></label>
+      <h4>Signing in</h4>
+      <label class="h-check"><input type="checkbox" data-k="login"><span><b>Sign-in methods.</b> Which ways to sign in, register and reset a password are supported at launch: email and password, Google, Apple, a code by email or phone?</span></label>
+      <h4>Provider portal and claiming a profile</h4>
+      <label class="h-check"><input type="checkbox" data-k="portal"><span><b>Provider portal.</b> Does the existing provider portal stay as it is, with only claiming and verification added, or is the portal part of the redesign?</span></label>
+      <label class="h-check"><input type="checkbox" data-k="portal-access"><span><b>Access to the current portal.</b> Can we see the existing provider portal, so we do not redesign what already works?</span></label>
+      <label class="h-check"><input type="checkbox" data-k="verify"><span><b>Verifying a provider.</b> How is a provider checked when claiming a profile: a code by work email or phone, a licence or NPI number, a document upload, a manual review by your team?</span></label>
+      <label class="h-check"><input type="checkbox" data-k="unclaimed"><span><b>Unclaimed profiles.</b> Who receives a "Request appointment" sent to a profile nobody has claimed? On the pricing page the request form is a paid feature, so this needs one rule.</span></label>
+      <label class="h-check"><input type="checkbox" data-k="plans"><span><b>Plans at launch.</b> Which features are in Free listing, Enhanced listing and Growth Partner on day one?</span></label>
+      <label class="h-check"><input type="checkbox" data-k="slots"><span><b>Booking at launch.</b> Is booking a time slot with calendar sync part of the first release, or do all providers start with requests only?</span></label>
     </div>
     <p class="checks__hint">Ticks are saved in this browser only.</p>
   </div>
-  <h3>Fix in Figma</h3>
-  <div class="demo"><ol class="jump">{{jump:fix}}</ol></div>
-  <h3>To decide</h3>
-  <div class="demo"><ol class="jump">{{jump:decide}}
-<li><a href="design-system.html#status">Status and badges</a><span><b>Status names.</b> The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.</span></li>
-<li><a href="design-system.html#feedback">Tooltip and toast</a><span><b>New.</b> Neither is in Figma yet. Both are my proposal from our colours and radii.</span></li>
-<li><a href="design-system.html#tabs">Tabs</a><span><b>Different from Figma.</b> The Figma country tab is 56px high with a 16px medium label and a blue line below. Here it follows our tags and dropdowns: smaller text, pill shape, no line. The Figma component should be updated to match once you approve this.</span></li>
-<li><a href="design-system.html#fields">Text fields</a><span><b>New.</b> The text area is not in Figma yet.</span></li>
-<li><a href="design-system.html#datepicker">Date and time picker</a><span><b>New.</b> Figma has no calendar; the "Any day" filter and "More" on the provider card need one. This is my proposal, built from the date slot colours.</span></li>
-<li><a href="design-system.html#cards">Cards</a><span><b>Sample content.</b> The first review is the one on the Figma screen; the other two are placeholders until the client sends real reviews. The fade between reviews is my proposal.</span></li>
-<li><a href="design-system.html#cards">Cards</a><span><b>Insurer logos.</b> These logos are examples. The final list and permission to use each logo come from the client.</span></li>
-<li><a href="design-system.html#appointments">My appointments</a><span><b>New page.</b> Modelled on how Zocdoc shows appointments, with our two flows (request and booked slot). Not in the approved Figma screens yet; the Figma draft sits inside the chat layout. Open points: whether Requests is its own tab or mixed into Upcoming, and whether cancelling needs a reason.</span></li>
-<li><a href="design-system.html#dialog">Dialog and file upload</a><span><b>States not drawn in Figma yet.</b> The dimmed background, the dragged-over state, upload progress, an uploaded file and an upload error are not on the approved screens. All of them here are my proposal.</span></li>
-<li><a href="design-system.html#chat">AI chat</a><span><b>Differences from Figma.</b> The Figma field has a third button on the left with a gradient outline; I left it out because its purpose is not labelled. The disabled send state and the focus border are my proposal. The chat sidebar and its list items are in Figma and are not added here yet.</span></li>
-<li><a href="design-system.html#fab">Floating assistant button</a><span><b>Optional part.</b> In Figma it appears on one screen only (the homepage with the assistant hidden). The hover and the new-reply count are my proposal.</span></li>
-<li><a href="design-system.html#skeleton">Skeleton</a><span><b>New section.</b> Skeletons are not in the Figma file yet. These follow the card sizes above; say if you want a different look before they go to Figma.</span></li></ol></div>
-  <h3>Everything else</h3>
-  <div class="demo">
-    <ul class="todo">
-      <li><b>In Figma, not on the site yet</b><span>Chat sidebar and its list item, the wide account settings dialog, the third pricing plan, Google and Apple sign-in buttons (need the official logo files).</span></li>
-      <li><b>Only in draft screens</b><span>Search suggestions, map card and selected pin, empty states, banners, confirm dialogs, tables. They go on the site once the drafts are approved.</span></li>
-      <li><b>On the site, not in Figma yet</b><span>Tooltip, toast, text area, date and time picker, upload progress and error, skeleton, the tablet signed-in header, "More" in the mobile menu. Each is marked "To decide" in its section.</span></li>
-      <li><b>Third-party leftovers</b><span>Several "Used on screens" groups in the Figma file still hold components from an external UI kit (Outline Button, Dark Button, badges, switches) with their own colours and Inter as the font. They should be replaced with the components on this page.</span></li>
-      <li><b>Duplicates</b><span>The Button page of the file has five copies of the Button set and the Tag and Badge page has two copies of Tag, Status, Badge and Flags. One of each should stay.</span></li>
-      <li><b>Specialty icons</b><span>Six of them exist; the full named set is being added.</span></li>
-    </ul>
-  </div>
-
 </section>
 </main>
 <script>

@@ -295,8 +295,6 @@ The interface uses Lucide icons, drawn at 24px with a 1.5px round stroke and sho
 - **In buttons:** 18px
 - **In icon buttons:** 20px
 
-> **Fix in Figma: Specialty icons are not finished.** Only six specialty icons exist, they have no names in Figma (the names here are placeholders), and two of them use a different blue. The full set still has to be drawn.
-
 ### Account controls and menus
 
 The small parts the header is built from. Desktop shows three items. On tablet the control is compact, only the account icon, and the rest is in the account menu. On mobile everything is in the menu behind the burger.
@@ -326,8 +324,6 @@ Brand Blue, full width. Four link columns on desktop and tablet, two by two on m
 - **Text:** 14 / 20, white at 70%, headings white
 - **Social button:** 40px, white at 20%, 18px icon
 - **Divider:** white at 20%
-
-> **Fix in Figma: Footer links.** Insurance plans (For patients) and Blog (Company) were added here for the new pages. The Figma footer still has the old lists.
 
 ### Buttons
 
