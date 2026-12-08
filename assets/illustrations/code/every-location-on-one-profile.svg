@@ -220,7 +220,7 @@ figure:hover .ill--map:hover .dest { animation: ill-in .7s var(--spring) 2s both
 .m-scatter__copy h3 { margin: 0; font: 250 36px/42px var(--font-sans); letter-spacing: -.01em; color: var(--navy-900); }
 .m-scatter__copy p { margin: 16px auto 0; max-width: 320px; font: 400 14px/20px var(--font-sans); color: var(--color-text-secondary); }
 .m-scatter__tile { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 1; margin: 0;
-  transform: translate3d(calc(var(--mx) * var(--d) * 5px), calc(var(--p) * var(--d) * 56px + var(--my) * var(--d) * 5px), 0); will-change: transform; }
+  transform: translate3d(calc(var(--mx) * var(--d) * 5px), calc(var(--p) * var(--d) * var(--d) * 150px + var(--my) * var(--d) * 5px), 0); will-change: transform; }
 .m-scatter__tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 20px; border: 4px solid #fff; box-sizing: border-box;
   box-shadow: 0 1px 2px rgb(11 22 51 / .06), 0 8px 24px rgb(11 22 51 / .08); transform: rotate(var(--r)); transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
 .m-scatter__tile:hover { z-index: 2; }
