@@ -295,6 +295,8 @@ The interface uses Lucide icons, drawn at 24px with a 1.5px round stroke and sho
 - **In buttons:** 18px
 - **In icon buttons:** 20px
 
+> **Will be added: More specialty icons.** These six are the first of the set. The rest will be added in the same line style, one for each specialty.
+
 ### Account controls and menus
 
 The small parts the header is built from. Desktop shows three items. On tablet the control is compact, only the account icon, and the rest is in the account menu. On mobile everything is in the menu behind the burger.
