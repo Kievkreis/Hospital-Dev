@@ -98,14 +98,14 @@
   <p class="lead">Every token and component of the Hospital.com design in one place, coded with its states. If this page and a Figma screen disagree, this page is the reference.</p>
   <p class="meta">Values come from the Figma variables and components. Desktop only for now; tablet and mobile follow.</p>
   <div class="row" style="gap:8px;margin-top:20px">
-    <a class="h-btn h-btn--primary" href="assets/hospital-design-system.md" download><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#download"/></svg>Download as Markdown</a>
+    <a class="h-btn h-btn--primary" href="assets/DESIGN.md" download><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#download"/></svg>Download DESIGN.md</a>
+    <a class="h-btn h-btn--secondary" href="assets/hospital-design-system.md" download>Specs only (.md)</a>
     <a class="h-btn h-btn--secondary" href="assets/tokens.css" download>tokens.css</a>
     <a class="h-btn h-btn--secondary" href="assets/components.css" download>components.css</a>
   </div>
-  <p class="meta" style="margin-top:10px">The Markdown file is a draft snapshot of this page: tokens, text styles, component specs and open notes. It is rebuilt with every update.</p>
+  <p class="meta" style="margin-top:10px">DESIGN.md is the full written handoff: rules, tokens, every component with its classes and specs, and the open items. The specs-only file is a shorter snapshot of this page: tokens, text styles, component specs and open notes. It is rebuilt with every update.</p>
   <ul class="legend">
     <li><span class="note__tag note__tag--fix">Fix in Figma</span>the file is wrong or messy and should be corrected</li>
-    <li><span class="note__tag note__tag--dec">To decide</span>a proposal on this page that needs a yes or no</li>
     <li><a href="open-items.html">See all open items</a></li>
   </ul>
 </header>
@@ -324,7 +324,6 @@
     <div><dt>Links</dt><dd>14 / 20, 32px gap, hover <code>--color-text-brand</code></dd></div>
     <div><dt>Account controls</dt><dd>desktop: three items, outside the bar, 24px to its right. Tablet: compact, the account icon only. Mobile: everything is in the menu</dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Header details.</strong> The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: whether "More" in the mobile menu opens in place as shown here (my proposal), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).</span></p>
 </section>
 
 <section class="ds-section" id="footer">
@@ -535,7 +534,6 @@
     <div><dt>Count</dt><dd>20px high</dd></div>
     <div><dt>Verified</dt><dd>16px icon in both states. Verified is filled <code>--blue-600</code>, not verified is a <code>--navy-300</code> outline</dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Status names.</strong> The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.</span></p>
 </section>
 
 <section class="ds-section" id="feedback">
@@ -547,7 +545,6 @@
       <p style="margin-top:16px"><button class="h-btn h-btn--secondary" type="button" data-toast="Provider saved">Show a toast</button></p></div>
   </div></div>
   <dl class="spec"><div><dt>Tooltip</dt><dd><code>--navy-900</code>, white 12 / 16, padding 6 / 10, radius 8, 8px above the control. Appears after 0.3s</dd></div><div><dt>Toast</dt><dd>white, radius 16, padding 12 / 16, <code>--shadow-default</code>, 14 / 20, 24px icon circle. Bottom right on desktop, bottom centre on mobile</dd></div><div><dt>Kinds</dt><dd>success green, neutral blue, error red</dd></div><div><dt>Timing</dt><dd>stays 4 seconds, or until dismissed. Errors stay until dismissed</dd></div></dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>New.</strong> Neither is in Figma yet. Both are my proposal from our colours and radii.</span></p>
 </section>
 
 <section class="ds-section" id="avatar">
@@ -634,7 +631,6 @@
     <div><span class="cap">Country tabs. Point or click</span><div class="h-ctabs" data-ctabs role="tablist" aria-label="Country"><button type="button" role="tab" aria-selected="true">Mexico<img src="assets/flags/mexico.png" alt="" width="24" height="18"></button><button type="button" role="tab" aria-selected="false">Turkey<img src="assets/flags/turkey.png" alt="" width="24" height="18"></button><button type="button" role="tab" aria-selected="false">Thailand<img src="assets/flags/thailand.png" alt="" width="24" height="18"></button><button type="button" role="tab" aria-selected="false">Costa Rica<img src="assets/flags/costa-rica.png" alt="" width="24" height="18"></button></div></div>
   </div></div>
   <dl class="spec"><div><dt>Country tab</dt><dd>40px high, radius full, padding 0 / 16, label 14 / 20, flag 20 x 15, 8px gap</dd></div><div><dt>Selected</dt><dd><code>--blue-50</code> fill, <code>--blue-600</code> border and text. Hover: darker border</dd></div><div><dt>Segmented</dt><dd>see <a class="h-link" href="#selection">Checkbox, radio, switch</a></dd></div></dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Different from Figma.</strong> The Figma country tab is 56px high with a 16px medium label and a blue line below. Here it follows our tags and dropdowns: smaller text, pill shape, no line. The Figma component should be updated to match once you approve this.</span></p>
 </section>
 
 <section class="ds-section" id="fields">
@@ -673,7 +669,6 @@
     <div><span class="cap">Error</span><label class="h-field h-field--error"><span class="h-field__label">Message</span><textarea class="h-input h-input--area" rows="4" aria-invalid="true"></textarea><span class="h-field__hint">Write a short message so the clinic knows how to help.</span></label></div>
   </div></div>
   <dl class="spec"><div><dt>Text area</dt><dd>radius 16, padding 12 / 16, at least 96px high, 14 / 20. Same borders and states as the text field</dd></div></dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>New.</strong> The text area is not in Figma yet.</span></p>
 </section>
 
 <section class="ds-section" id="steps">
@@ -699,7 +694,6 @@
     <div><dt>Text</dt><dd>16 / 24</dd></div>
     <div><dt>Shadow</dt><dd><code>--shadow-default</code></dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Suggestions and placeholder colour.</strong> Search suggestions while typing are drafted on the Provider portal page of the Figma file and are not part of this component yet. The placeholder in Figma is Navy 400, which is below the contrast minimum on white, so this page uses Navy 500.</span></p>
 </section>
 
 <section class="ds-section" id="dropdown">
@@ -734,7 +728,7 @@
   <p>The classic search on the results page: what, where and insurance in one bar. Type in any of the three, then search. The row under it only holds what the bar does not cover.</p>
   <div class="demo demo--subtle"><div class="stack">
     <div><span class="cap">Desktop and tablet</span><form class="h-searchbar" role="search" onsubmit="return false"><label class="h-searchbar__field"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg><input type="search" aria-label="Doctor, condition or procedure" placeholder="Doctor, condition or procedure"></label><label class="h-searchbar__field"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg><input type="text" aria-label="Location" placeholder="Near me"></label><label class="h-searchbar__field"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#shield"/></svg><input type="text" aria-label="Insurance" placeholder="Add insurance"></label><button class="h-iconbtn h-iconbtn--primary" type="submit" aria-label="Search"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#search"/></svg></button></form></div>
-    <div><span class="cap">Phone, 350 wide. Only the first field; place and insurance are in the Filters sheet</span><form class="h-searchbar h-searchbar--mobile" role="search" onsubmit="return false"><label class="h-searchbar__field"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg><input type="search" aria-label="Doctor, condition or procedure" placeholder="Doctor, condition or procedure"></label><label class="h-searchbar__field"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg><input type="text" aria-label="Location" placeholder="Near me"></label><label class="h-searchbar__field"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#shield"/></svg><input type="text" aria-label="Insurance" placeholder="Add insurance"></label><button class="h-iconbtn h-iconbtn--primary" type="submit" aria-label="Search"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#search"/></svg></button></form></div>
+    <div><span class="cap">Phone, 350 wide. Only the first field shows. The "Filters" button under it opens a bottom sheet with place, insurance and date</span><form class="h-searchbar h-searchbar--mobile" role="search" onsubmit="return false"><label class="h-searchbar__field"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#briefcase-medical"/></svg><input type="search" aria-label="Doctor, condition or procedure" placeholder="Doctor, condition or procedure"></label><label class="h-searchbar__field"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"/></svg><input type="text" aria-label="Location" placeholder="Near me"></label><label class="h-searchbar__field"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#shield"/></svg><input type="text" aria-label="Insurance" placeholder="Add insurance"></label><button class="h-iconbtn h-iconbtn--primary" type="submit" aria-label="Search"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#search"/></svg></button></form></div>
   </div></div>
   <dl class="spec"><div><dt>Bar</dt><dd>60px high, radius full, padding 8 / 8 / 8 / 24, 1px <code>--color-border-default</code>, default shadow</dd></div><div><dt>Fields</dt><dd>equal width, 16px icon, 16 / 24 text, 1px divider between them</dd></div><div><dt>Button</dt><dd>primary icon button, 44px</dd></div><div><dt>Phones</dt><dd>only the first field shows; location and insurance move into the Filters sheet</dd></div></dl>
   <h3>Filter bar</h3>
@@ -751,7 +745,6 @@
     <div><span class="cap">Times for the chosen day</span><div class="h-cal__times" data-cal-times></div></div>
   </div></div>
   <dl class="spec"><div><dt>Panel</dt><dd>328 wide, padding 16, radius 20, 1px <code>--color-border-subtle</code></dd></div><div><dt>Day</dt><dd>40px circle, 14 / 20. Today has a <code>--blue-600</code> ring, the chosen day is filled <code>--blue-600</code>, unavailable days are <code>--navy-300</code></dd></div><div><dt>Times</dt><dd>the time slot from the <a class="h-link" href="#cards">provider card</a>, three in a row</dd></div></dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>New.</strong> Figma has no calendar; the "Any day" filter and "More" on the provider card need one. This is my proposal, built from the date slot colours.</span></p>
 </section>
 
 <section class="ds-section" id="map">
@@ -908,12 +901,10 @@
     <div class="h-review__nav"><span class="h-review__count" aria-live="polite">01 / 03</span><span class="h-review__arrows"><button type="button" aria-label="Previous review" data-dir="-1"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-left"/></svg></button><button type="button" class="is-next" aria-label="Next review" data-dir="1"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-right"/></svg></button></span></div>
   </div></div>
   <dl class="spec"><div><dt>Card</dt><dd>800 wide, padding 40, 32px gap, <code>--blue-50</code> at 50%, square corners</dd></div><div><dt>Quote</dt><dd>32 / 36, weight 250, <code>--navy-700</code>. Quote mark 64px, <code>--blue-500</code></dd></div><div><dt>Author</dt><dd>48px round photo, name 16 / 21 weight 500, role 14 / 18 <code>--color-text-muted</code></dd></div><div><dt>Controls</dt><dd>counter in Space Mono 12; 48px round arrows, previous light grey, next <code>--navy-900</code></dd></div></dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Sample content.</strong> The first review is the one on the Figma screen; the other two are placeholders until the client sends real reviews. The fade between reviews is my proposal.</span></p>
   <h3>Insurer</h3>
   <p>One card for every insurer on the insurance page. The logo changes; when there is no logo yet, the name sits in its place.</p>
   <div class="demo demo--subtle"><div class="h-insurers"><a class="h-card h-insurer" href="#cards"><span class="h-insurer__logo"><img src="assets/logos-insurers/aetna.png" alt="" loading="lazy"></span><span class="h-insurer__name">Aetna</span><span class="h-insurer__link">See plans and providers</span></a><a class="h-card h-insurer" href="#cards"><span class="h-insurer__logo"><img src="assets/logos-insurers/cigna.png" alt="" loading="lazy"></span><span class="h-insurer__name">Cigna</span><span class="h-insurer__link">See plans and providers</span></a><a class="h-card h-insurer" href="#cards"><span class="h-insurer__logo"><img src="assets/logos-insurers/unitedhealthcare.png" alt="" loading="lazy"></span><span class="h-insurer__name">UnitedHealthcare</span><span class="h-insurer__link">See plans and providers</span></a><a class="h-card h-insurer" href="#cards"><span class="h-insurer__logo"><img src="assets/logos-insurers/blue-cross-blue-shield.png" alt="" loading="lazy"></span><span class="h-insurer__name">Blue Cross Blue Shield</span><span class="h-insurer__link">See plans and providers</span></a><a class="h-card h-insurer" href="#cards"><span class="h-insurer__logo"><img src="assets/logos-insurers/medicare.png" alt="" loading="lazy"></span><span class="h-insurer__name">Medicare</span><span class="h-insurer__link">See plans and providers</span></a><a class="h-card h-insurer" href="#cards"><span class="h-insurer__logo h-insurer__logo--empty">Humana</span><span class="h-insurer__name">Humana</span><span class="h-insurer__link">See plans and providers</span></a></div></div>
   <dl class="spec"><div><dt>Card</dt><dd>288 wide, padding 20, 12px gap, radius 20, 1px <code>--navy-200</code></dd></div><div><dt>Logo area</dt><dd>64 high, logo up to 180 × 40, centred. Without a logo: <code>--blue-50</code>, radius 12, name 12 / 16</dd></div><div><dt>Name</dt><dd>16 / 24</dd></div><div><dt>Link</dt><dd>12 / 16, <code>--blue-600</code>, underlined</dd></div><div><dt>Hover</dt><dd>border <code>--blue-600</code></dd></div></dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Insurer logos.</strong> These logos are examples. The final list and permission to use each logo come from the client.</span></p>
   <h3>Pricing plan</h3>
   <p>The plan card on the For providers page. The highlighted plan has a blue price and a filled button.</p>
   <div class="demo demo--subtle"><div class="row" style="gap:24px;align-items:stretch"><article class="h-card h-plan"><header><h4>Free listing</h4></header><p class="h-plan__price"><strong>$0</strong><span>forever</span></p><p class="h-plan__desc">Claim and manage your profile at no cost.</p><ul><li><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></i><span>Claim and manage your profile</span></li><li><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></i><span>"Claimed" badge on your listing</span></li><li><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></i><span>Limited profile editing</span></li><li><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></i><span>Standard search visibility</span></li><li><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></i><span>1 staff / doctor profile</span></li><li class="is-off"><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#minus"/></svg></i><span>No Verified badge</span></li><li class="is-off"><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#minus"/></svg></i><span>No photos, video or gallery</span></li><li class="is-off"><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#minus"/></svg></i><span>No lead tracking or pay-per-lead</span></li></ul><button class="h-btn h-btn--secondary" type="button">Get listed for free</button></article><article class="h-card h-plan h-plan--popular"><header><h4>Enhanced listing</h4><span class="h-plan__badge">Most popular</span></header><p class="h-plan__price"><strong>$99</strong><span>/ year</span><s>$299/yr</s></p><p class="h-plan__desc">Renews at $299/year. Cancel anytime. No contracts.</p><ul><li class="is-head"><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></i><span>Everything in Free, plus:</span></li><li><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></i><span>Verified provider badge for your site &amp; ads</span></li><li><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></i><span>Patient leads from high-intent searches</span></li><li><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></i><span>Priority placement in AI recommendations</span></li><li><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></i><span>Photos, video &amp; clinic tour</span></li><li><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></i><span>Up to 10 staff / doctor profiles</span></li><li><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></i><span>Booking &amp; inquiry form</span></li><li><i class="h-plan__mark"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#check"/></svg></i><span>Performance analytics dashboard</span></li></ul><button class="h-btn h-btn--primary" type="button">Get started for $99/year</button></article></div></div>
@@ -951,9 +942,9 @@
 
 <section class="ds-section" id="appointments">
   <h2>My appointments</h2>
-  <p>The patient's own page for visits, outside the AI chat. It opens from the calendar icon in the account controls and from "My appointments" in the mobile menu. Built only from parts above. Switch the tabs to see each list.</p>
+  <p>The patient's own page for visits, outside the AI chat. It opens from the calendar icon in the account controls and from "My appointments" in the mobile menu. The header is left out here; see Header. Built only from parts above. Switch the tabs to see each list.</p>
   <div class="demo demo--flush"><div class="frame"><div class="h-apptpage">
-    <div class="h-headerrow"><div class="h-header h-header--on-white"><a href="#appointments"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, appointments"><a class="h-navlink" href="#appointments">Find care</a><a class="h-navlink" href="#appointments">Global care</a><a class="h-navlink" href="#appointments">For providers</a></nav><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button></div></div><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="true"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#calendar"/></svg></button><button aria-label="Notifications, 2 new" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#bell"/></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="false"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#user"/></svg></button></div></div>
+    
     <div class="h-apptpage__head"><div><h3 class="h-apptpage__title">My appointments</h3><p>Your visits and requests in one place.</p></div><a class="h-btn h-btn--primary" href="#appointments">Book a new visit</a></div>
     <div data-tabs>
       <div class="h-seg ds-tabs" data-m-seg role="group" aria-label="Appointments"><span class="h-seg__pill"></span><button type="button" aria-pressed="true">Upcoming · 2</button><button type="button" aria-pressed="false">Requests · 2</button><button type="button" aria-pressed="false">Past · 2</button></div>
@@ -970,7 +961,6 @@
     <div><dt>Empty</dt><dd>the empty state with "Find a doctor"</dd></div>
     <div><dt>Mobile</dt><dd>the row stacks: date and status on top, actions full width below</dd></div>
   </dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>New page.</strong> Modelled on how Zocdoc shows appointments, with our two flows (request and booked slot). Not in the approved Figma screens yet; the Figma draft sits inside the chat layout. Open points: whether Requests is its own tab or mixed into Upcoming, and whether cancelling needs a reason.</span></p>
 </section>
 </div>
 
@@ -996,7 +986,6 @@
     <div><span class="cap">Error</span><div class="h-file h-file--error"><i><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"/></svg></i><span><strong>scan.tiff</strong><small>This file type is not supported. Use JPG or PNG</small></span><button type="button" aria-label="Remove file"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#x"/></svg></button></div></div>
   </div></div>
   <dl class="spec"><div><dt>Dialog</dt><dd>560 wide (960 for settings), radius 24, padding 32, 24px gap, title 24 / 24 weight 500, 32px close button</dd></div><div><dt>Behind it</dt><dd>the page is dimmed</dd></div><div><dt>Upload area</dt><dd>radius 16, padding 40, <code>--blue-50</code> fill, <code>--navy-100</code> border; <code>--blue-600</code> dashed border while a file is over it</dd></div><div><dt>File row</dt><dd>320 wide, radius 12, padding 12, 32px icon circle, name 14 / 20, detail 12 / 16, 4px progress bar</dd></div><div><dt>Close</dt><dd>the cross, Cancel, the Esc key, or a click outside</dd></div></dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>States not drawn in Figma yet.</strong> The dimmed background, the dragged-over state, upload progress, an uploaded file and an upload error are not on the approved screens. All of them here are my proposal.</span></p>
 </section>
 
 <section class="ds-section" id="chat">
@@ -1008,7 +997,6 @@
     <form class="h-composer" data-composer><input aria-label="Ask the assistant" placeholder="Ask about your care, or find a doctor…"><button class="h-composer__btn" type="button" aria-label="Voice input"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#mic"/></svg></button><button class="h-composer__btn h-composer__btn--send" type="submit" aria-label="Send" disabled><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up"/></svg></button></form>
   </div></div>
   <dl class="spec"><div><dt>Your message</dt><dd><code>--blue-50</code> bubble, radius 16, padding 16, sender 14 / 20 <code>--blue-600</code>, text 16 / 24</dd></div><div><dt>Assistant</dt><dd>no bubble, same text styles</dd></div><div><dt>Field</dt><dd>56px high, radius full, padding 12, 32px buttons. Send is disabled until there is text</dd></div></dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Differences from Figma.</strong> The Figma field has a third button on the left with a gradient outline; I left it out because its purpose is not labelled. The disabled send state and the focus border are my proposal. The chat sidebar and its list items are in Figma and are not added here yet.</span></p>
 </section>
 
 <section class="ds-section" id="fab">
@@ -1016,7 +1004,6 @@
   <p>Optional. A small round button in the bottom right corner that reopens the AI assistant after its panel has been hidden. It can be left out of the first release.</p>
   <div class="demo"><div class="row" style="gap:40px"><div><span class="cap">Default</span><button class="h-fab" type="button" aria-label="Open the AI assistant"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg></button></div><div><span class="cap">Hover</span><button class="h-fab is-hover" type="button" aria-label="Open the AI assistant"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg></button></div><div><span class="cap">With a new reply</span><button class="h-fab" type="button" aria-label="Open the AI assistant, 1 new reply"><svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg><span class="h-count h-count--alert">1</span></button></div></div></div>
   <dl class="spec"><div><dt>Button</dt><dd>40px circle, <code>--blue-600</code>, white 16px icon, <code>--shadow-default</code></dd></div><div><dt>Place</dt><dd>fixed, 24px from the right and bottom edges, above page content</dd></div><div><dt>Hover</dt><dd>darker fill, grows slightly</dd></div></dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>Optional part.</strong> In Figma it appears on one screen only (the homepage with the assistant hidden). The hover and the new-reply count are my proposal.</span></p>
 </section>
 </div>
 
@@ -1073,7 +1060,6 @@
     <div><span class="cap">Clinic card</span><div class="h-card h-clinic" aria-busy="true" aria-label="Loading clinic"><span class="h-skel" style="aspect-ratio:16/10;border-radius:16px"></span><div class="h-clinic__body" style="gap:10px;padding-top:16px"><span class="h-skel" style="width:160px;height:20px"></span><span class="h-skel" style="width:130px;height:12px"></span><span class="h-skel" style="width:110px;height:12px"></span></div></div></div>
   </div></div>
   <dl class="spec"><div><dt>Fill</dt><dd><code>--navy-100</code> with a lighter band that moves left to right, 1.4s. With reduced motion it stays still</dd></div><div><dt>Shape</dt><dd>same size and radius as the part it stands for</dd></div><div><dt>Use</dt><dd>search results, saved lists, profile sections. Not for buttons the user is waiting on; those use the button loading state</dd></div></dl>
-  <p class="note"><svg class="h-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"/></svg><span><span class="note__tag">To decide</span><strong>New section.</strong> Skeletons are not in the Figma file yet. These follow the card sizes above; say if you want a different look before they go to Figma.</span></p>
 </section>
 </div>
 

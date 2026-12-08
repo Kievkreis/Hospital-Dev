@@ -83,6 +83,30 @@ for sec in re.finditer(r'<section class="ds-section" id="([\w-]+)">\s*<h2>(.*?)<
 md += ["## Files", "", "- `assets/tokens.css`: all tokens as CSS custom properties", "- `assets/components.css`: component styles", "- Icons: Lucide, 1.5px stroke; pack in `assets/hospital-icons.zip`", "- Logos: `assets/hospital-logos.zip`", "- Fonts: `assets/hospital-fonts.zip` (Aspekta 250, 350, 400, 500; Space Mono 400)", ""]
 (root / "assets/hospital-design-system.md").write_text("\n".join(md))
 
+# ---- DESIGN.md: the full written handoff (rules + tokens + components with classes + open items)
+dm = ["# Hospital.com DESIGN.md", "", f"Generated {datetime.date.today():%d %b %Y} from the dev handoff site (https://hospital-dev-orpin.vercel.app). If this file and the site disagree, the site wins.", "",
+  "## How to use this", "",
+  "- Build from `assets/tokens.css` and `assets/components.css`. Components use semantic tokens (`--color-*`), never the raw ramps.",
+  "- Design widths: desktop 1440 (content 1200), tablet 1024 (content 944), phone 390 (content 350).",
+  "- Spacing is on a 4px base. Cards: radius 20, 1px `--color-border-subtle`. Controls are fully rounded.",
+  "- Type: Aspekta for everything; Space Mono only for short uppercase labels.",
+  "- Every interactive part has default, hover, focus, pressed and disabled states on the site; copy them from there, including motion.",
+  "- Icons: Lucide, 1.5px stroke. Sample places are in Toronto.", ""]
+dm += md[4:md.index("## Sections")]
+dm += ["## Components", ""]
+for sec in re.finditer(r'<section class="ds-section" id="([\w-]+)">\s*<h2>(.*?)</h2>\s*<p>(.*?)</p>(.*?)</section>', raw, re.S):
+    body = sec.group(4)
+    dm += [f"### {text(sec.group(2))}", "", text(sec.group(3)), "", f"Live example: `design-system.html#{sec.group(1)}`", ""]
+    classes = sorted(set(re.findall(r'class="[^"]*?\b((?:h|m)-[a-z]+(?:__[a-z]+)?(?:--[a-z-]+)?)', body)) | set(c for cl in re.findall(r'class="([^"]+)"', body) for c in cl.split() if re.match(r"^(h|m)-[a-z]", c)))
+    if classes: dm += ["Classes: " + ", ".join(f"`.{c}`" for c in classes[:60]), ""]
+    for h3 in re.findall(r"<h3[^>]*>(.*?)</h3>", body): dm.append(f"- Part: {text(h3)}")
+    specs = re.findall(r"<div><dt>(.*?)</dt><dd>(.*?)</dd></div>", body, re.S)
+    dm += [f"- **{text(k)}:** {text(v)}" for k, v in specs if "Download" not in v] + [""]
+opsrc = (root / "tools/open-items.src.html").read_text()
+dm += ["## Open items", ""] + [f"- {text(x)}" for x in re.findall(r"<label class=\"h-check\">(.*?)</label>", opsrc, re.S)] + [f"- {text(x)}" for x in re.findall(r"<li><a href=\"design-system.html#[^>]*>.*?</li>", opsrc, re.S)] + [""]
+dm += md[md.index("## Files"):]
+(root / "assets/DESIGN.md").write_text("\n".join(dm))
+
 # ---- Assets page: galleries are built from whatever is in assets/photos/<group>/
 GROUPS = [("patients", "Patients", "Licensed stock portraits of everyday people for patient cards, reviews and call-to-action sections."),
           ("doctors", "Doctors", "Licensed stock portraits of doctors for provider cards and profiles."),

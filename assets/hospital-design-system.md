@@ -317,8 +317,6 @@ A floating pill at the top of every page. Signed out it holds Sign in and Search
 - **Links:** 14 / 20, 32px gap, hover --color-text-brand
 - **Account controls:** desktop: three items, outside the bar, 24px to its right. Tablet: compact, the account icon only. Mobile: everything is in the menu
 
-> **To decide: Header details.** The island now holds My appointments, notifications with a count, and the account. Saved providers moves into the account menu, as agreed for the compact navigation. Still open: whether "More" in the mobile menu opens in place as shown here (my proposal), a hover state for the island buttons and the avatar, and which of the two Header components in Figma is final (one has "More", the other does not, and the signed-in variant shows the wordmark without the mark).
-
 ### Footer
 
 Brand Blue, full width. Four link columns on desktop and tablet, two by two on mobile. The desktop and tablet previews are scaled down to fit.
@@ -379,8 +377,6 @@ Status pills describe the state of a profile, an appointment or a request. Use t
 - **Count:** 20px high
 - **Verified:** 16px icon in both states. Verified is filled --blue-600, not verified is a --navy-300 outline
 
-> **To decide: Status names.** The profile, appointment and billing labels are our wording from the provider portal draft. The final list of states and their names depends on the product decisions that are still open.
-
 ### Tooltip and toast
 
 A tooltip names an icon-only control when someone points at it or reaches it with the keyboard. A toast confirms something that just happened and goes away by itself.
@@ -389,8 +385,6 @@ A tooltip names an icon-only control when someone points at it or reaches it wit
 - **Toast:** white, radius 16, padding 12 / 16, --shadow-default, 14 / 20, 24px icon circle. Bottom right on desktop, bottom centre on mobile
 - **Kinds:** success green, neutral blue, error red
 - **Timing:** stays 4 seconds, or until dismissed. Errors stay until dismissed
-
-> **To decide: New.** Neither is in Figma yet. Both are my proposal from our colours and radii.
 
 ### Avatar
 
@@ -450,8 +444,6 @@ Switch between views of the same content. Two kinds: the segmented control for t
 - **Selected:** --blue-50 fill, --blue-600 border and text. Hover: darker border
 - **Segmented:** see Checkbox, radio, switch
 
-> **To decide: Different from Figma.** The Figma country tab is 56px high with a 16px medium label and a blue line below. Here it follows our tags and dropdowns: smaller text, pill shape, no line. The Figma component should be updated to match once you approve this.
-
 ### Text fields
 
 Label above, fully rounded field. Helper or error text sits under the field.
@@ -461,8 +453,6 @@ Label above, fully rounded field. Helper or error text sits under the field.
 - **Border:** --color-border-subtle, focus --color-border-focus
 - **Code cell:** 52 × 60px, radius 16
 - **Text area:** radius 16, padding 12 / 16, at least 96px high, 14 / 20. Same borders and states as the text field
-
-> **To decide: New.** The text area is not in Figma yet.
 
 ### Steps
 
@@ -481,8 +471,6 @@ The main AI search field on the homepage and in the header.
 - **Padding:** 8, 24 on the left
 - **Text:** 16 / 24
 - **Shadow:** --shadow-default
-
-> **To decide: Suggestions and placeholder colour.** Search suggestions while typing are drafted on the Provider portal page of the Figma file and are not part of this component yet. The placeholder in Figma is Navy 400, which is below the contrast minimum on white, so this page uses Navy 500.
 
 ### Dropdown
 
@@ -505,8 +493,6 @@ A month to pick a day from, then the times for that day. Days with no free time 
 - **Panel:** 328 wide, padding 16, radius 20, 1px --color-border-subtle
 - **Day:** 40px circle, 14 / 20. Today has a --blue-600 ring, the chosen day is filled --blue-600, unavailable days are --navy-300
 - **Times:** the time slot from the provider card, three in a row
-
-> **To decide: New.** Figma has no calendar; the "Any day" filter and "More" on the provider card need one. This is my proposal, built from the date slot colours.
 
 ### Map
 
@@ -556,10 +542,6 @@ Cards, from the smallest up to the full provider card. The parts they share, the
 - **Line:** 1px --navy-100; the open item has a --blue-600 line
 - **Open:** the plus turns into a cross and the answer slides open
 
-> **To decide: Sample content.** The first review is the one on the Figma screen; the other two are placeholders until the client sends real reviews. The fade between reviews is my proposal.
-
-> **To decide: Insurer logos.** These logos are examples. The final list and permission to use each logo come from the client.
-
 ### Empty state
 
 Shown where a list has nothing in it yet. It says what belongs here and gives one way to start.
@@ -573,7 +555,7 @@ Shown where a list has nothing in it yet. It says what belongs here and gives on
 
 ### My appointments
 
-The patient's own page for visits, outside the AI chat. It opens from the calendar icon in the account controls and from "My appointments" in the mobile menu. Built only from parts above. Switch the tabs to see each list.
+The patient's own page for visits, outside the AI chat. It opens from the calendar icon in the account controls and from "My appointments" in the mobile menu. The header is left out here; see Header. Built only from parts above. Switch the tabs to see each list.
 
 - **Tabs:** Upcoming, Requests, Past, each with a count. Segmented control
 - **Row:** card with padding 12, radius 20: date block, 56px photo, name, specialty, time and place, status, actions
@@ -581,8 +563,6 @@ The patient's own page for visits, outside the AI chat. It opens from the calend
 - **Actions:** Confirmed: directions or join video, reschedule, cancel. New time: accept, choose another, decline. Requested: cancel request. Past: book again, leave a review
 - **Empty:** the empty state with "Find a doctor"
 - **Mobile:** the row stacks: date and status on top, actions full width below
-
-> **To decide: New page.** Modelled on how Zocdoc shows appointments, with our two flows (request and booked slot). Not in the approved Figma screens yet; the Figma draft sits inside the chat layout. Open points: whether Requests is its own tab or mixed into Upcoming, and whether cancelling needs a reason.
 
 ### Dialog and file upload
 
@@ -594,8 +574,6 @@ A dialog sits over the page for one focused task. This one changes the profile p
 - **File row:** 320 wide, radius 12, padding 12, 32px icon circle, name 14 / 20, detail 12 / 16, 4px progress bar
 - **Close:** the cross, Cancel, the Esc key, or a click outside
 
-> **To decide: States not drawn in Figma yet.** The dimmed background, the dragged-over state, upload progress, an uploaded file and an upload error are not on the approved screens. All of them here are my proposal.
-
 ### AI chat
 
 The parts of a conversation with the assistant: the two message types and the field for asking.
@@ -604,8 +582,6 @@ The parts of a conversation with the assistant: the two message types and the fi
 - **Assistant:** no bubble, same text styles
 - **Field:** 56px high, radius full, padding 12, 32px buttons. Send is disabled until there is text
 
-> **To decide: Differences from Figma.** The Figma field has a third button on the left with a gradient outline; I left it out because its purpose is not labelled. The disabled send state and the focus border are my proposal. The chat sidebar and its list items are in Figma and are not added here yet.
-
 ### Floating assistant button
 
 Optional. A small round button in the bottom right corner that reopens the AI assistant after its panel has been hidden. It can be left out of the first release.
@@ -613,8 +589,6 @@ Optional. A small round button in the bottom right corner that reopens the AI as
 - **Button:** 40px circle, --blue-600, white 16px icon, --shadow-default
 - **Place:** fixed, 24px from the right and bottom edges, above page content
 - **Hover:** darker fill, grows slightly
-
-> **To decide: Optional part.** In Figma it appears on one screen only (the homepage with the assistant hidden). The hover and the new-reply count are my proposal.
 
 ### Motion
 
@@ -638,8 +612,6 @@ Loading placeholders. They take the shape of the content that is coming, so the 
 - **Fill:** --navy-100 with a lighter band that moves left to right, 1.4s. With reduced motion it stays still
 - **Shape:** same size and radius as the part it stands for
 - **Use:** search results, saved lists, profile sections. Not for buttons the user is waiting on; those use the button loading state
-
-> **To decide: New section.** Skeletons are not in the Figma file yet. These follow the card sizes above; say if you want a different look before they go to Figma.
 
 ## Files
 
