@@ -549,8 +549,8 @@ The small parts the header is built from. Desktop shows three items. On tablet t
 A floating pill at the top of every page. Signed out it holds Sign in and Search with AI. Signed in, the bar keeps only Search with AI, and the account controls stand outside the bar, on the right.
 
 - **Desktop bar:** 76px high, padding 16 / 24, radius full, --color-surface-subtle (white on a grey page)
-- **Tablet bar:** 944 x 64, padding 0 / 24, no "More". Signed in: one account icon in the bar
-- **Mobile bar:** 350 x 64, padding 0 / 16 / 0 / 24, 32px mark, 44px menu button
+- **Tablet bar:** 944 x 64, padding 0 / 24, no "More". Signed in: bar 776 wide, then the three account controls, 12px gap
+- **Mobile bar:** 350 x 64, padding 0 / 8 / 0 / 16, 32px mark, 44px menu button
 - **Mobile menu:** opens under the bar: 350 wide, padding 24, radius 20. Links 20 / 28. Signed in it adds the account, Saved providers, My appointments and Sign out; signed out a Sign in button. "More" opens in place
 - **Logo:** 28px high
 - **Links:** 14 / 20, 32px gap, hover --color-text-brand

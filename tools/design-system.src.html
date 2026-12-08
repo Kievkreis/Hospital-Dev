@@ -732,7 +732,7 @@
   <div class="demo demo--subtle">
     <div class="row row--top" style="gap:48px">
       <div><span class="cap">Desktop. Three items: my appointments, notifications, account. Point or click</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false">{{i:calendar}}</button><button id="demo-bell" class="m-bell" data-m-bell aria-label="Notifications, 2 new" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m-bell__wr" d="M21.5 4.5c1.2 1.6 1.8 3.4 1.8 5.5"/><path class="m-bell__wl" d="M2.5 4.5C1.3 6.1.7 7.9.7 10"/><path class="m-bell__clapper" d="M10.268 21a2 2 0 0 0 3.464 0"/><g class="m-bell__body"><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></g></svg><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
-      <div><span class="cap">Tablet. Compact: account only</span><div class="m-island m-island--light m-island--solo"><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
+      <div><span class="cap">Tablet. The same three items, to the right of the bar</span><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="true">{{i:calendar}}</button><button class="m-bell" aria-label="Notifications, 2 new" aria-pressed="false"><span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="false">{{i:user}}</button></div></div>
     </div>
     <p style="margin-top:20px"><button class="h-btn h-btn--secondary" type="button" data-m-bell-ring="#demo-bell">{{i:bell}}Simulate a new message</button></p>
   </div>
@@ -794,8 +794,8 @@
     <div class="frame frame--white"><span class="cap">Tablet, 944 wide. Signed out</span>
       <div class="h-header h-header--tablet"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, tablet"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a></nav><div class="h-header__actions"><a class="h-navlink" href="#header">Sign in</a><button class="h-btn h-btn--primary">Search with AI</button></div></div>
     </div>
-    <div class="frame"><span class="cap">Signed in. Compact: only the account icon, inside the bar. It opens the account menu</span>
-      <div class="h-header h-header--tablet h-header--on-white"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, tablet, signed in"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a></nav><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button><div class="m-island m-island--light m-island--solo"><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div></div>
+    <div class="frame"><span class="cap">Signed in. The bar is 776 wide; the three account controls stand outside it, 12px to the right</span>
+      <div class="h-headerrow h-headerrow--tablet"><div class="h-header h-header--tablet h-header--on-white"><a href="#header"><img class="h-header__logo" src="assets/logo/hospital-logo-horizontal.svg" alt="Hospital.com" width="132" height="28"></a><nav class="h-header__nav" aria-label="Example: main, tablet, signed in"><a class="h-navlink" href="#header">Find care</a><a class="h-navlink" href="#header">Global care</a><a class="h-navlink" href="#header">For providers</a></nav><div class="h-header__actions"><button class="h-btn h-btn--primary">Search with AI</button></div></div><div class="m-island m-island--light" data-m-island><span class="m-island__pill"></span><button aria-label="My appointments" aria-pressed="false">{{i:calendar}}</button><button aria-label="Notifications, 2 new" aria-pressed="false">{{i:bell}}<span class="h-count h-count--alert">2</span></button><button aria-label="Account" aria-pressed="true">{{i:user}}</button></div></div>
     </div>
   </div>
   <div class="demo demo--flush" data-tab-panel hidden>
@@ -816,8 +816,8 @@
   </div>
   <dl class="spec">
     <div><dt>Desktop bar</dt><dd>76px high, padding 16 / 24, radius full, <code>--color-surface-subtle</code> (white on a grey page)</dd></div>
-    <div><dt>Tablet bar</dt><dd>944 x 64, padding 0 / 24, no "More". Signed in: one account icon in the bar</dd></div>
-    <div><dt>Mobile bar</dt><dd>350 x 64, padding 0 / 16 / 0 / 24, 32px mark, 44px menu button</dd></div>
+    <div><dt>Tablet bar</dt><dd>944 x 64, padding 0 / 24, no "More". Signed in: bar 776 wide, then the three account controls, 12px gap</dd></div>
+    <div><dt>Mobile bar</dt><dd>350 x 64, padding 0 / 8 / 0 / 16, 32px mark, 44px menu button</dd></div>
     <div><dt>Mobile menu</dt><dd>opens under the bar: 350 wide, padding 24, radius 20. Links 20 / 28. Signed in it adds the account, Saved providers, My appointments and Sign out; signed out a Sign in button. "More" opens in place</dd></div>
     <div><dt>Logo</dt><dd>28px high</dd></div>
     <div><dt>Links</dt><dd>14 / 20, 32px gap, hover <code>--color-text-brand</code></dd></div>
