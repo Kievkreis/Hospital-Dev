@@ -453,13 +453,13 @@ Status pills describe the state of a profile, an appointment or a request. Use t
 
 Live example: `design-system.html#status`
 
-Classes: `.h-count`, `.h-count--alert`, `.h-count--neutral`, `.h-dot`, `.h-dot--error`, `.h-dot--success`, `.h-dot--warning`, `.h-icon`, `.h-status`, `.h-status--error`, `.h-status--info`, `.h-status--neutral`, `.h-status--success`, `.h-status--warning`, `.h-verified`, `.h-verified--no`, `.h-verified__b`, `.h-verified__c`, `.h-verified__icon`
+Classes: `.h-count`, `.h-count--alert`, `.h-count--neutral`, `.h-dot`, `.h-dot--error`, `.h-dot--success`, `.h-dot--warning`, `.h-icon`, `.h-status`, `.h-status--error`, `.h-status--info`, `.h-status--neutral`, `.h-status--success`, `.h-status--warning`, `.h-verified`, `.h-verified__b`, `.h-verified__c`, `.h-verified__icon`
 
 - Part: Dot, count, verified
 - **Status:** 24px high, radius full, 12 / 16, tokens --color-status-*
 - **Dot:** 8px
 - **Count:** 20px high
-- **Verified:** 16px icon in both states. Verified is filled --blue-600, not verified is a --navy-300 outline
+- **Verified:** 16px icon, filled --blue-600. Only claimed and verified profiles show it; a profile that is not verified shows no badge
 
 ### Tooltip and toast
 
@@ -641,7 +641,7 @@ The map beside search results and saved lists, and the smaller one on a profile.
 
 Live example: `design-system.html#map`
 
-Classes: `.h-btn`, `.h-btn--primary`, `.h-btn--secondary`, `.h-icon`, `.h-link`, `.h-loc`, `.h-loc__addr`, `.h-loc__list`, `.h-loc__more`, `.h-map`, `.h-map--small`, `.h-map__bg`, `.h-map__expand`, `.h-map__expand--static`, `.h-map__layer`, `.h-map__zoom`, `.h-map__zoom--static`, `.h-mapcard`, `.h-mapcard__actions`, `.h-mapcard__close`, `.h-mapcard__photo`, `.h-mapcard__top`, `.h-meta`, `.h-pin`, `.h-pin--static`, `.h-provider__name`, `.h-rating`, `.h-seg`, `.h-seg--light`, `.h-seg__pill`, `.h-verified`, `.h-verified__b`, `.h-verified__c`, `.h-verified__icon`
+Classes: `.h-btn`, `.h-btn--primary`, `.h-btn--secondary`, `.h-icon`, `.h-link`, `.h-loc`, `.h-loc__addr`, `.h-loc__list`, `.h-loc__more`, `.h-map`, `.h-map--small`, `.h-map__bg`, `.h-map__expand`, `.h-map__expand--static`, `.h-map__layer`, `.h-map__zoom`, `.h-map__zoom--static`, `.h-mapcard`, `.h-mapcard__actions`, `.h-mapcard__close`, `.h-mapcard__photo`, `.h-mapcard__top`, `.h-meta`, `.h-pin`, `.h-pin--group`, `.h-pin--static`, `.h-provider__name`, `.h-rating`, `.h-seg`, `.h-seg--light`, `.h-seg__pill`, `.h-verified`, `.h-verified__b`, `.h-verified__c`, `.h-verified__icon`
 
 - Part: Several locations
 - **Map:** radius 20, 1px --color-border-subtle. 584 x 566 beside results

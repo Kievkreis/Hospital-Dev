@@ -374,7 +374,7 @@ Status pills describe the state of a profile, an appointment or a request. Use t
 - **Status:** 24px high, radius full, 12 / 16, tokens --color-status-*
 - **Dot:** 8px
 - **Count:** 20px high
-- **Verified:** 16px icon in both states. Verified is filled --blue-600, not verified is a --navy-300 outline
+- **Verified:** 16px icon, filled --blue-600. Only claimed and verified profiles show it; a profile that is not verified shows no badge
 
 ### Tooltip and toast
 

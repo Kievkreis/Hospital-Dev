@@ -382,7 +382,7 @@
 .h-search .h-iconbtn:focus:not(:focus-visible), .m-save:focus:not(:focus-visible) { outline: none; }
 .h-rating .h-icon { fill: none; }
 .h-review__stars .h-icon { fill: none; }
-/* Verified is always the filled blue badge; not verified is the same shape in grey outline. */
+/* Verified is the filled blue badge. A profile that is not verified shows no badge. */
 .h-verified { color: var(--color-text-heading); }
 .h-verified .h-icon { fill: var(--blue-600); color: #fff; stroke-width: 2; }
 .h-verified--no { color: var(--color-text-muted); }
@@ -947,3 +947,14 @@ textarea.h-input--area { display: block; height: auto; min-height: 96px; padding
 .h-dialog .h-field { display: grid; width: 100%; }
 .h-dialog .h-input--area { width: 100%; box-sizing: border-box; }
 .h-dialog .h-rate + .h-field + .h-dialog__actions { justify-content: flex-end; }
+
+/* ---------- Map pin for several providers at one address ---------- */
+.h-pin--group { width: 36px; height: 47px; margin: -47px 0 0 -18px; }
+.h-pin--group b { position: absolute; left: 0; right: 0; top: 9px; text-align: center; font: 500 12px/16px var(--font-sans); color: #fff; pointer-events: none; }
+.h-pin--group.is-selected path, .h-pin--group[aria-pressed="true"] path { fill: var(--navy-900); }
+.h-pin--static.h-pin--group { position: relative; display: inline-block; margin: 0; }
+.h-mapcard__pager { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--color-border-subtle); font: 400 12px/16px var(--font-sans); color: var(--navy-500); }
+.h-mapcard__pager span { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px; }
+.h-mapcard__pager button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--navy-900); cursor: pointer; }
+.h-mapcard__pager button:hover { background: var(--navy-50); }
+.h-mapcard__pager .h-icon { width: 16px; height: 16px; }
