@@ -134,7 +134,7 @@
   // icons
   const used = ['search', 'sparkle', 'mic', 'arrow-up', 'arrow-right', 'arrow-left', 'arrow-right-left', 'chevron-down', 'chevron-up', 'chevron-left',
     'chevron-right', 'check', 'x', 'plus', 'minus', 'ellipsis', 'menu', 'list', 'map-pin', 'map', 'locate-fixed', 'bookmark', 'star', 'bell', 'user', 'users',
-    'log-out', 'lock', 'shield', 'shield-alert', 'badge-check', 'briefcase-medical', 'building', 'calendar', 'calendar-days', 'calendar-clock', 'clock',
+    'log-in', 'log-out', 'lock', 'shield', 'shield-alert', 'badge-check', 'briefcase-medical', 'building', 'calendar', 'calendar-days', 'calendar-clock', 'clock',
     'history', 'inbox', 'message-square', 'credit-card', 'settings', 'settings-2', 'file-text', 'file-pen-line', 'folder', 'image', 'upload', 'expand',
     'move-diagonal', 'square-chart-gantt', 'facebook', 'youtube', 'instagram', 'tiktok'];
   const grid = $('#icon-grid');

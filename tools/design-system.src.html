@@ -228,9 +228,17 @@
           <button class="h-accountmenu__switch" aria-label="Switch account, alex.morgan@example.com">alex.morgan@example.com{{i:arrow-right-left}}</button>
         </div>
       </div>
+      <div><span class="cap">Chat account chip. Bottom of the AI chat sidebar: guest, signed in, signed in and open</span>
+        <div class="row row--top" style="gap:16px;flex-wrap:wrap">
+          <button class="h-chatchip" type="button"><span class="h-avatar" style="width:40px;height:40px">{{i:log-in}}</span><span class="h-chatchip__text"><b>Guest</b><span>Sign in to book</span></span></button>
+          <button class="h-chatchip" type="button" aria-expanded="false"><span class="h-avatar" style="width:40px;height:40px">{{i:user}}</span><span class="h-chatchip__text"><b>Alex Morgan</b><span>Personal account</span></span>{{i:chevron-down}}</button>
+          <button class="h-chatchip" type="button" aria-expanded="true"><span class="h-avatar" style="width:40px;height:40px">{{i:user}}</span><span class="h-chatchip__text"><b>Alex Morgan</b><span>Personal account</span></span>{{i:chevron-down}}</button>
+        </div>
+      </div>
     </div>
   </div>
   <dl class="spec">
+    <div><dt>Chat account chip</dt><dd>248px wide, 56 high, padding 8, radius full, <code>--shadow-default</code>. Guest opens sign in, which is needed to book. Signed in opens this account menu above the chip; the arrow turns</dd></div>
     <div><dt>Menu</dt><dd>300px wide, padding 12, 4px gap, radius 20, <code>--shadow-default</code></dd></div>
     <div><dt>Item</dt><dd>48px high, padding 12, radius 12, 16 / 24, 20px icon, hover <code>--color-surface-tinted</code></dd></div>
     <div><dt>Switch</dt><dd>the arrows change between accounts (personal, clinic) without signing out</dd></div>

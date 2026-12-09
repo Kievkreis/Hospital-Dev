@@ -1,6 +1,6 @@
 # Hospital.com DESIGN.md
 
-Generated 08 Dec 2026 from the dev handoff site (https://hospital-dev-orpin.vercel.app). If this file and the site disagree, the site wins.
+Generated 09 Dec 2026 from the dev handoff site (https://hospital-dev-orpin.vercel.app). If this file and the site disagree, the site wins.
 
 ## How to use this
 
@@ -333,11 +333,12 @@ The small parts the header is built from. Desktop and tablet show three items: m
 
 Live example: `design-system.html#account`
 
-Classes: `.h-accountmenu`, `.h-accountmenu__id`, `.h-accountmenu__item`, `.h-accountmenu__switch`, `.h-avatar`, `.h-btn`, `.h-btn--secondary`, `.h-count`, `.h-count--alert`, `.h-navmenu`, `.m-bell`, `.m-bell__body`, `.m-bell__clapper`, `.m-bell__wl`, `.m-bell__wr`, `.m-island`, `.m-island--light`, `.m-island__pill`
+Classes: `.h-accountmenu`, `.h-accountmenu__id`, `.h-accountmenu__item`, `.h-accountmenu__switch`, `.h-avatar`, `.h-btn`, `.h-btn--secondary`, `.h-chatchip`, `.h-chatchip__text`, `.h-count`, `.h-count--alert`, `.h-navmenu`, `.m-bell`, `.m-bell__body`, `.m-bell__clapper`, `.m-bell__wl`, `.m-bell__wr`, `.m-island`, `.m-island--light`, `.m-island__pill`
 
 - Part: Account controls
 - Part: Account menu
 - Part: "More" menu
+- **Chat account chip:** 248px wide, 56 high, padding 8, radius full, --shadow-default. Guest opens sign in, which is needed to book. Signed in opens this account menu above the chip; the arrow turns
 - **Menu:** 300px wide, padding 12, 4px gap, radius 20, --shadow-default
 - **Item:** 48px high, padding 12, radius 12, 16 / 24, 20px icon, hover --color-surface-tinted
 - **Switch:** the arrows change between accounts (personal, clinic) without signing out
