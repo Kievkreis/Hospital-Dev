@@ -632,7 +632,7 @@ Live example: `design-system.html#datepicker`
 Classes: `.h-cal`, `.h-cal__times`, `.h-link`
 
 - **Panel:** 328 wide, padding 16, radius 20, 1px --color-border-subtle
-- **Day:** 40px circle, 14 / 20. Today has a --blue-600 ring, the chosen day is filled --blue-600, unavailable days are --navy-300
+- **Day:** 40px circle, 14 / 20. Today is a blue number with a small dot under it, not a ring, so it never looks selected. Selected is filled --blue-600, one day at a time. Days with no free slots, weekends and past days are grey, struck through and cannot be pressed
 - **Times:** the time slot from the provider card, three in a row
 
 ### Map

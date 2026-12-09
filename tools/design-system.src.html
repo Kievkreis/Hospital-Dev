@@ -727,7 +727,7 @@
     <div><span class="cap">Month</span><div class="h-cal" data-cal></div></div>
     <div><span class="cap">Times for the chosen day</span><div class="h-cal__times" data-cal-times></div></div>
   </div></div>
-  <dl class="spec"><div><dt>Panel</dt><dd>328 wide, padding 16, radius 20, 1px <code>--color-border-subtle</code></dd></div><div><dt>Day</dt><dd>40px circle, 14 / 20. Today has a <code>--blue-600</code> ring, the chosen day is filled <code>--blue-600</code>, unavailable days are <code>--navy-300</code></dd></div><div><dt>Times</dt><dd>the time slot from the <a class="h-link" href="#cards">provider card</a>, three in a row</dd></div></dl>
+  <dl class="spec"><div><dt>Panel</dt><dd>328 wide, padding 16, radius 20, 1px <code>--color-border-subtle</code></dd></div><div><dt>Day</dt><dd>40px circle, 14 / 20. Today is a blue number with a small dot under it, not a ring, so it never looks selected. Selected is filled <code>--blue-600</code>, one day at a time. Days with no free slots, weekends and past days are grey, struck through and cannot be pressed</dd></div><div><dt>Times</dt><dd>the time slot from the <a class="h-link" href="#cards">provider card</a>, three in a row</dd></div></dl>
 </section>
 
 <section class="ds-section" id="map">
