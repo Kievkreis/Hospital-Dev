@@ -634,8 +634,19 @@ dialog.h-dialog[open] { animation: h-dialog-in .35s var(--ease-out, ease-out); }
 .h-msg__from { font: 500 14px/20px var(--font-sans); color: var(--blue-600); }
 .h-msg p { margin: 0; font: 400 16px/24px var(--font-sans); color: #3e546c; }
 .h-msg--you { justify-self: end; max-width: 456px; padding: 16px; border-radius: 16px; background: var(--blue-50); }
-.h-composer { display: flex; align-items: center; gap: 8px; height: 56px; padding: 12px 12px 12px 20px; border: 1px solid #e6e6e6; border-radius: 40px; background: #fff; transition: border-color .2s ease-out; }
+.h-composer { display: flex; align-items: center; gap: 8px; height: 56px; padding: 12px 12px 12px 20px; border: 1px solid var(--navy-200); border-radius: 40px; background: #fff; transition: border-color .2s ease-out; }
 .h-composer:focus-within { border-color: var(--blue-600); }
+.h-quickstart { display: grid; gap: 16px; padding: 24px 32px 32px; border-radius: 24px; background: var(--blue-50); }
+.h-quickstart h3 { margin: 0; font: 250 32px/40px var(--font-sans); letter-spacing: -.01em; color: var(--navy-900); }
+.h-quickstart__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.h-quick { display: grid; gap: 8px; padding: 20px; border: 1px solid transparent; border-radius: 16px; background: #fff; font: inherit; text-align: left; cursor: pointer; transition: border-color .2s ease, transform .2s var(--ease-out, ease-out); }
+.h-quick b { font: 400 18px/24px var(--font-sans); color: var(--navy-900); }
+.h-quick span { font: 400 14px/20px var(--font-sans); color: var(--color-text-secondary); }
+.h-quick:hover { border-color: var(--blue-600); }
+.h-quick:active { transform: scale(.98); }
+.h-quick:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+@media (max-width: 760px) { .h-quickstart { padding: 20px; } .h-quickstart h3 { font-size: 24px; line-height: 32px; } .h-quickstart__row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 220px; overflow-x: auto; } }
+@media (prefers-reduced-motion: reduce) { .h-quick { transition: none; } }
 .h-composer input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 400 16px/24px var(--font-sans); color: var(--navy-900); }
 .h-composer input::placeholder { color: var(--navy-500); }
 .h-composer__btn { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--navy-100); border-radius: 50%; background: #fff; color: var(--color-text-secondary); cursor: pointer; }

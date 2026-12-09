@@ -753,8 +753,9 @@ The parts of a conversation with the assistant: the two message types and the fi
 
 Live example: `design-system.html#chat`
 
-Classes: `.h-chat`, `.h-composer`, `.h-composer__btn`, `.h-composer__btn--send`, `.h-msg`, `.h-msg--you`, `.h-msg__from`
+Classes: `.h-chat`, `.h-composer`, `.h-composer__btn`, `.h-composer__btn--send`, `.h-msg`, `.h-msg--you`, `.h-msg__from`, `.h-quick`, `.h-quickstart`, `.h-quickstart__row`
 
+- Part: What can we help you with?
 - **Your message:** --blue-50 bubble, radius 16, padding 16, sender 14 / 20 --blue-600, text 16 / 24
 - **Assistant:** no bubble, same text styles
 - **Field:** 56px high, radius full, padding 12, 32px buttons. Send is disabled until there is text
