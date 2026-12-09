@@ -722,7 +722,7 @@ The patient's own page for visits, outside the AI chat. It opens from the calend
 
 Live example: `design-system.html#appointments`
 
-Classes: `.h-appt`, `.h-appt__actions`, `.h-appt__date`, `.h-appt__dot`, `.h-appt__main`, `.h-appt__more`, `.h-appt__note`, `.h-appt__photo`, `.h-appt__side`, `.h-apptlist`, `.h-apptmore`, `.h-apptmore__menu`, `.h-apptpage`, `.h-apptpage__head`, `.h-apptpage__title`, `.h-btn`, `.h-btn--danger`, `.h-btn--primary`, `.h-btn--secondary`, `.h-btn--sm`, `.h-icon`, `.h-link`, `.h-meta`, `.h-provider__name`, `.h-seg`, `.h-seg__pill`, `.h-status`, `.h-status--error`, `.h-status--info`, `.h-status--neutral`, `.h-status--success`, `.h-status--warning`, `.h-verified`, `.h-verified__b`, `.h-verified__c`, `.h-verified__icon`
+Classes: `.h-appt`, `.h-appt__actions`, `.h-appt__date`, `.h-appt__dot`, `.h-appt__main`, `.h-appt__note`, `.h-appt__photo`, `.h-appt__side`, `.h-apptlist`, `.h-apptmore`, `.h-apptmore__menu`, `.h-apptpage`, `.h-apptpage__head`, `.h-apptpage__title`, `.h-btn`, `.h-btn--danger`, `.h-btn--primary`, `.h-btn--secondary`, `.h-btn--sm`, `.h-icon`, `.h-meta`, `.h-provider__name`, `.h-seg`, `.h-seg__pill`, `.h-status`, `.h-status--error`, `.h-status--info`, `.h-status--neutral`, `.h-status--success`, `.h-status--warning`, `.h-verified`, `.h-verified__b`, `.h-verified__c`, `.h-verified__icon`
 
 - Part: My appointments
 - **Tabs:** Upcoming, Requests, Past, each with a count. Segmented control
@@ -738,9 +738,11 @@ A dialog sits over the page for one focused task. This one changes the profile p
 
 Live example: `design-system.html#dialog`
 
-Classes: `.h-btn`, `.h-btn--primary`, `.h-btn--secondary`, `.h-dialog`, `.h-dialog__actions`, `.h-dialog__close`, `.h-dialog__head`, `.h-dialog__text`, `.h-drop`, `.h-file`, `.h-file--done`, `.h-file--error`, `.h-file__bar`, `.h-scrim`
+Classes: `.h-btn`, `.h-btn--primary`, `.h-btn--secondary`, `.h-dialog`, `.h-dialog__actions`, `.h-dialog__close`, `.h-dialog__head`, `.h-dialog__text`, `.h-drop`, `.h-field`, `.h-field__hint`, `.h-field__label`, `.h-file`, `.h-file--done`, `.h-file--error`, `.h-file__bar`, `.h-input`, `.h-input--area`, `.h-rate`, `.h-rate__stars`, `.h-scrim`
 
 - Part: Change profile photo
+- Part: Leave a review
+- Part: Leave a review
 - **Dialog:** 560 wide (960 for settings), radius 24, padding 32, 24px gap, title 24 / 24 weight 500, 32px close button
 - **Behind it:** the page is dimmed
 - **Upload area:** radius 16, padding 40, --blue-50 fill, --navy-100 border; --blue-600 dashed border while a file is over it

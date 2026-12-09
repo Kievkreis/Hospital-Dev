@@ -933,3 +933,17 @@ textarea.h-input--area { display: block; height: auto; min-height: 96px; padding
 @keyframes h-navmore-in { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .h-navmore__menu { animation: none; } .h-navmore summary .h-icon { transition: none; } }
 .frame:has(.h-navmore[open]), .canvas-1200:has(.h-navmore[open]), .demo:has(.h-navmore[open]), [data-tab-panel]:has(.h-navmore[open]) { overflow: visible; position: relative; z-index: 4; }
+
+/* ---------- Rating input (leave a review) ---------- */
+.h-rate { display: grid; gap: 8px; }
+.h-rate__stars { display: flex; gap: 4px; }
+.h-rate__stars button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--navy-200); cursor: pointer; transition: color .2s ease, transform .2s var(--ease-out, ease-out); }
+.h-rate__stars button .h-icon { width: 28px; height: 28px; fill: currentColor; stroke: currentColor; }
+.h-rate__stars button.is-on { color: var(--orange-500); }
+.h-rate__stars button:hover { transform: scale(1.08); }
+.h-rate__stars button:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.h-rate small { font: 400 12px/16px var(--font-sans); color: var(--navy-500); }
+@media (prefers-reduced-motion: reduce) { .h-rate__stars button { transition: none; } }
+.h-dialog .h-field { display: grid; width: 100%; }
+.h-dialog .h-input--area { width: 100%; box-sizing: border-box; }
+.h-dialog .h-rate + .h-field + .h-dialog__actions { justify-content: flex-end; }
